@@ -1,24 +1,24 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" style="--data-theme: dark;">
+<html lang="en" data-theme="dark">
 
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ashvin Manoj | AI/ML Engineer & Researcher</title>
+  <title>Ashvin Manoj | AI/ML Engineer &amp; Researcher</title>
   <meta name="description"
     content="Premium portfolio of Ashvin Manoj, an AI/ML engineer and researcher focused on multimodal systems, graph learning, medical AI, NLP, and intelligent systems engineering.">
   <meta name="keywords"
     content="Ashvin Manoj, AI/ML Engineer, Researcher, Multimodal AI, Graph Neural Networks, Medical AI, NLP, Portfolio">
   <meta name="author" content="Ashvin Manoj">
-  <meta property="og:title" content="Ashvin Manoj | AI/ML Engineer & Researcher">
+  <meta property="og:title" content="Ashvin Manoj | AI/ML Engineer &amp; Researcher">
   <meta property="og:description"
     content="Premium AI/ML research engineer portfolio focused on multimodal intelligent systems, graph learning, medical AI, and transformer architectures.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ashvinmanojk289.github.io/">
   <meta property="og:image" content="assets/profile.png">
   <link rel="canonical" href="https://ashvinmanojk289.github.io/">
-  <meta name="theme-color" content="#0B0B0F">
+  <meta name="theme-color" content="#0F1013">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,109 +27,262 @@
   <link rel="dns-prefetch" href="https://getform.io">
   <link rel="dns-prefetch" href="https://unpkg.com">
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap"
     rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.6.2/dist/fuse.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 </head>
 
 <body>
+
+  <!-- Loading Spinner -->
   <div class="loading-spinner" id="loadingSpinner">
     <div class="spinner"></div>
   </div>
-  <canvas id="ai-bg" aria-hidden="true"></canvas>
-  <div class="scene-orbs" aria-hidden="true">
-    <span class="scene-orb scene-orb-a"></span>
-    <span class="scene-orb scene-orb-b"></span>
-    <span class="scene-orb scene-orb-c"></span>
-  </div>
 
-  <main>
-    <aside class="sidebar">
-      <div class="sidebar-info">
-        <figure class="avatar-box">
-          <img src="assets/profile.png" alt="Ashvin Manoj" width="150" id="avatar-img" loading="eager">
-        </figure>
-        <div class="info-content">
-          <h1 class="name" title="Ashvin Manoj">Ashvin Manoj</h1>
-          <p class="title"><span class="typing-effect"></span></p>
+  <!-- AI Particle Background -->
+  <canvas id="ai-bg" aria-hidden="true"></canvas>
+
+  <!-- ═══════════════════════════════════════
+       NAVBAR
+  ═══════════════════════════════════════ -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo" aria-label="Ashvin Manoj — Home">
+        <span class="nav-logo-name">AM</span>
+        <span class="nav-logo-dot" aria-hidden="true">.</span>
+      </a>
+
+      <button class="nav-hamburger" id="navHamburger" aria-label="Toggle navigation menu" aria-expanded="false"
+        aria-controls="navMenu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="nav-menu" id="navMenu" role="navigation" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link active" data-nav-link="home">Home</a></li>
+          <li><a href="#about" class="nav-link" data-nav-link="about">About</a></li>
+          <li><a href="#projects" class="nav-link" data-nav-link="projects">Projects</a></li>
+          <li><a href="#experience" class="nav-link" data-nav-link="experience">Experience</a></li>
+          <li><a href="#education" class="nav-link" data-nav-link="education">Education</a></li>
+          <li><a href="#certifications" class="nav-link" data-nav-link="certifications">Certifications</a></li>
+          <li><a href="#contact" class="nav-link" data-nav-link="contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button type="button" class="nav-icon-btn pulse-highlight" id="assistantFab" aria-expanded="false"
+            aria-controls="assistantPanel" aria-label="Open AI Portfolio Assistant" title="AI Research Assistant">
+            <ion-icon name="sparkles-outline" aria-hidden="true"></ion-icon>
+          </button>
         </div>
       </div>
-      <div class="sidebar-content">
-        <div class="quick-contacts">
-          <div class="contact-display">
-            <ion-icon name="mail-outline"></ion-icon>
-            <a href="mailto:ashvinmanojk@gmail.com" class="contact-link">ashvinmanojk@gmail.com</a>
-          </div>
-          <div class="contact-display">
-            <ion-icon name="call-outline"></ion-icon>
-            <a href="tel:+918848236253" class="contact-link">(+91) 88482 36253</a>
-          </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════
+       HERO SECTION
+  ═══════════════════════════════════════ -->
+  <section id="home" class="hero-section" aria-label="Introduction">
+    <div class="hero-container">
+
+      <div class="hero-text" data-reveal="left">
+        <p class="hero-greeting">Hello<span class="accent-dot">.</span></p>
+        <p class="hero-subname">I'm <span class="hero-name-highlight">Ashvin Manoj</span></p>
+        <h1 class="hero-title"><span class="typing-effect"></span></h1>
+        <p class="hero-bio">
+          AI/ML engineer and researcher completing M.Tech in Artificial Intelligence and Machine Learning,
+          building multimodal intelligent systems, graph learning frameworks, and research-grade NLP pipelines.
+        </p>
+        <div class="hero-cta">
+          <a href="#contact" class="btn-primary" id="hero-cta-project">
+            Got a project?
+          </a>
+          <a href="assets/Ashvin Manoj Resume.pdf" class="btn-secondary" download id="hero-cta-resume">
+            My resume
+          </a>
         </div>
-        <div class="separator"></div>
-        <ul class="social-list">
-          <li class="social-item">
-            <a href="https://www.linkedin.com/in/ashvinmanojk289" target="_blank" rel="noopener noreferrer"
-              class="social-link" aria-label="LinkedIn">
-              <ion-icon name="logo-linkedin"></ion-icon>
-            </a>
-          </li>
-          <li class="social-item">
-            <a href="https://github.com/ashvinmanojk289" target="_blank" rel="noopener noreferrer" class="social-link"
-              aria-label="GitHub">
-              <ion-icon name="logo-github"></ion-icon>
-            </a>
-          </li>
-          <li class="social-item">
-            <button type="button" class="social-link theme-toggle-btn" id="themeToggle"
-              aria-label="Switch to light theme" title="Switch theme">
-              <ion-icon name="moon-outline" class="theme-toggle-icon" aria-hidden="true"></ion-icon>
-            </button>
-          </li>
-          <li class="social-item">
-            <button type="button" class="social-link assistant-toggle-btn pulse-highlight" id="assistantFab"
-              aria-expanded="false" aria-controls="assistantPanel" aria-label="Open AI Portfolio Assistant"
-              title="AI Research Assistant">
-              <ion-icon name="sparkles-outline" class="theme-toggle-icon" aria-hidden="true"></ion-icon>
-            </button>
-          </li>
-        </ul>
-        <div class="profile-cta">
-          <a href="assets/Ashvin Manoj Resume.pdf" class="profile-cta-btn" download>
-            <ion-icon name="download-outline"></ion-icon>
-            <span>Download Resume</span>
+        <div class="hero-social">
+          <a href="https://www.linkedin.com/in/ashvinmanojk289" target="_blank" rel="noopener noreferrer"
+            class="hero-social-link" aria-label="LinkedIn profile">
+            <ion-icon name="logo-linkedin"></ion-icon>
+          </a>
+          <a href="https://github.com/ashvinmanojk289" target="_blank" rel="noopener noreferrer"
+            class="hero-social-link" aria-label="GitHub profile">
+            <ion-icon name="logo-github"></ion-icon>
+          </a>
+          <a href="mailto:ashvinmanojk@gmail.com" class="hero-social-link" aria-label="Email Ashvin">
+            <ion-icon name="mail-outline"></ion-icon>
           </a>
         </div>
       </div>
-    </aside>
 
-    <div class="main-content">
-      <nav class="navbar">
-        <ul class="navbar-list">
-          <li class="navbar-item">
-            <button class="navbar-link active" data-nav-link>About</button>
-          </li>
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Education</button>
-          </li>
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Experience</button>
-          </li>
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Projects</button>
-          </li>
+      <div class="hero-image" data-reveal="right">
+        <div class="avatar-scene">
+          <!-- Rotating gradient ring -->
+          <div class="avatar-ring" aria-hidden="true"></div>
+          <!-- Subtle outer glow pulse -->
+          <div class="avatar-glow" aria-hidden="true"></div>
+          <!-- The photo itself -->
+          <div class="avatar-frame">
+            <img src="assets/profile.png" alt="Ashvin Manoj — AI/ML Engineer" width="320" height="320" loading="eager"
+              id="avatar-img">
+          </div>
+        </div>
+      </div>
 
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Certifications</button>
-          </li>
-        </ul>
-      </nav>
+    </div>
 
-      <article class="about active" data-page="about">
-        <header>
-          <h2 class="h2 article-title">About Me</h2>
-        </header>
-        <section class="about-text">
+    <!-- Scroll indicator -->
+    <a href="#about" class="scroll-indicator" aria-label="Scroll to About section">
+      <ion-icon name="chevron-down-outline" aria-hidden="true"></ion-icon>
+    </a>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SKILLS MARQUEE
+  ═══════════════════════════════════════ -->
+  <div class="skills-marquee-wrap" aria-label="Technical skills">
+    <div class="skills-marquee-track" aria-hidden="true">
+      <div class="skills-marquee-inner">
+        <span>Python</span>
+        <span class="marquee-sep">·</span>
+        <span>PyTorch</span>
+        <span class="marquee-sep">·</span>
+        <span>Graph Neural Networks</span>
+        <span class="marquee-sep">·</span>
+        <span>Transformers</span>
+        <span class="marquee-sep">·</span>
+        <span>FastAPI</span>
+        <span class="marquee-sep">·</span>
+        <span>React.js</span>
+        <span class="marquee-sep">·</span>
+        <span>HuggingFace</span>
+        <span class="marquee-sep">·</span>
+        <span>NLP</span>
+        <span class="marquee-sep">·</span>
+        <span>Medical AI</span>
+        <span class="marquee-sep">·</span>
+        <span>RAG</span>
+        <span class="marquee-sep">·</span>
+        <span>ROS</span>
+        <span class="marquee-sep">·</span>
+        <span>Spring Boot</span>
+        <span class="marquee-sep">·</span>
+        <span>Computer Vision</span>
+        <span class="marquee-sep">·</span>
+        <span>LLMs</span>
+        <span class="marquee-sep">·</span>
+        <span>Multimodal AI</span>
+        <span class="marquee-sep">·</span>
+        <span>ChromaDB</span>
+        <span class="marquee-sep">·</span>
+        <span>SQL</span>
+        <span class="marquee-sep">·</span>
+        <span>Scikit-Learn</span>
+        <span class="marquee-sep">·</span>
+        <!-- duplicate for seamless loop -->
+        <span>Python</span>
+        <span class="marquee-sep">·</span>
+        <span>PyTorch</span>
+        <span class="marquee-sep">·</span>
+        <span>Graph Neural Networks</span>
+        <span class="marquee-sep">·</span>
+        <span>Transformers</span>
+        <span class="marquee-sep">·</span>
+        <span>FastAPI</span>
+        <span class="marquee-sep">·</span>
+        <span>React.js</span>
+        <span class="marquee-sep">·</span>
+        <span>HuggingFace</span>
+        <span class="marquee-sep">·</span>
+        <span>NLP</span>
+        <span class="marquee-sep">·</span>
+        <span>Medical AI</span>
+        <span class="marquee-sep">·</span>
+        <span>RAG</span>
+        <span class="marquee-sep">·</span>
+        <span>ROS</span>
+        <span class="marquee-sep">·</span>
+        <span>Spring Boot</span>
+        <span class="marquee-sep">·</span>
+        <span>Computer Vision</span>
+        <span class="marquee-sep">·</span>
+        <span>LLMs</span>
+        <span class="marquee-sep">·</span>
+        <span>Multimodal AI</span>
+        <span class="marquee-sep">·</span>
+        <span>ChromaDB</span>
+        <span class="marquee-sep">·</span>
+        <span>SQL</span>
+        <span class="marquee-sep">·</span>
+        <span>Scikit-Learn</span>
+        <span class="marquee-sep">·</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       ABOUT SECTION
+  ═══════════════════════════════════════ -->
+  <section id="about" class="section about-section" aria-labelledby="about-heading">
+    <div class="section-container about-grid">
+
+      <!-- Left: Service cards + stats -->
+      <div class="about-left" data-reveal="left">
+        <div class="service-card reveal-card">
+          <div class="service-card-icon">
+            <ion-icon name="pulse-outline" aria-hidden="true"></ion-icon>
+          </div>
+          <div class="service-card-content">
+            <h3 class="service-card-title">AI / ML Research</h3>
+            <p class="service-card-text">Multimodal graph learning, transformer architectures, attention mechanisms,
+              and production-ready model pipelines.</p>
+          </div>
+        </div>
+
+        <div class="service-card reveal-card">
+          <div class="service-card-icon">
+            <ion-icon name="chatbubble-ellipses-outline" aria-hidden="true"></ion-icon>
+          </div>
+          <div class="service-card-content">
+            <h3 class="service-card-title">NLP &amp; Conversational AI</h3>
+            <p class="service-card-text">RAG pipelines, LLM fine-tuning, multilingual systems, prompt engineering,
+              and conversational agent design.</p>
+          </div>
+        </div>
+
+        <div class="service-card reveal-card">
+          <div class="service-card-icon">
+            <ion-icon name="medical-outline" aria-hidden="true"></ion-icon>
+          </div>
+          <div class="service-card-content">
+            <h3 class="service-card-title">Medical AI &amp; Graph Learning</h3>
+            <p class="service-card-text">Neuroimaging (MRI/DTI), genomic data fusion, GNNs, graph transformers,
+              and explainable clinical prediction systems.</p>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-row">
+          <div class="stat-item">
+            <span class="stat-number" id="stat-projects">15</span><span class="stat-suffix accent-text">+</span>
+            <p class="stat-label">GitHub Projects</p>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" id="stat-pubs">1</span><span class="stat-suffix accent-text">+</span>
+            <p class="stat-label">Publication</p>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" id="stat-exp">2</span><span class="stat-suffix accent-text">+</span>
+            <p class="stat-label">Years Experience</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: About text + expertise -->
+      <div class="about-right" data-reveal="right">
+        <div class="section-label">Who I Am</div>
+        <h2 class="section-heading" id="about-heading">About me</h2>
+        <div class="about-text">
           <p>
             I am an AI/ML engineer and researcher completing M.Tech in Artificial Intelligence and Machine Learning,
             with a focus on multimodal intelligent systems, graph learning, medical AI, and transformer-based language
@@ -143,907 +296,839 @@
             I build toward production-ready, explainable AI systems that can translate research ideas into reliable
             applications for healthcare, language, and intelligent automation.
           </p>
-        </section>
-        <section class="career-focus content-card current-focus">
-          <h3 class="h3 title-box-text">Current Focus</h3>
-          <ul class="service-list">
-            <li class="service-item">
-              <div class="service-icon-box">
-                <ion-icon name="pulse-outline"></ion-icon>
-              </div>
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Research Direction</h4>
-                <p class="service-item-text">
-                  Researching multimodal graph-learning architectures for neurological disorder prediction using
-                  structural MRI, DTI, and genetic data integration.
-                </p>
-              </div>
-            </li>
-            <li class="service-item">
-              <div class="service-icon-box">
-                <ion-icon name="git-network-outline"></ion-icon>
-              </div>
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Research Interests</h4>
-                <p class="service-item-text">
-                  Graph Neural Networks, Graph Transformers, Multimodal Learning, Medical AI, NLP Systems, and
-                  Explainable AI.
-                </p>
-              </div>
-            </li>
-          </ul>
-        </section>
-        <section class="service content-card current-focus career-focus">
-          <h3 class="h3 title-box-text">Expertise Domains</h3>
-          <ul class="service-list">
-            <li class="service-item">
-              <div class="service-icon-box">
-                <ion-icon name="analytics-outline"></ion-icon>
-              </div>
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">AI / ML</h4>
-                <p class="service-item-text">
-                  Deep Learning, Transformer Architectures, Generative AI,
-                  Attention Mechanisms, Hyperparameter Optimization, and Model Fine-Tuning.
-                </p>
-              </div>
-            </li>
-            <li class="service-item">
-              <div class="service-icon-box">
-                <ion-icon name="chatbubble-ellipses-outline"></ion-icon>
-              </div>
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Natural Language Processing</h4>
-                <p class="service-item-text">
-                  Conversational Agents, Multilingual Pipelines,
-                  Retrieval-Augmented Generation (RAG), Prompt Engineering, and Language Models.
-                </p>
-              </div>
-            </li>
-            <li class="service-item">
-              <div class="service-icon-box">
-                <ion-icon name="eye-outline"></ion-icon>
-              </div>
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Computer Vision</h4>
-                <p class="service-item-text">
-                  Medical Image Analysis, Object Detection, Feature Extraction,
-                  CNNs, Semantic Segmentation, and Visual Alignment.
-                </p>
-              </div>
-            </li>
-            <li class="service-item">
-              <div class="service-icon-box">
-                <ion-icon name="git-network-outline"></ion-icon>
-              </div>
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Graph Learning</h4>
-                <p class="service-item-text">
-                  Graph Neural Networks, Graph Transformers,
-                  Node Classification, Link Prediction, and Representation Learning.
-                </p>
-              </div>
-            </li>
-            <li class="service-item">
-              <div class="service-icon-box">
-                <ion-icon name="medical-outline"></ion-icon>
-              </div>
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Medical AI</h4>
-                <p class="service-item-text">
-                  Neuroimaging (MRI/DTI), Genomic SNPs, Biomedical Data Fusion,
-                  Clinical Prediction, and Explainable AI (XAI).
-                </p>
-              </div>
-            </li>
-            <li class="service-item">
-              <div class="service-icon-box">
-                <ion-icon name="hardware-chip-outline"></ion-icon>
-              </div>
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Robotics & Automation</h4>
-                <p class="service-item-text">
-                  Robotics System Design, Embedded Intelligence,
-                  ROS (Robot Operating System), Sensor Fusion, and Feedback Control.
-                </p>
-              </div>
-            </li>
-          </ul>
-        </section>
-      </article>
+        </div>
 
-      <article class="education" data-page="education">
-
-        <section class="recognition-section">
-          <header>
-            <h2 class="h2 article-title">Recognition & Achievements</h2>
-          </header>
-          <p class="section-subtitle">Academic distinctions, national-level AI recognition, and research-focused
-            achievements.</p>
-
-          <div class="timeline">
-            <ol class="timeline-list">
-              <li class="timeline-item recognition-timeline-item featured-item-dot">
-                <div class="recognition-item-body featured-achievement">
-                  <div class="recognition-glow-indicator"></div>
-                  <div class="timeline-item-head">
-                    <div class="achievement-title-group">
-                      <div class="achievement-badge featured-badge">
-                        <ion-icon name="trophy-outline" aria-hidden="true"></ion-icon>
-                        <span>Featured Achievement</span>
-                      </div>
-                      <h4 class="h4 timeline-item-title achievement-card-title">Selected for IndiaAI Fellowship 2025
-                      </h4>
-                    </div>
-                    <p class="timeline-item-meta achievement-date">May 2026</p>
-                  </div>
-                  <p class="achievement-org">IndiaAI Mission, Government of India</p>
-                  <p class="achievement-desc">
-                    Selected for the prestigious IndiaAI Fellowship for research on <strong>Multimodal Graph Learning
-                      for Early Alzheimer’s Disease Classification</strong>, focusing on neuroimaging, graph learning,
-                    and AI-driven healthcare systems.
-                  </p>
-                  <div class="achievement-tags">
-                    <span class="achievement-tag tag-featured">AI Research</span>
-                    <span class="achievement-tag tag-featured">Fellowship</span>
-                    <span class="achievement-tag tag-featured">Medical AI</span>
-                    <span class="achievement-tag tag-featured">Graph Learning</span>
-                  </div>
-                </div>
-              </li>
-
-              <li class="timeline-item recognition-timeline-item">
-                <div class="secondary-achievements-grid">
-
-                  <div class="recognition-item-body secondary-achievement">
-                    <div class="timeline-item-head">
-                      <div class="achievement-title-group">
-                        <div class="achievement-badge">
-                          <ion-icon name="medal-outline" aria-hidden="true"></ion-icon>
-                          <span>Academic Topper</span>
-                        </div>
-                        <h4 class="h4 timeline-item-title achievement-card-title">First Rank / Merit Topper – M.Tech CSE
-                          (AI/ML)</h4>
-                      </div>
-                      <p class="timeline-item-meta achievement-date">May 2026</p>
-                    </div>
-                    <p class="achievement-org">Rajagiri School of Engineering & Technology</p>
-                    <p class="achievement-desc">
-                      Recognized as Merit Topper in M.Tech Computer Science and Engineering (AI & ML) for outstanding
-                      academic performance, research-oriented learning, and advanced AI/ML project contributions.
-                    </p>
-                    <div class="achievement-tags">
-                      <span class="achievement-tag">Academic Excellence</span>
-                      <span class="achievement-tag">AI & ML</span>
-                      <span class="achievement-tag">Research</span>
-                    </div>
-                  </div>
-
-                  <div class="recognition-item-body secondary-achievement">
-                    <div class="timeline-item-head">
-                      <div class="achievement-title-group">
-                        <div class="achievement-badge">
-                          <ion-icon name="ribbon-outline" aria-hidden="true"></ion-icon>
-                          <span>University Rank</span>
-                        </div>
-                        <h4 class="h4 timeline-item-title achievement-card-title">B.Tech Rank Holder with Honours</h4>
-                      </div>
-                      <p class="timeline-item-meta achievement-date">June 2024</p>
-                    </div>
-                    <p class="achievement-org">Adi Shankara Institute of Engineering and Technology</p>
-                    <p class="achievement-desc">
-                      Graduated with Honours and secured University Rank in B.Tech Robotics & Automation through
-                      consistent academic excellence, technical innovation, and multidisciplinary engineering
-                      involvement.
-                    </p>
-                    <div class="achievement-tags">
-                      <span class="achievement-tag">University Rank</span>
-                      <span class="achievement-tag">Robotics and Automation</span>
-                      <span class="achievement-tag">Engineering Excellence</span>
-                    </div>
-                  </div>
-
-                </div>
-              </li>
-            </ol>
-          </div>
-        </section>
-
-        <header>
-          <h2 class="h2 article-title">Education</h2>
-        </header>
-        <section class="timeline">
-          <ol class="timeline-list">
-            <li class="timeline-item">
-              <div class="timeline-item-body">
-                <div class="timeline-item-head">
-                  <h4 class="h4 timeline-item-title">MTech in Computer Science and Engineering (AI/ML)</h4>
-                  <p class="timeline-item-meta">Aug 2024 - May 2026</p>
-                </div>
-                <p class="education-item-institution">Rajagiri School of Engineering and Technology</p>
-                <p class="education-item-score">CGPA: 9.71</p>
-              </div>
-            </li>
-            <li class="timeline-item">
-              <div class="timeline-item-body">
-                <div class="timeline-item-head">
-                  <h4 class="h4 timeline-item-title">BTech (Honours) in Robotics and Automation</h4>
-                  <p class="timeline-item-meta">Oct 2020 - Jun 2024</p>
-                </div>
-                <p class="education-item-institution">Adi Shankara Institute of Engineering and Technology</p>
-                <p class="education-item-score">CGPA: 9.54</p>
-              </div>
-            </li>
-            <li class="timeline-item">
-              <div class="timeline-item-body">
-                <div class="timeline-item-head">
-                  <h4 class="h4 timeline-item-title">Higher Secondary (12th) - Computer/Maths</h4>
-                  <p class="timeline-item-meta">2020</p>
-                </div>
-                <p class="education-item-institution">St. Mary's Public School, Thamarachal</p>
-                <p class="education-item-score">Percentage: 92.6%</p>
-              </div>
-            </li>
-            <li class="timeline-item">
-              <div class="timeline-item-body">
-                <div class="timeline-item-head">
-                  <h4 class="h4 timeline-item-title">High School (10th)</h4>
-                  <p class="timeline-item-meta">2020</p>
-                </div>
-                <p class="education-item-institution">St. Mary's Public School, Thamarachal</p>
-                <p class="education-item-score">Percentage: 90.6%</p>
-              </div>
-            </li>
-          </ol>
-        </section>
-      </article>
-
-      <article class="experience" data-page="experience">
-        <header>
-          <h2 class="h2 article-title">Experience</h2>
-        </header>
-        <section class="timeline timeline-themed">
-          <ol class="timeline-list">
-            <li class="timeline-item">
-              <div class="timeline-item-body">
-                <div class="timeline-item-head">
-                  <h4 class="h4 timeline-item-title">Software Engineer Intern</h4>
-                  <p class="timeline-item-meta">Aug 2025 - May 2026</p>
-                </div>
-                <p class="experience-item-company">Mastermine Technologies</p>
-                <ul class="timeline-item-list">
-                  <li>Engineered backend services in Java Spring, frontend workflows in React.js, and Electron-based
-                    desktop packaging for a cross-platform product stack.</li>
-                  <li>Implemented an asynchronous photo-matching pipeline with Spring Scheduler, RabbitMQ, and Python
-                    workers to keep processing resilient and scalable.</li>
-                  <li>Developed a multi-agent LLM analytics assistant for automated insight generation and decision
-                    support.</li>
-                </ul>
-              </div>
-            </li>
-            <li class="timeline-item">
-              <div class="timeline-item-body">
-                <div class="timeline-item-head">
-                  <h4 class="h4 timeline-item-title">Teaching Assistant</h4>
-                  <p class="timeline-item-meta">Dec 2025 - Mar 2026</p>
-                </div>
-                <p class="experience-item-company">Rajagiri School of Engineering and Technology</p>
-                <ul class="timeline-item-list">
-                  <li>Conducted AI/ML and programming labs for undergraduate students with emphasis on structured
-                    problem solving and reproducible workflows.</li>
-                  <li>Supported viva evaluation, experiment verification, and practical assessments with clear academic
-                    and technical documentation.</li>
-                  <li>Mentored students on project architecture, debugging strategy, and concise technical
-                    communication.</li>
-                </ul>
-              </div>
-            </li>
-            <li class="timeline-item">
-              <div class="timeline-item-body">
-                <div class="timeline-item-head">
-                  <h4 class="h4 timeline-item-title">Hardware Systems Intern</h4>
-                  <p class="timeline-item-meta">Feb 2024 - April 2024</p>
-                </div>
-                <p class="experience-item-company">Sunlux Technovations</p>
-                <ul class="timeline-item-list">
-                  <li>Developed and debugged microprocessor programs in Assembly language for embedded workflows.</li>
-                  <li>Collaborated on hardware-software co-design tasks and strengthened system-level implementation
-                    discipline.</li>
-                </ul>
-              </div>
-            </li>
-            <li class="timeline-item">
-              <div class="timeline-item-body">
-                <div class="timeline-item-head">
-                  <h4 class="h4 timeline-item-title">Automation Intern</h4>
-                  <p class="timeline-item-meta">May 2023 (5 days)</p>
-                </div>
-                <p class="experience-item-company">SMEC Automation Pvt. Ltd.</p>
-                <ul class="timeline-item-list">
-                  <li>Participated in industrial automation training focused on control systems, instrumentation, and
-                    process reliability.</li>
-                  <li>Gained hands-on exposure to PLCs, HMI configuration, and SCADA-based process monitoring workflows.
-                  </li>
-                </ul>
-              </div>
-            </li>
-            <li class="timeline-item">
-              <div class="timeline-item-body">
-                <div class="timeline-item-head">
-                  <h4 class="h4 timeline-item-title">Robotics Intern</h4>
-                  <p class="timeline-item-meta">November 2022 (5 days)</p>
-                </div>
-                <p class="experience-item-company">Sinro Robotics Pvt. Ltd.</p>
-                <ul class="timeline-item-list">
-                  <li>Completed a foundation program in robotics covering sensors, actuators, and microcontroller
-                    integration.</li>
-                  <li>Built robotic prototypes with Arduino-based control and implemented line-following and
-                    obstacle-avoidance logic.</li>
-                </ul>
-              </div>
-            </li>
-          </ol>
-        </section>
-      </article>
-
-      <article class="projects" data-page="projects">
-        <header>
-          <h2 class="h2 article-title">Projects</h2>
-        </header>
-        <section class="projects">
-          <ul class="filter-list">
-            <li class="filter-item">
-              <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
-            </li>
-            <li class="filter-item">
-              <button class="filter-btn" data-filter="ai/ml" aria-pressed="false">AI/ML</button>
-            </li>
-            <li class="filter-item">
-              <button class="filter-btn" data-filter="app-dev" aria-pressed="false">App Dev</button>
-            </li>
-            <li class="filter-item">
-              <button class="filter-btn" data-filter="data-science" aria-pressed="false">Data Science</button>
-            </li>
-            <li class="filter-item">
-              <button class="filter-btn" data-filter="robotics" aria-pressed="false">Robotics</button>
-            </li>
-          </ul>
-          <ul class="project-grid" id="major-projects">
-            <li class="project-item-no-img featured-card" data-category="healthtech ai/ml">
-              <div class="recognition-glow-indicator"></div>
-              <div class="project-header">
-                <div class="project-icon"><ion-icon name="pulse-outline"></ion-icon></div>
-                <div class="project-header-content">
-                  <p class="project-label">Product Research Platform</p>
-                  <h3 class="h3 project-title">Health Mind AI</h3>
-                  <p class="project-category">Privacy-aware multimodal health intelligence</p>
-                  <p class="project-date">Dec 2025 - Present</p>
-                </div>
-              </div>
-              <p class="project-description">
-                Health Mind AI is a privacy-first prototype that connects home wellness workflows with structured
-                medical intelligence through local inference, secure orchestration, and explainable AI design.
-              </p>
-              <ul class="project-tech-list">
-                <li>On-device inference</li>
-                <li>Medical workflows</li>
-                <li>Privacy-first design</li>
-              </ul>
-              <div class="project-progress">
-                <div class="progress-label">
-                  <span>Project Progress</span>
-                  <span>50%</span>
-                </div>
-                <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="75"
-                  aria-label="Project progress: 50%">
-                  <div class="progress-fill" style="width: 50%;"></div>
-                </div>
-              </div>
-              <div class="project-links">
-                <button class="project-link-btn case-study-btn" aria-expanded="false">
-                  <span>Case Study</span> <ion-icon name="document-text-outline"></ion-icon>
-                </button>
-              </div>
-              <div class="project-case-study-content" role="region" aria-hidden="true">
-                <h4>The Challenge</h4>
-                <p>Modern digital health tools often require users to trade privacy for advanced AI capabilities and
-                  suffer from fragmentation. Health Mind AI aims to be an all-in-one suite using local inference and
-                  zero-trust architecture to keep user data secure.</p>
-                <h4>Key Features</h4>
-                <p>Multimodal analysis pipelines, privacy-first client-side encryption patterns, an identity-aware local
-                  assistant, medication workflow support using OCR/NLP, and exploratory gait and voice-analysis modules.
-                </p>
-                <h4>Technical Stack</h4>
-                <p>Next.js 16, Electron, TailwindCSS, FastAPI (Python 3.12), PyTorch, HuggingFace, ChromaDB,
-                  SQLite/Postgres, WebSockets for telemetry.</p>
-                <h4>Outcome</h4>
-                <p>A privacy-focused prototype that demonstrates integrating multi-model AI inference into a unified web
-                  and desktop product workflow.</p>
-              </div>
-            </li>
-            <li class="project-item-no-img featured-card" data-category="ai/ml data-science">
-              <div class="recognition-glow-indicator"></div>
-              <div class="project-header">
-                <div class="project-icon"><ion-icon name="analytics-outline"></ion-icon></div>
-                <div class="project-header-content">
-                  <p class="project-label">Featured Research Project</p>
-                  <h3 class="h3 project-title">Multimodal Graph Learning for Early Alzheimer’s Disease Prediction</h3>
-                  <p class="project-category">Graph learning / medical AI / multimodal fusion</p>
-                  <p class="project-date">Aug 2025 - May 2026</p>
-                </div>
-              </div>
-              <p class="project-description">
-                Research-oriented framework for early Alzheimer’s Disease prediction using structural MRI, DTI
-                tractography, and SNP genetic data. The architecture combines graph neural networks, graph transformers,
-                attention-guided modality fusion, and salient node selection.
-              </p>
-              <ul class="project-tech-list">
-                <li>Graph Neural Networks</li>
-                <li>Graph Transformers</li>
-                <li>Attention fusion</li>
-                <li>DTI tractography</li>
-              </ul>
-              <div class="project-links">
-                <button class="project-link-btn case-study-btn" aria-expanded="false">
-                  <span>Case Study</span> <ion-icon name="document-text-outline"></ion-icon>
-                </button>
-              </div>
-              <div class="project-case-study-content" role="region" aria-hidden="true">
-                <h4>Problem</h4>
-                <p>Early diagnosis of Alzheimer’s Disease requires models that can reason across structural, diffusion,
-                  and genetic signals rather than relying on a single modality.</p>
-                <h4>Solution</h4>
-                <p>This ongoing project designs a multimodal deep learning pipeline that fuses MRI, DTI, and SNP
-                  features with graph-based reasoning to classify cognitively normal, mild cognitive impairment, and AD
-                  cases more effectively.</p>
-                <h4>Technical Direction</h4>
-                <p>The current architecture emphasizes graph neural networks, graph transformers, salient node
-                  selection, and attention-guided fusion to preserve disease-relevant structure across modalities.</p>
-              </div>
-            </li>
-            <li class="project-item-no-img" data-category="ai/ml app-dev">
-              <div class="project-header">
-                <div class="project-icon"><ion-icon name="mic-outline"></ion-icon></div>
-                <div class="project-header-content">
-                  <h3 class="h3 project-title">Multilingual News Audio Translator (Flask UI)</h3>
-                  <p class="project-category">Conversational pipeline / multilingual AI</p>
-                  <p class="project-date">Jan 2025 - Apr 2025</p>
-                </div>
-              </div>
-              <p class="project-description">
-                Architected a Flask-based multilingual audio pipeline that converts spoken news into translated text and
-                speech through speech recognition, machine translation, and text-to-speech orchestration.
-              </p>
-              <ul class="project-tech-list">
-                <li>Speech-to-text</li>
-                <li>Machine translation</li>
-                <li>Flask UI</li>
-              </ul>
-              <div class="project-links">
-                <a href="https://github.com/ashvinmanojk289/FLASK_UI_FOR_MULTILINGUAL_NEWS_AUDIO_TRANSLATOR"
-                  class="project-link-btn" target="_blank" rel="noopener noreferrer"><span>GitHub</span> <ion-icon
-                    name="logo-github"></ion-icon></a>
-                <button class="project-link-btn case-study-btn" aria-expanded="false">
-                  <span>Case Study</span> <ion-icon name="document-text-outline"></ion-icon>
-                </button>
-              </div>
-              <div class="project-case-study-content" role="region" aria-hidden="true">
-                <h4>Problem</h4>
-                <p>Access to news and information is often limited by language barriers. Audio content, like podcasts
-                  and news broadcasts, is particularly difficult to translate and consume in real-time.</p>
-                <h4>Solution</h4>
-                <p>I developed a Flask web application that integrates multiple AI models. It uses Wav2Vec 2.0 for
-                  speech recognition, an mBART model for machine translation, and a TTS engine to speak the translated
-                  text. This creates a seamless pipeline for users to consume audio news in various languages, improving
-                  accessibility.</p>
-              </div>
-            </li>
-            <li class="project-item-no-img" data-category="ai/ml">
-              <div class="project-header">
-                <div class="project-icon"><ion-icon name="document-text-outline"></ion-icon></div>
-                <div class="project-header-content">
-                  <h3 class="h3 project-title">PDF Query Application</h3>
-                  <p class="project-category">NLP systems / document intelligence</p>
-                  <p class="project-date">Jan 2024 - Jun 2024</p>
-                </div>
-              </div>
-              <p class="project-description">
-                Implemented a Python document intelligence tool for querying PDF content in natural language with
-                retrieval-focused parsing and contextual answer extraction.
-              </p>
-              <ul class="project-tech-list">
-                <li>NLP parsing</li>
-                <li>Search indexing</li>
-                <li>Python tooling</li>
-              </ul>
-              <div class="project-links">
-                <a href="https://github.com/ashvinmanojk289/PDF-Query-Application" class="project-link-btn"
-                  target="_blank" rel="noopener noreferrer"><span>GitHub</span> <ion-icon
-                    name="logo-github"></ion-icon></a>
-                <button class="project-link-btn case-study-btn" aria-expanded="false">
-                  <span>Case Study</span> <ion-icon name="document-text-outline"></ion-icon>
-                </button>
-              </div>
-              <div class="project-case-study-content" role="region" aria-hidden="true">
-                <h4>Problem</h4>
-                <p>Manually searching large PDF documents for specific information is time-consuming and inefficient.
-                  Standard search (Ctrl+F) lacks contextual understanding and cannot answer natural language questions.
-                </p>
-                <h4>Solution</h4>
-                <p>I built a Python tool that leverages NLP to parse and understand PDF content. It creates a searchable
-                  index, allowing users to ask questions in plain English (e.g., "What was the total revenue in 2024?")
-                  and receive precise answers. This automates information extraction and streamlines document-based
-                  workflows.</p>
-              </div>
-            </li>
-            <li class="project-item-no-img" data-category="ai/ml data-science">
-              <div class="project-header">
-                <div class="project-icon"><ion-icon name="shield-checkmark-outline"></ion-icon></div>
-                <div class="project-header-content">
-                  <h3 class="h3 project-title">Fraudulent Transaction Detection</h3>
-                  <p class="project-category">Applied AI / anomaly detection</p>
-                  <p class="project-date">Mar 2026</p>
-                </div>
-              </div>
-              <p class="project-description">
-                Python-based anomaly detection system that identifies suspicious financial transactions using machine
-                learning classification, class imbalance handling, and data-centric evaluation.
-              </p>
-              <ul class="project-tech-list">
-                <li>Classification</li>
-                <li>Feature engineering</li>
-                <li>Evaluation metrics</li>
-              </ul>
-              <div class="project-links">
-                <a href="https://github.com/ashvinmanojk289/Fraudulent-Transaction-Detection" class="project-link-btn"
-                  target="_blank" rel="noopener noreferrer"><span>GitHub</span> <ion-icon
-                    name="logo-github"></ion-icon></a>
-                <button class="project-link-btn case-study-btn" aria-expanded="false">
-                  <span>Case Study</span> <ion-icon name="document-text-outline"></ion-icon>
-                </button>
-              </div>
-              <div class="project-case-study-content" role="region" aria-hidden="true">
-                <h4>Problem</h4>
-                <p>Financial transaction streams often contain highly imbalanced classes where fraudulent events are
-                  rare, making it difficult for traditional rule-based systems to detect suspicious behavior accurately
-                  without generating high false positives.</p>
-                <h4>Solution</h4>
-                <p>This project applies a machine learning classification pipeline in Python with preprocessing,
-                  feature-focused training, and evaluation metrics tuned for fraud detection. The approach emphasizes
-                  identifying risky transactions more reliably while balancing precision and recall for practical
-                  deployment analysis.</p>
-              </div>
-            </li>
-          </ul>
-          <button class="more-projects-btn" id="more-projects-btn" type="button" aria-expanded="false"
-            aria-controls="additional-projects">Show Additional Projects</button>
-          <ul class="project-grid hidden" id="additional-projects" aria-hidden="true">
-            <li class="project-item-no-img" data-category="ai/ml app-dev">
-              <div class="project-header">
-                <div class="project-icon"><ion-icon name="headset-outline"></ion-icon></div>
-                <div class="project-header-content">
-                  <h3 class="h3 project-title">Multilingual Audio Translator (Training & Deployment)</h3>
-                  <p class="project-category">Speech AI / model deployment</p>
-                  <p class="project-date">Apr 2025</p>
-                </div>
-              </div>
-              <p class="project-description">
-                End-to-end speech AI pipeline that trains Wav2Vec 2.0 and mBART models, exports weights for reproducible
-                inference, and packages translation workflows in notebooks.
-              </p>
-              <div class="project-links">
-                <a href="https://github.com/ashvinmanojk289/Multilingual-Audio-Translator" class="project-link-btn"
-                  target="_blank" rel="noopener noreferrer"><span>GitHub</span> <ion-icon
-                    name="logo-github"></ion-icon></a>
-              </div>
-            </li>
-            <li class="project-item-no-img" data-category="ai/ml data-science">
-              <div class="project-header">
-                <div class="project-icon"><ion-icon name="leaf-outline"></ion-icon></div>
-                <div class="project-header-content">
-                  <h3 class="h3 project-title">Hybrid EfficientNetV2-Transformer Model for Weed Detection</h3>
-                  <p class="project-category">Computer vision / transformer research</p>
-                  <p class="project-date">Aug 2025</p>
-                </div>
-              </div>
-              <p class="project-description">
-                Research comparison of EfficientNetV2 and transformer-based vision architectures for weed detection in
-                precision agriculture.
-              </p>
-              <div class="project-links">
-                <a href="https://github.com/ashvinmanojk289/Hybrid-EfficientNetV2-Transformer-Model-and-Other-Model-Comparison-for-Weed-Detection"
-                  class="project-link-btn" target="_blank" rel="noopener noreferrer"><span>GitHub</span> <ion-icon
-                    name="logo-github"></ion-icon></a>
-              </div>
-            </li>
-            <li class="project-item-no-img" data-category="ai/ml app-dev">
-              <div class="project-header">
-                <div class="project-icon"><ion-icon name="headset-outline"></ion-icon></div>
-                <div class="project-header-content">
-                  <h3 class="h3 project-title">Multilingual Audio Translator</h3>
-                  <p class="project-category">Multilingual AI / application engineering</p>
-                  <p class="project-date">Feb 2025</p>
-                </div>
-              </div>
-              <p class="project-description">
-                Complete ML pipeline covering model training through deployment: fine-tunes Wav2Vec 2.0 for speech
-                recognition and mBART for neural machine translation, then implements reproducible inference for spoken
-                content accessibility.
-              </p>
-              <div class="project-links">
-                <a href="https://github.com/ashvinmanojk289/Multilingual-Audio-Translator" class="project-link-btn"
-                  target="_blank" rel="noopener noreferrer"><span>GitHub</span> <ion-icon
-                    name="logo-github"></ion-icon></a>
-              </div>
-            </li>
-            <li class="project-item-no-img" data-category="ai/ml robotics">
-              <div class="project-header">
-                <div class="project-icon"><ion-icon name="hardware-chip-outline"></ion-icon></div>
-                <div class="project-header-content">
-                  <h3 class="h3 project-title">Weed Detection Robot</h3>
-                  <p class="project-category">Robotics / edge vision intelligence</p>
-                  <p class="project-date">Apr 2025</p>
-                </div>
-              </div>
-              <p class="project-description">
-                Autonomous robotic system integrating ROS navigation with a custom computer vision pipeline for
-                real-time weed detection, classification, and precision-agriculture targeting.
-              </p>
-              <div class="project-links">
-                <a href="https://github.com/ashvinmanojk289/Weed-Detection-Robot" class="project-link-btn"
-                  target="_blank" rel="noopener noreferrer"><span>GitHub</span> <ion-icon
-                    name="logo-github"></ion-icon></a>
-              </div>
-            </li>
-            <li class="project-item-no-img" data-category="robotics app-dev">
-              <div class="project-header">
-                <div class="project-icon"><ion-icon name="paw-outline"></ion-icon></div>
-                <div class="project-header-content">
-                  <h3 class="h3 project-title">4-Legged Emoji Bot (Quadrobot)</h3>
-                  <p class="project-category">Robotics / interactive systems</p>
-                  <p class="project-date">Jan 2025</p>
-                </div>
-              </div>
-              <p class="project-description">
-                Arduino Nano-based quadruped prototype with OLED feedback and Bluetooth app control, blending functional
-                robotics with interactive user experience design.
-              </p>
-              <div class="project-links">
-                <a href="https://github.com/ashvinmanojk289/Quadrobot" class="project-link-btn" target="_blank"
-                  rel="noopener noreferrer"><span>GitHub</span> <ion-icon name="logo-github"></ion-icon></a>
-              </div>
-            </li>
-            <li class="project-item-no-img" data-category="data-science">
-              <div class="project-header">
-                <div class="project-icon"><ion-icon name="code-slash-outline"></ion-icon></div>
-                <div class="project-header-content">
-                  <h3 class="h3 project-title">Simple Google PageRank Algorithm</h3>
-                  <p class="project-category">Graph algorithms / data science</p>
-                  <p class="project-date">Jan 2025</p>
-                </div>
-              </div>
-              <p class="project-description">
-                From-scratch Python implementation of PageRank demonstrating graph theory, linear algebra, and iterative
-                convergence for authority scoring on link networks.
-              </p>
-              <div class="project-links">
-                <a href="https://github.com/ashvinmanojk289/Simple-Google-PageRank-Algorithm" class="project-link-btn"
-                  target="_blank" rel="noopener noreferrer"><span>GitHub</span> <ion-icon
-                    name="logo-github"></ion-icon></a>
-              </div>
-            </li>
-            <li class="project-item-no-img" data-category="app-dev ai/ml">
-              <div class="project-header">
-                <div class="project-icon"><ion-icon name="language-outline"></ion-icon></div>
-                <div class="project-header-content">
-                  <h3 class="h3 project-title">Language Translator</h3>
-                  <p class="project-category">NLP / API integration</p>
-                  <p class="project-date">Jan 2025</p>
-                </div>
-              </div>
-              <p class="project-description">
-                Python-based multilingual translator with a lightweight GUI, clean API integration, and response parsing
-                for practical language conversion workflows.
-              </p>
-              <div class="project-links">
-                <a href="https://github.com/ashvinmanojk289/Language-Translator" class="project-link-btn"
-                  target="_blank" rel="noopener noreferrer"><span>GitHub</span> <ion-icon
-                    name="logo-github"></ion-icon></a>
-              </div>
-            </li>
-          </ul>
-        </section>
-      </article>
-
-      <article class="certifications" data-page="certifications">
-        <section class="publications-section">
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="newspaper-outline"></ion-icon>
+        <!-- Research Focus -->
+        <div class="focus-cards">
+          <div class="focus-card reveal-card">
+            <ion-icon name="pulse-outline" aria-hidden="true"></ion-icon>
+            <div>
+              <h4>Research Direction</h4>
+              <p>Multimodal graph-learning architectures for neurological disorder prediction using structural MRI, DTI,
+                and genetic data integration.</p>
             </div>
-            <h3 class="h3">Research Publication</h3>
           </div>
-          <ul class="publications-grid">
-            <li class="pub-item-card featured-card">
-              <div class="recognition-glow-indicator"></div>
-              <div class="pub-header">
-                <div class="pub-icon"><ion-icon name="document-text-outline"></ion-icon></div>
-                <div class="pub-header-content">
-                  <h3 class="h3 pub-title">A Hybrid Transformer Model Approach for Precision Weed Detection</h3>
-                  <p class="pub-authors">S. Krishnan, M. Karuppasamypandiyan, and A. Manoj</p>
-                </div>
-              </div>
-              <p class="pub-venue">
-                <em>2025 4th International Conference on Advances in Computing, Communication, Embedded and Secure
-                  Systems (ACCESS)</em>, Ernakulam, India, 2025, pp. 1-7.
-              </p>
-              <p class="pub-doi">DOI: 10.1109/ACCESS65134.2025.11135583</p>
-              <div class="pub-links">
-                <a href="https://doi.org/10.1109/ACCESS65134.2025.11135583" target="_blank" rel="noopener noreferrer"
-                  class="pub-link-btn">
-                  <span>View Publication</span>
-                  <ion-icon name="open-outline"></ion-icon>
-                </a>
-              </div>
-            </li>
-          </ul>
-        </section>
-        <section class="certifications">
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="ribbon-outline"></ion-icon>
+          <div class="focus-card reveal-card">
+            <ion-icon name="git-network-outline" aria-hidden="true"></ion-icon>
+            <div>
+              <h4>Research Interests</h4>
+              <p>Graph Neural Networks, Graph Transformers, Multimodal Learning, Medical AI, NLP Systems, and
+                Explainable AI.</p>
             </div>
-            <h3 class="h3">Certifications</h3>
           </div>
-          <div class="cert-category-rail" aria-label="Certification categories">
-            <span class="skill-pill">AI/ML</span>
-            <span class="skill-pill">NLP</span>
-            <span class="skill-pill">Robotics</span>
-            <span class="skill-pill">Software Engineering</span>
-            <span class="skill-pill">Data Analytics</span>
-          </div>
-          <ul class="certifications-grid" id="major-moocs">
-            <li class="cert-item-no-img">
-              <div class="cert-header">
-                <div class="cert-icon"><ion-icon name="chatbubble-ellipses-outline"></ion-icon></div>
-                <div class="cert-header-content">
-                  <h3 class="h3 cert-title">Introduction to Large Language Models (LLMs)</h3>
-                  <p class="cert-category">AI/ML / NPTEL (IIT Madras) / October 2025</p>
-                </div>
-              </div>
-              <p class="cert-description">Foundations of Transformer architectures, attention, pre-training, and
-                fine-tuning pipelines for production-grade LLMs.</p>
-              <p class="cert-skills"><strong>Skills:</strong> LLMs, Deep Learning, Generative AI</p>
-            </li>
-            <li class="cert-item-no-img">
-              <div class="cert-header">
-                <div class="cert-icon"><ion-icon name="school-outline"></ion-icon></div>
-                <div class="cert-header-content">
-                  <h3 class="h3 cert-title">Introduction to Software Engineering</h3>
-                  <p class="cert-category">Software Engineering / Coursera (IBM) / October 2025</p>
-                </div>
-              </div>
-              <p class="cert-description">Practical overview of SDLC, version control, modular design, and collaborative
-                engineering workflows.</p>
-              <p class="cert-skills"><strong>Skills:</strong> Software Engineering Fundamentals</p>
-            </li>
-            <li class="cert-item-no-img">
-              <div class="cert-header">
-                <div class="cert-icon"><ion-icon name="color-palette-outline"></ion-icon></div>
-                <div class="cert-header-content">
-                  <h3 class="h3 cert-title">GenAI for UX Designers</h3>
-                  <p class="cert-category">NLP / Coursera / April 2025</p>
-                </div>
-              </div>
-              <p class="cert-description">Applying generative AI concepts to user flows, ideation, prototyping and UX
-                augmentation.</p>
-              <p class="cert-skills"><strong>Skills:</strong> Generative AI, UX Augmentation</p>
-            </li>
-            <li class="cert-item-no-img">
-              <div class="cert-header">
-                <div class="cert-icon"><ion-icon name="cloud-outline"></ion-icon></div>
-                <div class="cert-header-content">
-                  <h3 class="h3 cert-title">Generative AI Learning Path Specialization</h3>
-                  <p class="cert-category">AI/ML / Coursera (Google Cloud) / April 2025</p>
-                </div>
-              </div>
-              <p class="cert-description">End-to-end GenAI: model lifecycle, responsible AI, prompt patterns, and
-                deployment on cloud infra.</p>
-              <p class="cert-skills"><strong>Skills:</strong> GenAI, Responsible AI, Cloud Deployment</p>
-            </li>
-            <li class="cert-item-no-img">
-              <div class="cert-header">
-                <div class="cert-icon"><ion-icon name="flash-outline"></ion-icon></div>
-                <div class="cert-header-content">
-                  <h3 class="h3 cert-title">Prompt Engineering</h3>
-                  <p class="cert-category">NLP / Coursera (Infosys Springboard) / April 2025</p>
-                </div>
-              </div>
-              <p class="cert-description">System, user, and chain prompts; evaluation strategies to improve reliability
-                and output quality.</p>
-              <p class="cert-skills"><strong>Skills:</strong> Prompt Design, LLM Interaction</p>
-            </li>
-            <li class="cert-item-no-img">
-              <div class="cert-header">
-                <div class="cert-icon"><ion-icon name="bar-chart-outline"></ion-icon></div>
-                <div class="cert-header-content">
-                  <h3 class="h3 cert-title">Google Data Analytics</h3>
-                  <p class="cert-category">Data Analytics / Coursera (Google Career Cert) / July 2025</p>
-                </div>
-              </div>
-              <p class="cert-description">Cleaning, visualization & descriptive analysis workflows using SQL and R
-                tooling.</p>
-              <p class="cert-skills"><strong>Skills:</strong> SQL, R, Data Analysis</p>
-            </li>
-          </ul>
-          <button class="more-certs-btn" id="more-certs-btn" type="button">Show Additional MOOCs</button>
-          <ul class="certifications-grid hidden" id="additional-moocs" aria-hidden="true">
-            <li class="cert-item-no-img">
-              <div class="cert-header">
-                <div class="cert-icon"><ion-icon name="logo-python"></ion-icon></div>
-                <div class="cert-header-content">
-                  <h3 class="h3 cert-title">Programming, Data Structures & Algorithms Using Python</h3>
-                  <p class="cert-category">Software Engineering / NPTEL (IIT Madras) / Sept 2021</p>
-                </div>
-              </div>
-              <p class="cert-skills"><strong>Skills:</strong> Python, Algorithms, Data Structures</p>
-            </li>
-            <li class="cert-item-no-img">
-              <div class="cert-header">
-                <div class="cert-icon"><ion-icon name="navigate-outline"></ion-icon></div>
-                <div class="cert-header-content">
-                  <h3 class="h3 cert-title">Wheeled Mobile Robots</h3>
-                  <p class="cert-category">Robotics / NPTEL (IIT Madras) / Mar 2024</p>
-                </div>
-              </div>
-              <p class="cert-skills"><strong>Skills:</strong> Mobile Robotics</p>
-            </li>
-            <li class="cert-item-no-img">
-              <div class="cert-header">
-                <div class="cert-icon"><ion-icon name="construct-outline"></ion-icon></div>
-                <div class="cert-header-content">
-                  <h3 class="h3 cert-title">Automation in Production Systems & Management</h3>
-                  <p class="cert-category">Robotics / NPTEL (IIT Kharagpur) / Oct 2023</p>
-                </div>
-              </div>
-              <p class="cert-skills"><strong>Skills:</strong> Industrial Automation</p>
-            </li>
-            <li class="cert-item-no-img">
-              <div class="cert-header">
-                <div class="cert-icon"><ion-icon name="hardware-chip-outline"></ion-icon></div>
-                <div class="cert-header-content">
-                  <h3 class="h3 cert-title">Industrial Robots Skill Development Program</h3>
-                  <p class="cert-category">Robotics / Siemens CoE (NIT Trichy) / May 2023</p>
-                </div>
-              </div>
-              <p class="cert-skills"><strong>Skills:</strong> Robot Manipulation, RPA</p>
-            </li>
-          </ul>
-        </section>
-      </article>
+        </div>
+
+        <!-- Expertise domain pills -->
+        <div class="expertise-pills">
+          <span class="skill-pill"><ion-icon name="analytics-outline"></ion-icon> Deep Learning</span>
+          <span class="skill-pill"><ion-icon name="git-network-outline"></ion-icon> Graph Neural Networks</span>
+          <span class="skill-pill"><ion-icon name="chatbubble-ellipses-outline"></ion-icon> NLP</span>
+          <span class="skill-pill"><ion-icon name="eye-outline"></ion-icon> Computer Vision</span>
+          <span class="skill-pill"><ion-icon name="medical-outline"></ion-icon> Medical AI</span>
+          <span class="skill-pill"><ion-icon name="hardware-chip-outline"></ion-icon> Robotics &amp; ROS</span>
+          <span class="skill-pill"><ion-icon name="code-slash-outline"></ion-icon> Generative AI</span>
+          <span class="skill-pill"><ion-icon name="flask-outline"></ion-icon> XAI</span>
+        </div>
+      </div>
 
     </div>
-  </main>
+  </section>
 
+  <!-- ═══════════════════════════════════════
+       PROJECTS SECTION
+  ═══════════════════════════════════════ -->
+  <section id="projects" class="section projects-section" aria-labelledby="projects-heading">
+    <div class="section-container">
+      <div class="section-label" data-reveal>Projects</div>
+      <h2 class="section-heading centered" id="projects-heading" data-reveal>My Work</h2>
+      <p class="section-sub centered" data-reveal>Research platforms, AI systems, and engineering projects.</p>
+
+      <!-- Filter -->
+      <ul class="filter-list" data-reveal>
+        <li class="filter-item">
+          <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+        </li>
+        <li class="filter-item">
+          <button class="filter-btn" data-filter="ai/ml" aria-pressed="false">AI/ML</button>
+        </li>
+        <li class="filter-item">
+          <button class="filter-btn" data-filter="app-dev" aria-pressed="false">App Dev</button>
+        </li>
+        <li class="filter-item">
+          <button class="filter-btn" data-filter="data-science" aria-pressed="false">Data Science</button>
+        </li>
+        <li class="filter-item">
+          <button class="filter-btn" data-filter="robotics" aria-pressed="false">Robotics</button>
+        </li>
+      </ul>
+
+      <!-- Major projects -->
+      <ul class="project-grid" id="major-projects">
+        <li class="project-item-no-img featured-card reveal-card" data-category="healthtech ai/ml">
+          <div class="recognition-glow-indicator"></div>
+          <div class="project-header">
+            <div class="project-icon"><ion-icon name="pulse-outline"></ion-icon></div>
+            <div class="project-header-content">
+              <p class="project-label">Product Research Platform</p>
+              <h3 class="project-title">Health Mind AI</h3>
+              <p class="project-category">Privacy-aware multimodal health intelligence</p>
+              <p class="project-date">Dec 2025 - Present</p>
+            </div>
+          </div>
+          <p class="project-description">
+            Health Mind AI is a privacy-first prototype that connects home wellness workflows with structured
+            medical intelligence through local inference, secure orchestration, and explainable AI design.
+          </p>
+          <ul class="project-tech-list">
+            <li>On-device inference</li>
+            <li>Medical workflows</li>
+            <li>Privacy-first design</li>
+          </ul>
+          <div class="project-progress">
+            <div class="progress-label">
+              <span>Project Progress</span>
+              <span>50%</span>
+            </div>
+            <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"
+              aria-label="Project progress: 50%">
+              <div class="progress-fill" style="width: 50%;"></div>
+            </div>
+          </div>
+        </li>
+
+        <li class="project-item-no-img featured-card reveal-card" data-category="ai/ml data-science">
+          <div class="recognition-glow-indicator"></div>
+          <div class="project-header">
+            <div class="project-icon"><ion-icon name="analytics-outline"></ion-icon></div>
+            <div class="project-header-content">
+              <p class="project-label">Featured Research Project</p>
+              <h3 class="project-title">Multimodal Graph Learning for Early Alzheimer's Disease Prediction</h3>
+              <p class="project-category">Graph learning / medical AI / multimodal fusion</p>
+              <p class="project-date">Aug 2025 - May 2026</p>
+            </div>
+          </div>
+          <p class="project-description">
+            Research-oriented framework for early Alzheimer's Disease prediction using structural MRI, DTI
+            tractography, and SNP genetic data. The architecture combines graph neural networks, graph transformers,
+            attention-guided modality fusion, and salient node selection.
+          </p>
+          <ul class="project-tech-list">
+            <li>Graph Neural Networks</li>
+            <li>Graph Transformers</li>
+            <li>Attention fusion</li>
+            <li>DTI tractography</li>
+          </ul>
+        </li>
+
+        <li class="project-item-no-img reveal-card" data-category="ai/ml app-dev">
+          <div class="project-header">
+            <div class="project-icon"><ion-icon name="mic-outline"></ion-icon></div>
+            <div class="project-header-content">
+              <h3 class="project-title">Multilingual News Audio Translator (Flask UI)</h3>
+              <p class="project-category">Conversational pipeline / multilingual AI</p>
+              <p class="project-date">Jan 2025 - Apr 2025</p>
+            </div>
+          </div>
+          <p class="project-description">
+            End-to-end Flask UI that converts spoken news into translated audio. Uses Wav2Vec 2.0 for ASR, mBART
+            (with reinforcement learning) for neural machine translation, and FastSpeech 2 for TTS to produce
+            real-time multilingual news audio.
+          </p>
+          <div class="project-highlights">
+            <h4 class="project-highlights-heading">Key Highlights:</h4>
+            <ul class="project-key-features">
+            <li>ASR with Wav2Vec 2.0, NMT via mBART (+ RL), and TTS using FastSpeech 2</li>
+            <li>Real-time pipeline for converting news audio into translated speech</li>
+            <li>Flask UI for uploading audio and playing translated output</li>
+            </ul>
+          </div>
+          <div class="tech-label">Core Technologies &amp; Skills:</div>
+          <ul class="project-tech-list">
+            <li>Speech-to-text</li>
+            <li>Machine translation</li>
+            <li>Flask UI</li>
+          </ul>
+          <div class="project-links">
+            <a href="https://github.com/ashvinmanojk289/FLASK_UI_FOR_MULTILINGUAL_NEWS_AUDIO_TRANSLATOR"
+              class="project-link-btn" target="_blank" rel="noopener noreferrer"><span>GitHub</span> <ion-icon
+                name="logo-github"></ion-icon></a>
+          </div>
+        </li>
+
+        
+        <li class="project-item-no-img reveal-card" data-category="ai/ml">
+          <div class="project-header">
+            <div class="project-icon"><ion-icon name="document-text-outline"></ion-icon></div>
+            <div class="project-header-content">
+              <h3 class="project-title">PDF Query Application</h3>
+              <p class="project-category">NLP systems / document intelligence</p>
+              <p class="project-date">Jan 2024 - Jun 2024</p>
+            </div>
+          </div>
+          <p class="project-description">
+            Streamlit application that lets you "chat" with PDFs. Extracts document text, builds embeddings with
+            FAISS, and uses LangChain + Google Gemini Pro to answer natural-language queries against PDF content.
+          </p>
+          <div class="project-highlights">
+            <h4 class="project-highlights-heading">Key Highlights:</h4>
+            <ul class="project-key-features">
+            <li>Text extraction and smart chunking from PDFs</li>
+            <li>FAISS vector store for fast similarity search</li>
+            <li>LangChain + Gemini Pro for context-aware, LLM-driven answers</li>
+            <li>Streamlit UI for upload and interactive Q&A</li>
+            </ul>
+          </div>
+          <div class="tech-label">Core Technologies &amp; Skills:</div>
+          <ul class="project-tech-list">
+            <li>NLP parsing</li>
+            <li>Search indexing</li>
+            <li>Python tooling</li>
+          </ul>
+          <div class="project-links">
+            <a href="https://github.com/ashvinmanojk289/PDF-Query-Application" class="project-link-btn" target="_blank"
+              rel="noopener noreferrer"><span>GitHub</span> <ion-icon name="logo-github"></ion-icon></a>
+          </div>
+        </li>
+
+        <li class="project-item-no-img reveal-card" data-category="ai/ml robotics">
+          <div class="project-header">
+            <div class="project-icon"><ion-icon name="hardware-chip-outline"></ion-icon></div>
+            <div class="project-header-content">
+              <h3 class="project-title">Weed Detection Robot</h3>
+              <p class="project-category">Robotics / edge vision intelligence</p>
+              <p class="project-date">Apr 2025</p>
+            </div>
+          </div>
+          <p class="project-description">
+            ROS-based autonomous robot combining transformer-based vision models and ROS perception/control nodes
+            to detect weeds and trigger a precision herbicide sprayer for field-scale automation.
+          </p>
+          <div class="project-highlights">
+            <h4 class="project-highlights-heading">Key Highlights:</h4>
+            <ul class="project-key-features">
+            <li>Transformer-based vision model for real-time weed detection</li>
+            <li>ROS nodes for perception, navigation, and actuator control</li>
+            <li>Herbicide sprayer integration for precision application</li>
+            <li>Designed for edge deployment on Raspberry Pi / embedded hardware</li>
+            </ul>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/ashvinmanojk289/Weed-Detection-Robot" class="project-link-btn" target="_blank"
+              rel="noopener noreferrer"><span>GitHub</span> <ion-icon name="logo-github"></ion-icon></a>
+          </div>
+        </li>
+
+      </ul>
+
+      <button class="more-btn" id="more-projects-btn" type="button" aria-expanded="false"
+        aria-controls="additional-projects">
+        <span>Show Additional Projects</span>
+        <ion-icon name="chevron-down-outline" aria-hidden="true"></ion-icon>
+      </button>
+
+      <ul class="project-grid hidden" id="additional-projects" aria-hidden="true">
+        <li class="project-item-no-img reveal-card" data-category="ai/ml app-dev">
+          <div class="project-header">
+            <div class="project-icon"><ion-icon name="headset-outline"></ion-icon></div>
+            <div class="project-header-content">
+              <h3 class="project-title">Multilingual Audio Translator (Training &amp; Deployment)</h3>
+              <p class="project-category">Speech AI / model deployment</p>
+              <p class="project-date">Apr 2025</p>
+            </div>
+          </div>
+          <p class="project-description">
+            Training and deployment notebooks for speech AI: trains Wav2Vec 2.0 and mBART, exports model weights,
+            and provides reproducible pipelines to prepare multilingual audio translation models for production.
+          </p>
+          <div class="project-highlights">
+            <h4 class="project-highlights-heading">Key Highlights:</h4>
+            <ul class="project-key-features">
+            <li>Notebooks to train ASR (Wav2Vec 2.0) and NMT (mBART) models</li>
+            <li>Model export and reproducible training pipelines</li>
+            <li>Guides for packaging models for inference and deployment</li>
+            </ul>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/ashvinmanojk289/Multilingual-Audio-Translator" class="project-link-btn"
+              target="_blank" rel="noopener noreferrer"><span>GitHub</span> <ion-icon name="logo-github"></ion-icon></a>
+          </div>
+        </li>
+
+        
+
+        <li class="project-item-no-img reveal-card" data-category="robotics app-dev">
+          <div class="project-header">
+            <div class="project-icon"><ion-icon name="paw-outline"></ion-icon></div>
+            <div class="project-header-content">
+              <h3 class="project-title">4-Legged Emoji Bot (Quadrobot)</h3>
+              <p class="project-category">Robotics / interactive systems</p>
+              <p class="project-date">Jan 2025</p>
+            </div>
+          </div>
+          <p class="project-description">
+            Arduino Nano quadruped that displays emojis on an OLED and is controlled via a Bluetooth mobile app;
+            includes firmware, wiring diagrams, and demo mobile integration for interactive robotics demos.
+          </p>
+          <div class="project-highlights">
+            <h4 class="project-highlights-heading">Key Highlights:</h4>
+            <ul class="project-key-features">
+            <li>Arduino Nano firmware and servo-based quadruped locomotion</li>
+            <li>Bluetooth (HC-05) mobile app control and OLED emoji display</li>
+            <li>Assembly guides, circuit diagrams, and customization notes</li>
+            </ul>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/ashvinmanojk289/Quadrobot" class="project-link-btn" target="_blank"
+              rel="noopener noreferrer"><span>GitHub</span> <ion-icon name="logo-github"></ion-icon></a>
+          </div>
+        </li>
+
+        <li class="project-item-no-img reveal-card" data-category="ai/ml data-science">
+          <div class="project-header">
+            <div class="project-icon"><ion-icon name="shield-checkmark-outline"></ion-icon></div>
+            <div class="project-header-content">
+              <h3 class="project-title">Fraudulent Transaction Detection</h3>
+              <p class="project-category">Applied AI / anomaly detection</p>
+              <p class="project-date">Mar 2026</p>
+            </div>
+          </div>
+          <p class="project-description">
+            Flask web app and ML pipeline for fraudulent transaction detection: trains a Random Forest, handles class
+            imbalance, and serves model predictions through a CSV upload interface and dashboard.
+          </p>
+          <div class="project-highlights">
+            <h4 class="project-highlights-heading">Key Highlights:</h4>
+            <ul class="project-key-features">
+            <li>Training pipeline with data preprocessing and Random Forest model</li>
+            <li>Class imbalance handling and evaluation metrics (ROC, precision/recall)</li>
+            <li>Flask UI for uploading CSVs and viewing prediction results</li>
+            </ul>
+          </div>
+          <div class="tech-label">Core Technologies &amp; Skills:</div>
+          <ul class="project-tech-list">
+            <li>Classification</li>
+            <li>Feature engineering</li>
+            <li>Evaluation metrics</li>
+          </ul>
+          <div class="project-links">
+            <a href="https://github.com/ashvinmanojk289/Fraudulent-Transaction-Detection" class="project-link-btn"
+              target="_blank" rel="noopener noreferrer"><span>GitHub</span> <ion-icon name="logo-github"></ion-icon></a>
+          </div>
+        </li>
+
+        <li class="project-item-no-img reveal-card" data-category="data-science">
+          <div class="project-header">
+            <div class="project-icon"><ion-icon name="code-slash-outline"></ion-icon></div>
+            <div class="project-header-content">
+              <h3 class="project-title">Simple Google PageRank Algorithm</h3>
+              <p class="project-category">Graph algorithms / data science</p>
+              <p class="project-date">Jan 2025</p>
+            </div>
+          </div>
+          <p class="project-description">
+            Python implementation of PageRank using NetworkX with visualization; computes node authority scores and
+            demonstrates iterative convergence and graph-based ranking.
+          </p>
+          <div class="project-highlights">
+            <h4 class="project-highlights-heading">Key Highlights:</h4>
+            <ul class="project-key-features">
+            <li>PageRank computation with configurable damping and convergence criteria</li>
+            <li>Graph visualization using Matplotlib with node sizes by rank</li>
+            <li>Simple, runnable examples for experimenting with graph structures</li>
+            </ul>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/ashvinmanojk289/Simple-Google-PageRank-Algorithm" class="project-link-btn"
+              target="_blank" rel="noopener noreferrer"><span>GitHub</span> <ion-icon name="logo-github"></ion-icon></a>
+          </div>
+        </li>
+
+        <li class="project-item-no-img reveal-card" data-category="app-dev ai/ml">
+          <div class="project-header">
+            <div class="project-icon"><ion-icon name="language-outline"></ion-icon></div>
+            <div class="project-header-content">
+              <h3 class="project-title">Language Translator</h3>
+              <p class="project-category">NLP / API integration</p>
+              <p class="project-date">Jan 2025</p>
+            </div>
+          </div>
+          <p class="project-description">
+            Lightweight Python translator combining Hugging Face MarianMT models with an optional Google Translate
+            fallback for practical, quick text translation workflows and demos.
+          </p>
+          <div class="project-highlights">
+            <h4 class="project-highlights-heading">Key Highlights:</h4>
+            <ul class="project-key-features">
+            <li>Hugging Face MarianMT models for offline translation</li>
+            <li>Optional Google Translate integration as a fallback</li>
+            <li>Simple CLI/GUI usage for quick translations and demos</li>
+            </ul>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/ashvinmanojk289/Language-Translator" class="project-link-btn" target="_blank"
+              rel="noopener noreferrer"><span>GitHub</span> <ion-icon name="logo-github"></ion-icon></a>
+          </div>
+        </li>
+      </ul>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       EXPERIENCE SECTION
+  ═══════════════════════════════════════ -->
+  <section id="experience" class="section experience-section" aria-labelledby="exp-heading">
+    <div class="section-container">
+      <div class="section-label" data-reveal>Career</div>
+      <h2 class="section-heading" id="exp-heading" data-reveal>Experience</h2>
+
+      <ol class="exp-timeline">
+        <li class="exp-item reveal-card">
+          <div class="exp-dot" aria-hidden="true"></div>
+          <div class="exp-body">
+            <div class="exp-head">
+              <div>
+                <h3 class="exp-title">Software Engineer Intern</h3>
+                <p class="exp-company">Mastermine Technologies</p>
+              </div>
+              <span class="exp-date">Aug 2025 – May 2026</span>
+            </div>
+            <ul class="exp-bullets">
+              <li>Engineered backend services in Java Spring, frontend workflows in React.js, and Electron-based
+                desktop packaging for a cross-platform product stack.</li>
+              <li>Implemented an asynchronous photo-matching pipeline with Spring Scheduler, RabbitMQ, and Python
+                workers to keep processing resilient and scalable.</li>
+              <li>Developed a multi-agent LLM analytics assistant for automated insight generation and decision
+                support.</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="exp-item reveal-card">
+          <div class="exp-dot" aria-hidden="true"></div>
+          <div class="exp-body">
+            <div class="exp-head">
+              <div>
+                <h3 class="exp-title">Teaching Assistant</h3>
+                <p class="exp-company">Rajagiri School of Engineering and Technology</p>
+              </div>
+              <span class="exp-date">Dec 2025 – Mar 2026</span>
+            </div>
+            <ul class="exp-bullets">
+              <li>Conducted AI/ML and programming labs for undergraduate students with emphasis on structured
+                problem solving and reproducible workflows.</li>
+              <li>Supported viva evaluation, experiment verification, and practical assessments with clear academic
+                and technical documentation.</li>
+              <li>Mentored students on project architecture, debugging strategy, and concise technical
+                communication.</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="exp-item reveal-card">
+          <div class="exp-dot" aria-hidden="true"></div>
+          <div class="exp-body">
+            <div class="exp-head">
+              <div>
+                <h3 class="exp-title">Hardware Systems Intern</h3>
+                <p class="exp-company">Sunlux Technovations</p>
+              </div>
+              <span class="exp-date">Feb 2024 – Apr 2024</span>
+            </div>
+            <ul class="exp-bullets">
+              <li>Developed and debugged microprocessor programs in Assembly language for embedded workflows.</li>
+              <li>Collaborated on hardware-software co-design tasks and strengthened system-level implementation
+                discipline.</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="exp-item reveal-card">
+          <div class="exp-dot" aria-hidden="true"></div>
+          <div class="exp-body">
+            <div class="exp-head">
+              <div>
+                <h3 class="exp-title">Automation Intern</h3>
+                <p class="exp-company">SMEC Automation Pvt. Ltd.</p>
+              </div>
+              <span class="exp-date">May 2023 (5 days)</span>
+            </div>
+            <ul class="exp-bullets">
+              <li>Participated in industrial automation training focused on control systems, instrumentation, and
+                process reliability.</li>
+              <li>Gained hands-on exposure to PLCs, HMI configuration, and SCADA-based process monitoring
+                workflows.</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="exp-item reveal-card">
+          <div class="exp-dot" aria-hidden="true"></div>
+          <div class="exp-body">
+            <div class="exp-head">
+              <div>
+                <h3 class="exp-title">Robotics Intern</h3>
+                <p class="exp-company">Sinro Robotics Pvt. Ltd.</p>
+              </div>
+              <span class="exp-date">November 2022 (5 days)</span>
+            </div>
+            <ul class="exp-bullets">
+              <li>Completed a foundation program in robotics covering sensors, actuators, and microcontroller
+                integration.</li>
+              <li>Built robotic prototypes with Arduino-based control and implemented line-following and
+                obstacle-avoidance logic.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       EDUCATION & ACHIEVEMENTS SECTION
+  ═══════════════════════════════════════ -->
+  <section id="education" class="section education-section" aria-labelledby="edu-heading">
+    <div class="section-container">
+      <div class="edu-achievements-grid">
+
+        <!-- Achievements -->
+        <div class="achievements-col" data-reveal="left">
+          <div class="section-label">Recognition</div>
+          <h2 class="section-heading" id="edu-heading">Achievements</h2>
+
+          <!-- Featured Achievement -->
+          <div class="achievement-card featured-achievement reveal-card">
+            <div class="recognition-glow-indicator"></div>
+            <div class="ach-badge featured-badge">
+              <ion-icon name="trophy-outline" aria-hidden="true"></ion-icon>
+              <span>Featured Achievement</span>
+            </div>
+            <h3 class="ach-title">Selected for IndiaAI Fellowship 2025</h3>
+            <p class="ach-date">May 2026</p>
+            <p class="ach-org">IndiaAI Mission, Government of India</p>
+            <p class="ach-desc">
+              Selected for the prestigious IndiaAI Fellowship for research on <strong>Multimodal Graph Learning
+                for Early Alzheimer's Disease Classification</strong>, focusing on neuroimaging, graph learning,
+              and AI-driven healthcare systems.
+            </p>
+            <div class="ach-tags">
+              <span class="achievement-tag tag-featured">AI Research</span>
+              <span class="achievement-tag tag-featured">Fellowship</span>
+              <span class="achievement-tag tag-featured">Medical AI</span>
+              <span class="achievement-tag tag-featured">Graph Learning</span>
+            </div>
+          </div>
+
+          <!-- Secondary achievements -->
+          <div class="achievement-card reveal-card">
+            <div class="ach-badge">
+              <ion-icon name="medal-outline" aria-hidden="true"></ion-icon>
+              <span>Academic Topper</span>
+            </div>
+            <h3 class="ach-title">First Rank / Merit Topper – M.Tech CSE (AI/ML)</h3>
+            <p class="ach-date">May 2026</p>
+            <p class="ach-org">Rajagiri School of Engineering &amp; Technology</p>
+            <p class="ach-desc">
+              Recognized as Merit Topper in M.Tech Computer Science and Engineering (AI &amp; ML) for outstanding
+              academic performance, research-oriented learning, and advanced AI/ML project contributions.
+            </p>
+            <div class="ach-tags">
+              <span class="achievement-tag">Academic Excellence</span>
+              <span class="achievement-tag">AI &amp; ML</span>
+              <span class="achievement-tag">Research</span>
+            </div>
+          </div>
+
+          <div class="achievement-card reveal-card">
+            <div class="ach-badge">
+              <ion-icon name="ribbon-outline" aria-hidden="true"></ion-icon>
+              <span>University Rank</span>
+            </div>
+            <h3 class="ach-title">B.Tech Rank Holder with Honours</h3>
+            <p class="ach-date">June 2024</p>
+            <p class="ach-org">Adi Shankara Institute of Engineering and Technology</p>
+            <p class="ach-desc">
+              Graduated with Honours and secured University Rank in B.Tech Robotics &amp; Automation through
+              consistent academic excellence, technical innovation, and multidisciplinary engineering involvement.
+            </p>
+            <div class="ach-tags">
+              <span class="achievement-tag">University Rank</span>
+              <span class="achievement-tag">Robotics and Automation</span>
+              <span class="achievement-tag">Engineering Excellence</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Education -->
+        <div class="education-col" data-reveal="right">
+          <div class="section-label">Academic</div>
+          <h2 class="section-heading">Education</h2>
+
+          <ol class="edu-timeline">
+            <li class="edu-item reveal-card">
+              <div class="edu-dot" aria-hidden="true"></div>
+              <div class="edu-body">
+                <h3 class="edu-degree">MTech in Computer Science and Engineering (AI/ML)</h3>
+                <p class="edu-inst">Rajagiri School of Engineering and Technology</p>
+                <div class="edu-meta">
+                  <span class="edu-date">Aug 2024 – May 2026</span>
+                  <span class="edu-score">CGPA: 9.71</span>
+                </div>
+              </div>
+            </li>
+            <li class="edu-item reveal-card">
+              <div class="edu-dot" aria-hidden="true"></div>
+              <div class="edu-body">
+                <h3 class="edu-degree">BTech (Honours) in Robotics and Automation</h3>
+                <p class="edu-inst">Adi Shankara Institute of Engineering and Technology</p>
+                <div class="edu-meta">
+                  <span class="edu-date">Oct 2020 – Jun 2024</span>
+                  <span class="edu-score">CGPA: 9.54</span>
+                </div>
+              </div>
+            </li>
+            <li class="edu-item reveal-card">
+              <div class="edu-dot" aria-hidden="true"></div>
+              <div class="edu-body">
+                <h3 class="edu-degree">Higher Secondary (12th) – Computer/Maths</h3>
+                <p class="edu-inst">St. Mary's Public School, Thamarachal</p>
+                <div class="edu-meta">
+                  <span class="edu-date">2020</span>
+                  <span class="edu-score">92.6%</span>
+                </div>
+              </div>
+            </li>
+            <li class="edu-item reveal-card">
+              <div class="edu-dot" aria-hidden="true"></div>
+              <div class="edu-body">
+                <h3 class="edu-degree">High School (10th)</h3>
+                <p class="edu-inst">St. Mary's Public School, Thamarachal</p>
+                <div class="edu-meta">
+                  <span class="edu-date">2020</span>
+                  <span class="edu-score">90.6%</span>
+                </div>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications" class="section certifications-section" aria-labelledby="cert-heading">
+    <div class="section-container">
+      <div class="section-label" data-reveal>Credentials</div>
+      <h2 class="section-heading" id="cert-heading" data-reveal>Publications</h2>
+
+      <div class="pub-feature reveal-card">
+        <div class="recognition-glow-indicator"></div>
+        <div class="pub-icon-wrap">
+          <ion-icon name="newspaper-outline" aria-hidden="true"></ion-icon>
+        </div>
+        <div class="pub-content">
+          <span class="pub-label">IEEE Research Publication</span>
+          <h3 class="pub-title">A Hybrid Transformer Model Approach for Precision Weed Detection</h3>
+          <p class="pub-authors">S. Krishnan, M. Karuppasamypandiyan, and A. Manoj</p>
+          <p class="pub-venue">
+            <em>2025 4th International Conference on Advances in Computing, Communication, Embedded and Secure
+              Systems (ACCESS)</em>, Ernakulam, India, 2025, pp. 1-7.
+          </p>
+          <p class="pub-doi">DOI: 10.1109/ACCESS65134.2025.11135583</p>
+          <a href="https://doi.org/10.1109/ACCESS65134.2025.11135583" target="_blank" rel="noopener noreferrer"
+            class="pub-link-btn" id="pub-view-link">
+            <span>View Publication</span>
+            <ion-icon name="open-outline" aria-hidden="true"></ion-icon>
+          </a>
+        </div>
+      </div>
+
+      <h2 class="section-heading" data-reveal>Certifications</h2>
+
+      <!-- Major certs -->
+      <ul class="cert-grid" id="major-moocs">
+        <li class="cert-card reveal-card">
+          <div class="cert-icon"><ion-icon name="chatbubble-ellipses-outline" aria-hidden="true"></ion-icon></div>
+          <div class="cert-body">
+            <h3 class="cert-title">Introduction to Large Language Models (LLMs)</h3>
+            <p class="cert-meta">AI/ML · NPTEL (IIT Madras) · October 2025</p>
+            <p class="cert-skills"><strong>Skills:</strong> LLMs, Deep Learning, Generative AI</p>
+          </div>
+        </li>
+        <li class="cert-card reveal-card">
+          <div class="cert-icon"><ion-icon name="school-outline" aria-hidden="true"></ion-icon></div>
+          <div class="cert-body">
+            <h3 class="cert-title">Introduction to Software Engineering</h3>
+            <p class="cert-meta">Software Engineering · Coursera (IBM) · October 2025</p>
+            <p class="cert-skills"><strong>Skills:</strong> Software Engineering Fundamentals</p>
+          </div>
+        </li>
+        <li class="cert-card reveal-card">
+          <div class="cert-icon"><ion-icon name="color-palette-outline" aria-hidden="true"></ion-icon></div>
+          <div class="cert-body">
+            <h3 class="cert-title">GenAI for UX Designers</h3>
+            <p class="cert-meta">NLP · Coursera · April 2025</p>
+            <p class="cert-skills"><strong>Skills:</strong> Generative AI, UX Augmentation</p>
+          </div>
+        </li>
+        <li class="cert-card reveal-card">
+          <div class="cert-icon"><ion-icon name="cloud-outline" aria-hidden="true"></ion-icon></div>
+          <div class="cert-body">
+            <h3 class="cert-title">Generative AI Learning Path Specialization</h3>
+            <p class="cert-meta">AI/ML · Coursera (Google Cloud) · April 2025</p>
+            <p class="cert-skills"><strong>Skills:</strong> GenAI, Responsible AI, Cloud Deployment</p>
+          </div>
+        </li>
+        <li class="cert-card reveal-card">
+          <div class="cert-icon"><ion-icon name="flash-outline" aria-hidden="true"></ion-icon></div>
+          <div class="cert-body">
+            <h3 class="cert-title">Prompt Engineering</h3>
+            <p class="cert-meta">NLP · Coursera (Infosys Springboard) · April 2025</p>
+            <p class="cert-skills"><strong>Skills:</strong> Prompt Design, LLM Interaction</p>
+          </div>
+        </li>
+        <li class="cert-card reveal-card">
+          <div class="cert-icon"><ion-icon name="bar-chart-outline" aria-hidden="true"></ion-icon></div>
+          <div class="cert-body">
+            <h3 class="cert-title">Google Data Analytics</h3>
+            <p class="cert-meta">Data Analytics · Coursera (Google Career Cert) · July 2025</p>
+            <p class="cert-skills"><strong>Skills:</strong> SQL, R, Data Analysis</p>
+          </div>
+        </li>
+        <li class="cert-card reveal-card">
+          <div class="cert-icon"><ion-icon name="logo-python" aria-hidden="true"></ion-icon></div>
+          <div class="cert-body">
+            <h3 class="cert-title">Programming, Data Structures &amp; Algorithms Using Python</h3>
+            <p class="cert-meta">Software Engineering · NPTEL (IIT Madras) · Sept 2021</p>
+            <p class="cert-skills"><strong>Skills:</strong> Python, Algorithms, Data Structures</p>
+          </div>
+        </li>
+        <li class="cert-card reveal-card">
+          <div class="cert-icon"><ion-icon name="navigate-outline" aria-hidden="true"></ion-icon></div>
+          <div class="cert-body">
+            <h3 class="cert-title">Wheeled Mobile Robots</h3>
+            <p class="cert-meta">Robotics · NPTEL (IIT Madras) · Mar 2024</p>
+            <p class="cert-skills"><strong>Skills:</strong> Mobile Robotics</p>
+          </div>
+        </li>
+        <li class="cert-card reveal-card">
+          <div class="cert-icon"><ion-icon name="construct-outline" aria-hidden="true"></ion-icon></div>
+          <div class="cert-body">
+            <h3 class="cert-title">Automation in Production Systems &amp; Management</h3>
+            <p class="cert-meta">Robotics · NPTEL (IIT Kharagpur) · Oct 2023</p>
+            <p class="cert-skills"><strong>Skills:</strong> Industrial Automation</p>
+          </div>
+        </li>
+      </ul>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       CONTACT SECTION
+  ═══════════════════════════════════════ -->
+  <section id="contact" class="section contact-section" aria-labelledby="contact-heading">
+    <div class="section-container">
+      <div class="section-label" data-reveal>Get in touch</div>
+      <h2 class="section-heading centered" id="contact-heading" data-reveal>Contact Me</h2>
+      <p class="section-sub centered" data-reveal>
+        Open to research collaborations, AI/ML projects, and engineering opportunities. Let's build something
+        meaningful.
+      </p>
+
+      <div class="contact-grid">
+
+        <!-- Contact Form -->
+        <div class="contact-form-wrap" data-reveal="left">
+          <form class="contact-form" id="contactForm" method="POST" action="https://getform.io/f/adrddnka"
+            novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="contact-name" class="form-label">Your Name</label>
+                <input type="text" id="contact-name" name="name" class="form-input" placeholder="John Doe" required
+                  autocomplete="name">
+              </div>
+              <div class="form-group">
+                <label for="contact-email" class="form-label">Email Address</label>
+                <input type="email" id="contact-email" name="email" class="form-input" placeholder="john@example.com"
+                  required autocomplete="email">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="contact-subject" class="form-label">Subject</label>
+              <input type="text" id="contact-subject" name="subject" class="form-input"
+                placeholder="Project collaboration / Research inquiry" required>
+            </div>
+            <div class="form-group">
+              <label for="contact-message" class="form-label">Message</label>
+              <textarea id="contact-message" name="message" class="form-textarea" rows="5"
+                placeholder="Tell me about your project or inquiry..." required></textarea>
+            </div>
+            <button type="submit" class="btn-primary form-submit" id="contact-submit">
+              <ion-icon name="paper-plane-outline" aria-hidden="true"></ion-icon>
+              <span>Send Message</span>
+            </button>
+          </form>
+        </div>
+
+
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════ -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <span class="footer-name">AM</span>
+        <span class="footer-dot" aria-hidden="true">.</span>
+      </div>
+      <div class="footer-social">
+        <a href="https://www.linkedin.com/in/ashvinmanojk289" target="_blank" rel="noopener noreferrer"
+          class="footer-social-link" aria-label="LinkedIn">
+          <ion-icon name="logo-linkedin" aria-hidden="true"></ion-icon>
+        </a>
+        <a href="https://github.com/ashvinmanojk289" target="_blank" rel="noopener noreferrer"
+          class="footer-social-link" aria-label="GitHub">
+          <ion-icon name="logo-github" aria-hidden="true"></ion-icon>
+        </a>
+        <a href="mailto:ashvinmanojk@gmail.com" class="footer-social-link" aria-label="Email">
+          <ion-icon name="mail-outline" aria-hidden="true"></ion-icon>
+        </a>
+        <a href="assets/Ashvin Manoj Resume.pdf" class="footer-social-link" aria-label="Download Resume" download>
+          <ion-icon name="download-outline" aria-hidden="true"></ion-icon>
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="current-year"></span> Ashvin Manoj. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════
+       MODAL
+  ═══════════════════════════════════════ -->
   <div class="modal-container" data-modal-container data-overlay>
     <div class="modal-content">
-      <button class="modal-close-btn" data-modal-close-btn>
+      <button class="modal-close-btn" data-modal-close-btn aria-label="Close modal">
         <ion-icon name="close-outline"></ion-icon>
       </button>
       <div class="modal-body">
-        <h3 class="h3 modal-title">Project Title</h3>
+        <h3 class="modal-title">Project Title</h3>
         <p class="modal-category">Category</p>
-        <div class="modal-text-content">
-        </div>
+        <div class="modal-text-content"></div>
       </div>
     </div>
   </div>
 
+  <!-- ═══════════════════════════════════════
+       AI PORTFOLIO ASSISTANT
+  ═══════════════════════════════════════ -->
   <section class="portfolio-assistant" id="portfolioAssistant" aria-label="AI Portfolio Assistant">
-
-
     <div class="assistant-backdrop" id="assistantBackdrop" hidden></div>
-
     <aside class="assistant-panel" id="assistantPanel" aria-hidden="true">
       <header class="assistant-header">
         <div class="assistant-header-copy">
@@ -1081,8 +1166,8 @@
         <article class="assistant-message assistant-message-bot assistant-message-intro is-visible">
           <div class="assistant-message-badge">AI</div>
           <div class="assistant-message-body">
-            <p>I can explain projects, research direction, technical skills, publications, experience, and resume links.
-              Ask in plain language or choose a prompt.</p>
+            <p>I can explain projects, research direction, technical skills, publications, experience, and resume
+              links. Ask in plain language or choose a prompt.</p>
           </div>
         </article>
       </div>
@@ -1105,6 +1190,7 @@
     </aside>
   </section>
 
+  <!-- Scripts -->
   <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js" defer></script>
   <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js" defer></script>
   <script src="script.js" defer></script>
