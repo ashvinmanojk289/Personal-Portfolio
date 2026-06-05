@@ -968,14 +968,7 @@ function initPortfolioAssistant() {
             return "Goodbye! Thanks for visiting Ashvin's portfolio. Feel free to reach out to him via the contact form below.";
         }
 
-        // 2. Check technical concepts glossary (with strict word boundaries)
-        for (const entry of TECHNICAL_GLOSSARY) {
-            if (entry.keywords.some(kw => new RegExp('\\b' + kw.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&') + '\\b', 'i').test(q))) {
-                return entry.answer;
-            }
-        }
-
-        // 3. Match from Knowledge Base by counting matches strictly
+        // 2. Pre-calculate Knowledge Base match score
         let bestKbItem = null;
         let maxKbScore = 0;
 
@@ -983,7 +976,7 @@ function initPortfolioAssistant() {
             let score = 0;
             item.keywords.forEach(kw => {
                 const escaped = kw.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
-                const regex = new RegExp('\\b' + escaped + '\\b', 'i');
+                const regex = new RegExp('\\b' + escaped + '(s|es)?\\b', 'i');
                 if (regex.test(q)) {
                     score += 3; // Word boundary match
                 } else if (q.includes(kw.toLowerCase()) && kw.length > 3) {
@@ -992,7 +985,8 @@ function initPortfolioAssistant() {
             });
 
             // Check topic matches
-            if (new RegExp('\\b' + item.topic.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&') + '\\b', 'i').test(q)) {
+            const topicEscaped = item.topic.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
+            if (new RegExp('\\b' + topicEscaped + '(s|es)?\\b', 'i').test(q)) {
                 score += 4;
             }
 
@@ -1002,16 +996,28 @@ function initPortfolioAssistant() {
             }
         }
 
-        // Apply strict score threshold to avoid false matches (e.g. matching "tech" inside "technovations")
+        // 3. If we have a strong KB match (e.g., matching topic or multiple keywords), use it first
+        if (maxKbScore >= 5.0 && bestKbItem) {
+            return bestKbItem.answer;
+        }
+
+        // 4. Check technical concepts glossary (with strict word boundaries + optional plural suffix)
+        for (const entry of TECHNICAL_GLOSSARY) {
+            if (entry.keywords.some(kw => new RegExp('\\b' + kw.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&') + '(s|es)?\\b', 'i').test(q))) {
+                return entry.answer;
+            }
+        }
+
+        // 5. Fall back to moderate KB matches if glossary didn't intercept
         if (maxKbScore >= 2.5 && bestKbItem) {
             return bestKbItem.answer;
         }
 
-        // 4. Try live DOM search of the page content
+        // 6. Try live DOM search of the page content
         const domResult = searchPortfolioDOM(query);
         if (domResult) return domResult;
 
-        // 5. Generic intelligent fallback
+        // 7. Generic intelligent fallback
         return `I couldn't find a direct answer to "${query}" in my knowledge base. However, you can ask about:
 - **Research:** IndiaAI Fellowship, MAGMF-Net, neuroimaging.
 - **Projects:** news audio translator, PDF querying, Health Mind AI.
@@ -1026,42 +1032,42 @@ function buildKnowledgeBase() {
     return [
         {
             topic: 'introduction',
-            keywords: ['who', 'about', 'ashvin', 'introduce', 'yourself'],
+            keywords: ['who', 'about', 'ashvin', 'introduce', 'yourself', 'bio', 'profile', 'background'],
             answer: "**Ashvin Manoj** is an AI/ML engineer and researcher completing M.Tech in AI & ML at Rajagiri School of Engineering and Technology (CGPA: 9.71). He focuses on multimodal intelligent systems, graph learning, medical AI, and transformer-based NLP."
         },
         {
             topic: 'research interests',
-            keywords: ['research', 'interest', 'focus', 'topic', 'study'],
+            keywords: ['research', 'interest', 'focus', 'topic', 'study', 'studies'],
             answer: "Ashvin's research interests include:\n- **Graph Neural Networks & Graph Transformers**\n- **Multimodal Learning** (MRI, DTI, genomic data)\n- **Medical AI** (neuroimaging, clinical prediction)\n- **NLP Systems** (RAG, LLMs, multilingual pipelines)\n- **Explainable AI (XAI)**"
         },
         {
             topic: 'alzheimer project',
-            keywords: ['alzheimer', 'magmf', 'multimodal graph', 'mri', 'dti', 'snp', 'neuroimaging', 'disease'],
+            keywords: ['alzheimer', 'alzheimers', 'magmf', 'magmf-net', 'multimodal graph', 'mri', 'dti', 'snp', 'neuroimaging', 'disease', 'prediction'],
             answer: "**Multimodal Graph Learning for Early Alzheimer's Disease Prediction** is Ashvin's primary research project (Aug 2025 – May 2026). It fuses structural MRI, DTI tractography, and SNP genetic data using **Graph Neural Networks**, **Graph Transformers**, and attention-guided modality fusion for early AD classification. This work is backed by the **IndiaAI Fellowship 2025**."
         },
         {
             topic: 'indiaai fellowship',
-            keywords: ['indiaai', 'fellowship', 'government', 'award', 'achievement', 'recognition'],
+            keywords: ['indiaai', 'fellowship', 'government', 'award', 'achievement', 'recognition', 'india ai'],
             answer: "Ashvin was **selected for the IndiaAI Fellowship 2025** by the IndiaAI Mission, Government of India (May 2026). The fellowship recognises his research on Multimodal Graph Learning for Early Alzheimer's Disease Classification — one of his top achievements."
         },
         {
             topic: 'nlp projects',
-            keywords: ['nlp', 'language', 'translation', 'speech', 'multilingual', 'audio', 'pdf', 'query'],
+            keywords: ['nlp', 'language', 'translation', 'speech', 'multilingual', 'audio', 'pdf', 'query', 'nlp project', 'translator'],
             answer: "Ashvin's NLP/speech projects include:\n- **Multilingual News Audio Translator (Flask UI)** — Wav2Vec 2.0 + mBART pipeline\n- **PDF Query Application** — natural language document intelligence\n- **Language Translator** — multilingual GUI tool\n- **Multilingual Audio Translator (Training & Deployment)** — end-to-end model training to inference"
         },
         {
             topic: 'skills',
-            keywords: ['skill', 'technology', 'tech', 'stack', 'tools', 'python', 'pytorch', 'framework'],
+            keywords: ['skill', 'technology', 'tech', 'stack', 'tool', 'python', 'pytorch', 'framework', 'technologies', 'skillset'],
             answer: "**Core Technical Skills:**\n- **AI/ML:** PyTorch, HuggingFace, Scikit-Learn, GNNs, Transformers\n- **NLP:** RAG, LLMs, multilingual pipelines, prompt engineering\n- **Computer Vision:** CNNs, object detection, medical imaging\n- **Backend:** FastAPI, Java Spring, Python\n- **Frontend:** React.js, Next.js\n- **Robotics:** ROS, Arduino, sensor fusion\n- **Data:** SQL, ChromaDB, R"
         },
         {
             topic: 'experience',
-            keywords: ['experience', 'job', 'work', 'intern', 'company', 'mastermine', 'teaching', 'smec', 'sunlux', 'sinro', 'automation'],
+            keywords: ['experience', 'job', 'work', 'intern', 'company', 'companies', 'mastermine', 'teaching', 'smec', 'sunlux', 'sinro', 'automation', 'internship', 'employment', 'career', 'role'],
             answer: "**Work Experience:**\n- **Software Engineer Intern** @ Mastermine Technologies (Aug 2025 – May 2026) — Spring, React, RabbitMQ, multi-agent LLM assistant\n- **Teaching Assistant** @ RSET (Dec 2025 – Mar 2026) — AI/ML labs, mentoring\n- **Hardware Systems Intern** @ Sunlux Technovations (Feb–Apr 2024)\n- **Automation Intern** @ SMEC Automation (May 2023)\n- **Robotics Intern** @ Sinro Robotics (Nov 2022)"
         },
         {
             topic: 'education',
-            keywords: ['education', 'degree', 'university', 'college', 'cgpa', 'grade', 'mtech', 'btech'],
+            keywords: ['education', 'degree', 'university', 'college', 'cgpa', 'grade', 'mtech', 'btech', 'studies', 'study'],
             answer: "**Education:**\n- **M.Tech CSE (AI/ML)** — Rajagiri School of Engineering & Technology | CGPA: **9.71** | 2024–2026 *(Merit Topper)*\n- **B.Tech (Hons) Robotics & Automation** — Adi Shankara Institute | CGPA: **9.54** | 2020–2024 *(University Rank Holder)*"
         },
         {
@@ -1071,7 +1077,7 @@ function buildKnowledgeBase() {
         },
         {
             topic: 'contact',
-            keywords: ['contact', 'email', 'phone', 'linkedin', 'github', 'reach', 'hire', 'collaborate'],
+            keywords: ['contact', 'email', 'phone', 'linkedin', 'github', 'reach', 'hire', 'collaborate', 'social'],
             answer: "You can reach Ashvin via:\n- **Email:** ashvinmanojk@gmail.com\n- **Phone:** (+91) 88482 36253\n- **LinkedIn:** [ashvinmanojk289](https://www.linkedin.com/in/ashvinmanojk289)\n- **GitHub:** [ashvinmanojk289](https://github.com/ashvinmanojk289)\n\nOr use the **Contact form** on this page!"
         },
         {
@@ -1088,6 +1094,26 @@ function buildKnowledgeBase() {
             topic: 'certifications',
             keywords: ['certification', 'certificate', 'course', 'mooc', 'nptel', 'coursera', 'google'],
             answer: "**Notable Certifications:**\n- Introduction to LLMs — NPTEL (IIT Madras)\n- Generative AI Learning Path — Coursera (Google Cloud)\n- Prompt Engineering — Infosys Springboard\n- Google Data Analytics — Google Career Certificates\n- GenAI for UX Designers — Coursera\n- Industrial Robots — Siemens CoE (NIT Trichy)\n- Wheeled Mobile Robots — NPTEL (IIT Madras)"
+        },
+        {
+            topic: 'weed detection robot',
+            keywords: ['weed', 'robot', 'agriculture', 'detection', 'precision', 'sprayer', 'hybrid transformer', 'access'],
+            answer: "**Precision Weed Detection Robot** is an autonomous ROS-based robot project (Apr 2025). It combines transformer-based vision models and ROS perception/control nodes to detect weeds and trigger a precision herbicide sprayer. Ashvin published a paper on this topic: *A Hybrid Transformer Model Approach for Precision Weed Detection* at the 2025 IEEE ACCESS Conference."
+        },
+        {
+            topic: 'fraudulent transaction detection',
+            keywords: ['fraud', 'transaction', 'detection', 'anomaly', 'random forest', 'finance', 'flask app'],
+            answer: "**Fraudulent Transaction Detection** is an applied AI/ML project (Mar 2026). It features a Python ML pipeline using Random Forest (handling class imbalance via SMOTE and evaluating on ROC, precision/recall metrics) and serves real-time predictions via a Flask web dashboard that supports CSV uploads."
+        },
+        {
+            topic: 'quadrobot',
+            keywords: ['quadrobot', 'emoji bot', 'quadruped', 'arduino', 'bluetooth', 'servo', 'locomotion'],
+            answer: "**4-Legged Emoji Bot (Quadrobot)** is an interactive robotics project (Jan 2025). Built with an Arduino Nano, it features servo-based quadruped locomotion and displays emojis on an OLED screen. It can be controlled wirelessly via a custom Bluetooth mobile application."
+        },
+        {
+            topic: 'pagerank',
+            keywords: ['pagerank', 'page rank', 'google', 'networkx', 'graph algorithm', 'ranking'],
+            answer: "**Simple Google PageRank Algorithm** is a graph analytics data science project (Jan 2025). It is a Python implementation of the classic PageRank algorithm using NetworkX and Matplotlib to calculate and visualize node authority scores and convergence in directed graphs."
         }
     ];
 }
