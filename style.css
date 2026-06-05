@@ -685,6 +685,36 @@ body.menu-open {
   cursor: pointer;
 }
 
+/* mobile-only copy of the assistant FAB (hidden on larger screens) */
+#assistantFabMobile { display: none; }
+
+/* Hide native scrollbars globally while preserving scrolling behavior */
+html, body {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+  width: 0; height: 0;
+}
+
+/* Also hide on common scrollable containers used in the site */
+.assistant-messages::-webkit-scrollbar,
+.skills-marquee-track::-webkit-scrollbar,
+.nav-menu::-webkit-scrollbar,
+.section-container::-webkit-scrollbar {
+  display: none;
+}
+.assistant-messages,
+.skills-marquee-track,
+.nav-menu,
+.section-container {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 .nav-icon-btn:hover {
   background: var(--accent-glow);
   border-color: var(--accent-border);
@@ -942,6 +972,33 @@ body.menu-open {
   width: clamp(260px, 36vw, 380px);
   height: clamp(260px, 36vw, 380px);
   animation: heroFadeIn 0.8s 0.3s var(--t3) both;
+}
+
+/* Avatar interactive hover state for pointer devices */
+.avatar-scene {
+  perspective: 900px;
+}
+
+.avatar-scene.is-hover .avatar-frame {
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s var(--t2);
+  transform-style: preserve-3d;
+}
+
+.avatar-scene.is-hover .avatar-ring {
+  transition: transform 0.6s linear;
+}
+
+/* Subtle movement for the glow */
+.avatar-scene.is-hover .avatar-glow {
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+/* Disable hover interactions on touch devices */
+@media (hover: none), (pointer: coarse) {
+  .avatar-scene { perspective: none; }
+  .avatar-scene.is-hover .avatar-frame,
+  .avatar-scene.is-hover .avatar-ring,
+  .avatar-scene.is-hover .avatar-glow { transition: none; transform: none !important; }
 }
 
 /* Rotating conic-gradient ring */
@@ -2996,6 +3053,152 @@ body.menu-open {
   background: var(--accent);
   border-color: var(--accent);
   color: #fff;
+}
+
+/* Mobile-only responsive adjustments (phones/tablets under 768px)
+   These rules intentionally target small screens only and do not
+   change desktop/laptop layouts. */
+@media (max-width: 768px) {
+  :root {
+    --container-pad: 18px;
+    --section-pad: 40px;
+    --navbar-h: 64px;
+  }
+
+  /* Mobile navigation: show hamburger and make menu full-screen panel */
+  .nav-hamburger,
+  #navHamburger {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+
+  .nav-menu {
+    position: fixed;
+    top: var(--navbar-h);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--bg-main);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+    overflow-y: auto;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-6px);
+    transition: opacity 0.22s ease, transform 0.24s var(--t2);
+    z-index: 1000;
+  }
+
+  .nav-menu.open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  /* Hide the nav links on mobile per request (no Home/About/Projects etc.) */
+  .nav-list {
+    display: none;
+  }
+
+  .nav-link {
+    padding: 14px 12px;
+    font-size: 1.6rem;
+    width: 100%;
+    border-radius: 8px;
+  }
+
+  .nav-actions {
+    margin-top: auto;
+    width: 100%;
+    display: flex;
+    gap: 12px;
+    justify-content: flex-start;
+  }
+
+  /* Hide the original assistant button inside the menu on mobile; we'll show a dedicated mobile FAB */
+  .nav-menu .nav-icon-btn#assistantFab {
+    display: none;
+  }
+
+  /* Mobile assistant button visibility */
+  #assistantFabMobile { display: flex; }
+
+
+@media (max-width: 768px) {
+  /* Pin the mobile assistant above the nav-menu so taps reach it */
+  #assistantFabMobile {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    width: 48px;
+    height: 48px;
+    z-index: 3001 !important;
+    pointer-events: auto !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    background: var(--assistant-fab-bg);
+    border: var(--assistant-fab-border);
+  }
+}
+  /* Hero: stack into a single column and tighten spacing */
+  .hero-container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding-top: 14px;
+    padding-bottom: 28px;
+  }
+
+  .hero-greeting {
+    font-size: clamp(2.6rem, 10vw, 5.2rem);
+  }
+
+  .hero-subname {
+    font-size: clamp(1.6rem, 6vw, 3rem);
+  }
+
+  .hero-bio {
+    max-width: 100%;
+    font-size: 1.32rem;
+  }
+
+  .hero-cta { gap: 12px; }
+
+  .avatar-scene {
+    width: clamp(160px, 36vw, 260px);
+    height: clamp(160px, 36vw, 260px);
+  }
+
+  .avatar-frame:hover { transform: none; }
+
+  /* Make skill marquee smaller & more readable */
+  .skills-marquee-wrap { padding: 10px 0; }
+  .skills-marquee-inner span { padding: 0 12px; font-size: 1.08rem; }
+
+  /* Sections stack */
+  .about-grid,
+  .edu-achievements-grid,
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-container { padding-inline: 18px; }
+
+  /* Improve touch targets */
+  .btn-primary, .btn-secondary, .more-btn { padding: 14px 18px; font-size: 1.4rem; }
+
+  /* Reduce background canvas intensity on mobile for performance */
+  #ai-bg { opacity: 0.28; }
+
+  /* Slightly reduce hero min-height to avoid excessive vertical space */
+  .hero-section { min-height: 72vh; }
+
+  /* Footer stacking */
+  .footer-container { grid-template-columns: 1fr; gap: 12px; }
 }
 
 

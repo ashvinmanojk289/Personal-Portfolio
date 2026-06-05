@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initCurrentYear();
     initStatCounters();
     initRevealOnScroll();
+    initAvatarInteraction();
     initProjectFilter();
     initMoreCertsToggle();
     initMoreProjectsToggle();
@@ -200,6 +201,70 @@ function initRevealOnScroll() {
     }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
 
     revealTargets.forEach(el => observer.observe(el));
+}
+
+/* ─────────────────────────────────────────
+   AVATAR INTERACTION (mouse tilt / parallax)
+───────────────────────────────────────── */
+function initAvatarInteraction() {
+    const scene = document.querySelector('.avatar-scene');
+    if (!scene) return;
+
+    // Only activate for fine pointer devices that support hover
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+    const frame = scene.querySelector('.avatar-frame');
+    const ring = scene.querySelector('.avatar-ring');
+    const glow = scene.querySelector('.avatar-glow');
+    if (!frame) return;
+
+    let rafId = null;
+
+    const reset = () => {
+        frame.style.transform = '';
+        if (ring) ring.style.transform = '';
+        if (glow) { glow.style.transform = ''; glow.style.opacity = ''; }
+        scene.classList.remove('is-hover');
+    };
+
+    const onMove = (e) => {
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(() => {
+            const rect = scene.getBoundingClientRect();
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top + rect.height / 2;
+            const dx = (e.clientX - cx) / (rect.width / 2); // -1..1
+            const dy = (e.clientY - cy) / (rect.height / 2); // -1..1
+
+            const rotateY = Math.max(-12, Math.min(12, dx * 12));
+            const rotateX = Math.max(-10, Math.min(10, -dy * 10));
+            const translateX = Math.max(-6, Math.min(6, dx * 6));
+            const translateY = Math.max(-6, Math.min(6, dy * 6));
+
+            frame.style.transform = `translate3d(${translateX}px, ${translateY}px, 16px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            if (ring) ring.style.transform = `rotate(${dx * 8}deg) translateZ(0)`;
+            if (glow) { glow.style.transform = `translate3d(${translateX/2}px, ${translateY/2}px, 0)`; glow.style.opacity = 0.95; }
+            scene.classList.add('is-hover');
+        });
+    };
+
+    const onEnter = (e) => {
+        scene.addEventListener('mousemove', onMove, { passive: true });
+    };
+
+    const onLeave = () => {
+        scene.removeEventListener('mousemove', onMove);
+        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        reset();
+    };
+
+    scene.addEventListener('mouseenter', onEnter);
+    scene.addEventListener('mouseleave', onLeave);
+
+    // Safety: remove listeners when page visibility changes
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) onLeave();
+    });
 }
 
 /* ─────────────────────────────────────────
@@ -711,7 +776,9 @@ function initAIBg() {
    AI PORTFOLIO ASSISTANT
 ───────────────────────────────────────── */
 function initPortfolioAssistant() {
-    const fab = document.getElementById('assistantFab');
+    const fabPrimary = document.getElementById('assistantFab');
+    const fabMobile = document.getElementById('assistantFabMobile');
+    const fabs = [fabPrimary, fabMobile].filter(Boolean);
     const panel = document.getElementById('assistantPanel');
     const closeBtn = document.getElementById('assistantCloseBtn');
     const backdrop = document.getElementById('assistantBackdrop');
@@ -721,11 +788,15 @@ function initPortfolioAssistant() {
     const typing = document.getElementById('assistantTyping');
     const promptBtns = document.querySelectorAll('.assistant-prompt');
 
-    if (!fab || !panel) return;
+    if (!fabs.length || !panel) return;
+
+    const setFabExpanded = (val) => {
+        fabs.forEach(f => f.setAttribute('aria-expanded', String(val)));
+    };
 
     const openPanel = () => {
         panel.setAttribute('aria-hidden', 'false');
-        fab.setAttribute('aria-expanded', 'true');
+        setFabExpanded(true);
         if (backdrop) backdrop.removeAttribute('hidden');
         document.body.classList.add('assistant-active');
         setTimeout(() => input && input.focus(), 400);
@@ -733,15 +804,15 @@ function initPortfolioAssistant() {
 
     const closePanel = () => {
         panel.setAttribute('aria-hidden', 'true');
-        fab.setAttribute('aria-expanded', 'false');
+        setFabExpanded(false);
         if (backdrop) backdrop.setAttribute('hidden', '');
         document.body.classList.remove('assistant-active');
     };
 
-    fab.addEventListener('click', () => {
+    fabs.forEach(f => f.addEventListener('click', () => {
         const isOpen = panel.getAttribute('aria-hidden') === 'false';
         isOpen ? closePanel() : openPanel();
-    });
+    }));
 
     closeBtn && closeBtn.addEventListener('click', closePanel);
     backdrop && backdrop.addEventListener('click', closePanel);

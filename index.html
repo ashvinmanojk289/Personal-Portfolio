@@ -58,6 +58,12 @@
         <span></span><span></span><span></span>
       </button>
 
+      <!-- Mobile assistant button (shown outside hamburger on small screens) -->
+      <button type="button" class="nav-icon-btn pulse-highlight" id="assistantFabMobile" aria-expanded="false"
+        aria-controls="assistantPanel" aria-label="Open AI Portfolio Assistant" title="AI Research Assistant">
+        <ion-icon name="sparkles-outline" aria-hidden="true"></ion-icon>
+      </button>
+
       <div class="nav-menu" id="navMenu" role="navigation" aria-label="Primary navigation">
         <ul class="nav-list">
           <li><a href="#home" class="nav-link active" data-nav-link="home">Home</a></li>
@@ -131,10 +137,7 @@
 
     </div>
 
-    <!-- Scroll indicator -->
-    <a href="#about" class="scroll-indicator" aria-label="Scroll to About section">
-      <ion-icon name="chevron-down-outline" aria-hidden="true"></ion-icon>
-    </a>
+    <!-- Scroll indicator removed -->
   </section>
 
   <!-- ═══════════════════════════════════════
@@ -700,6 +703,10 @@
                 workers to keep processing resilient and scalable.</li>
               <li>Developed a multi-agent LLM analytics assistant for automated insight generation and decision
                 support.</li>
+              <li>Implemented safe cascading deletion and database integrity controls to maintain data consistency and
+                prevent orphaned records.</li>
+              <li>Collaborated on improving application performance, reliability, and user experience for large-scale
+                photo management workflows.</li>
             </ul>
           </div>
         </li>
