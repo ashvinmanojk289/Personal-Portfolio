@@ -194,13 +194,35 @@ function initRevealOnScroll() {
     const revealTargets = document.querySelectorAll('[data-reveal], .reveal-card');
 
     const observer = new IntersectionObserver((entries) => {
+        // Group intersecting entries by their parent element so we can stagger siblings entering together
+        const parentGroups = new Map();
+
         entries.forEach(entry => {
             if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
-                observer.unobserve(entry.target);
+                const el = entry.target;
+                const parent = el.parentElement || document.body;
+                if (!parentGroups.has(parent)) {
+                    parentGroups.set(parent, []);
+                }
+                parentGroups.get(parent).push(el);
+                observer.unobserve(el);
             }
         });
-    }, { threshold: 0.01, rootMargin: '0px 0px 80px 0px' });
+
+        // Apply stagger delay per parent group
+        parentGroups.forEach((elements) => {
+            elements.forEach((el, index) => {
+                const delay = Math.min(index * 0.08, 0.8);
+                el.style.transitionDelay = `${delay}s`;
+                el.classList.add('is-visible');
+
+                // Clean up transition-delay after the entry transition finishes so hovers are instant
+                setTimeout(() => {
+                    el.style.transitionDelay = '';
+                }, (delay + 0.55) * 1000);
+            });
+        });
+    }, { threshold: 0.05, rootMargin: '0px 0px -40px 0px' });
 
     revealTargets.forEach(el => observer.observe(el));
 }
@@ -629,8 +651,8 @@ function initAIBg() {
     if (!ctx) return;
 
     let width, height, rafId, lastDraw = 0;
-    const FRAME_INTERVAL = 1000 / 45; // 45fps yields the perfect aesthetic speed for falling code
     const isMobile = window.innerWidth < 768;
+    const FRAME_INTERVAL = isMobile ? (1000 / 30) : (1000 / 60); // 30fps mobile, 60fps desktop for optimal performance
 
     const fontSize = isMobile ? 12 : 16;
     let columns = [];
@@ -649,7 +671,9 @@ function initAIBg() {
         canvas.width = width;
         canvas.height = height;
 
-        const numCols = Math.ceil(width / (fontSize * 1.2));
+        // Reduce density of columns to dramatically lower draw calls
+        const colSpacing = fontSize * (isMobile ? 2.8 : 1.8);
+        const numCols = Math.min(isMobile ? 25 : 60, Math.ceil(width / colSpacing));
         const oldCols = [...columns];
         columns = [];
 
@@ -658,13 +682,14 @@ function initAIBg() {
                 columns.push(oldCols[i]);
             } else {
                 const col = {
-                    x: i * fontSize * 1.2,
+                    x: i * colSpacing,
                     y: Math.random() * -height - 100,
-                    speed: 2.0 + Math.random() * 3.5,
+                    speed: 1.8 + Math.random() * 2.8,
                     chars: []
                 };
 
-                const length = 12 + Math.floor(Math.random() * 20);
+                // Shorter trail lengths for significantly better performance
+                const length = isMobile ? (6 + Math.floor(Math.random() * 8)) : (8 + Math.floor(Math.random() * 12));
                 for (let j = 0; j < length; j++) {
                     col.chars.push({
                         val: chars[Math.floor(Math.random() * chars.length)]
@@ -688,18 +713,20 @@ function initAIBg() {
         ctx.textAlign = 'center';
 
         // 1. Process click glitches
-        for (let gIndex = glitches.length - 1; gIndex >= 0; gIndex--) {
+        const glitchCount = glitches.length;
+        for (let gIndex = glitchCount - 1; gIndex >= 0; gIndex--) {
             const gl = glitches[gIndex];
             gl.radius += gl.speed;
             gl.alpha *= 0.94;
             if (gl.alpha < 0.02) {
                 glitches.splice(gIndex, 1);
-                continue;
             }
         }
 
         // 2. Draw falling columns
-        columns.forEach(col => {
+        const colCount = columns.length;
+        for (let c = 0; c < colCount; c++) {
+            const col = columns[c];
             const distToMouse = Math.abs(col.x - mousePos.x);
             const isNearMouse = mousePos.x > -9000 && distToMouse < 90;
             const mouseFactor = isNearMouse ? (1 - distToMouse / 90) : 0;
@@ -710,17 +737,16 @@ function initAIBg() {
             // Reset column when it goes off screen
             if (col.y > height + 150) {
                 col.y = Math.random() * -180;
-                col.speed = 2.0 + Math.random() * 3.5;
+                col.speed = 1.8 + Math.random() * 2.8;
             }
 
             // Sporadically change column characters for active flickering
-            col.chars.forEach(char => {
-                if (Math.random() < 0.05) {
-                    char.val = chars[Math.floor(Math.random() * chars.length)];
-                }
-            });
-
             const charCount = col.chars.length;
+            for (let i = 0; i < charCount; i++) {
+                if (Math.random() < 0.04) {
+                    col.chars[i].val = chars[Math.floor(Math.random() * chars.length)];
+                }
+            }
 
             for (let i = 0; i < charCount; i++) {
                 const charY = col.y - (i * fontSize * 1.15);
@@ -733,30 +759,32 @@ function initAIBg() {
                 opacity += mouseFactor * 0.45;
 
                 // Amplify/Glitch opacity if inside click glitch ripple
-                glitches.forEach(gl => {
-                    const dx = col.x - gl.x;
-                    const dy = charY - gl.y;
-                    const dist = Math.hypot(dx, dy);
-                    const diff = Math.abs(dist - gl.radius);
-                    if (diff < 60) {
-                        opacity += (1.0 - diff / 60) * gl.alpha * 0.75;
-                        if (Math.random() < 0.25) {
-                            col.chars[i].val = Math.random() > 0.5 ? '1' : '0';
+                if (glitches.length > 0) {
+                    for (let g = 0; g < glitches.length; g++) {
+                        const gl = glitches[g];
+                        const dx = col.x - gl.x;
+                        const dy = charY - gl.y;
+                        const dist = Math.hypot(dx, dy);
+                        const diff = Math.abs(dist - gl.radius);
+                        if (diff < 60) {
+                            opacity += (1.0 - diff / 60) * gl.alpha * 0.75;
+                            if (Math.random() < 0.25) {
+                                col.chars[i].val = Math.random() > 0.5 ? '1' : '0';
+                            }
                         }
                     }
-                });
+                }
 
                 opacity = Math.max(0.04, Math.min(1.0, opacity));
 
+                // Pre-calculated color interpolation steps to save layout/math updates in loop
                 let charColor;
                 if (i === 0) {
-                    charColor = `rgba(255, 94, 54, ${opacity})`; // Coral/orange head
-                } else if (i < 3) {
-                    const ratio = i / 3;
-                    const r = Math.round(255 + (139 - 255) * ratio);
-                    const g = Math.round(94 + (92 - 94) * ratio);
-                    const b = Math.round(54 + (246 - 54) * ratio);
-                    charColor = `rgba(${r},${g},${b},${opacity})`;
+                    charColor = `rgba(255, 94, 54, ${opacity})`; // Orange head
+                } else if (i === 1) {
+                    charColor = `rgba(216, 93, 118, ${opacity})`; // Orange-violet transition
+                } else if (i === 2) {
+                    charColor = `rgba(177, 93, 182, ${opacity})`; // Violet-orange transition
                 } else {
                     charColor = `rgba(139, 92, 246, ${opacity * 0.52})`; // Violet trail
                 }
@@ -764,7 +792,7 @@ function initAIBg() {
                 ctx.fillStyle = charColor;
                 ctx.fillText(col.chars[i].val, col.x, charY);
             }
-        });
+        }
 
         rafId = requestAnimationFrame(draw);
     }
