@@ -17,6 +17,8 @@ document.addEventListener('DOMContentLoaded', () => {
     initAIBg();
     initContactForm();
     fetchGitHubStats();
+    initExperienceExpandables();
+    initTeachingPortfolioAccordions();
     disableRightClickAndSelection();
 });
 
@@ -198,7 +200,7 @@ function initRevealOnScroll() {
                 observer.unobserve(entry.target);
             }
         });
-    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    }, { threshold: 0.01, rootMargin: '0px 0px 80px 0px' });
 
     revealTargets.forEach(el => observer.observe(el));
 }
@@ -243,7 +245,7 @@ function initAvatarInteraction() {
 
             frame.style.transform = `translate3d(${translateX}px, ${translateY}px, 16px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
             if (ring) ring.style.transform = `rotate(${dx * 8}deg) translateZ(0)`;
-            if (glow) { glow.style.transform = `translate3d(${translateX/2}px, ${translateY/2}px, 0)`; glow.style.opacity = 0.95; }
+            if (glow) { glow.style.transform = `translate3d(${translateX / 2}px, ${translateY / 2}px, 0)`; glow.style.opacity = 0.95; }
             scene.classList.add('is-hover');
         });
     };
@@ -275,10 +277,10 @@ function initTypingEffect() {
     if (!target) return;
 
     const words = [
+        'Assistant Professor',
         'AI Researcher',
-        'Multimodal AI & ML Engineer',
-        'Full Stack Developer',
-        'Robotics Engineer',
+        'NLP & LLM Enthusiast',
+        'GNN Researcher',
         'ROS Developer'
     ];
     let wordIndex = 0;
@@ -340,7 +342,7 @@ function animateCount(el, target) {
 
 function initStatCounters() {
     const statsSection = document.querySelector('.stats-row');
-    if (!statsSection) return;
+    const academicSection = document.querySelector('.academic-grid');
 
     const statMap = {
         'stat-projects': 15,
@@ -348,30 +350,59 @@ function initStatCounters() {
         'stat-exp': 2
     };
 
-    let triggered = false;
+    const academicMap = {
+        'stat-courses-guided': 4,
+        'stat-students-guided': 50,
+        'stat-papers-guided': 3,
+        'stat-seminars-guided': 12,
+        'stat-sessions-guided': 30
+    };
 
     if (typeof IntersectionObserver !== 'function') {
         Object.entries(statMap).forEach(([id, val]) => {
             const el = document.getElementById(id);
             if (el) el.textContent = String(val);
         });
+        Object.entries(academicMap).forEach(([id, val]) => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = String(val);
+        });
         return;
     }
 
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting && !triggered) {
-                triggered = true;
-                Object.entries(statMap).forEach(([id, val]) => {
-                    const el = document.getElementById(id);
-                    if (el) animateCount(el, val);
-                });
-                observer.disconnect();
-            }
-        });
-    }, { threshold: 0.5 });
+    if (statsSection) {
+        let triggered = false;
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !triggered) {
+                    triggered = true;
+                    Object.entries(statMap).forEach(([id, val]) => {
+                        const el = document.getElementById(id);
+                        if (el) animateCount(el, val);
+                    });
+                    observer.disconnect();
+                }
+            });
+        }, { threshold: 0.5 });
+        observer.observe(statsSection);
+    }
 
-    observer.observe(statsSection);
+    if (academicSection) {
+        let triggered = false;
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !triggered) {
+                    triggered = true;
+                    Object.entries(academicMap).forEach(([id, val]) => {
+                        const el = document.getElementById(id);
+                        if (el) animateCount(el, val);
+                    });
+                    observer.disconnect();
+                }
+            });
+        }, { threshold: 0.2 });
+        observer.observe(academicSection);
+    }
 }
 
 /* ─────────────────────────────────────────
@@ -605,7 +636,7 @@ function initAIBg() {
     let columns = [];
     let mousePos = { x: -9999, y: -9999 };
     let mouseMoveTimeout;
-    
+
     // Matrix symbols (strictly binary 0 and 1)
     const chars = ['0', '1'];
 
@@ -621,7 +652,7 @@ function initAIBg() {
         const numCols = Math.ceil(width / (fontSize * 1.2));
         const oldCols = [...columns];
         columns = [];
-        
+
         for (let i = 0; i < numCols; i++) {
             if (oldCols[i]) {
                 columns.push(oldCols[i]);
@@ -632,7 +663,7 @@ function initAIBg() {
                     speed: 2.0 + Math.random() * 3.5,
                     chars: []
                 };
-                
+
                 const length = 12 + Math.floor(Math.random() * 20);
                 for (let j = 0; j < length; j++) {
                     col.chars.push({
@@ -672,7 +703,7 @@ function initAIBg() {
             const distToMouse = Math.abs(col.x - mousePos.x);
             const isNearMouse = mousePos.x > -9000 && distToMouse < 90;
             const mouseFactor = isNearMouse ? (1 - distToMouse / 90) : 0;
-            
+
             const speed = col.speed * (1.0 + mouseFactor * 1.6);
             col.y += speed;
 
@@ -690,14 +721,14 @@ function initAIBg() {
             });
 
             const charCount = col.chars.length;
-            
+
             for (let i = 0; i < charCount; i++) {
                 const charY = col.y - (i * fontSize * 1.15);
                 if (charY < -20 || charY > height + 20) continue;
 
                 // Base opacity based on how far back from the head the character is
                 let opacity = (1.0 - (i / charCount)) * 0.45;
-                
+
                 // Amplify opacity if near mouse hover
                 opacity += mouseFactor * 0.45;
 
@@ -719,15 +750,15 @@ function initAIBg() {
 
                 let charColor;
                 if (i === 0) {
-                    charColor = `rgba(255, 87, 51, ${opacity})`; // Coral head
+                    charColor = `rgba(255, 94, 54, ${opacity})`; // Coral/orange head
                 } else if (i < 3) {
                     const ratio = i / 3;
-                    const r = Math.round(255 + (124 - 255) * ratio);
-                    const g = Math.round(87 + (58 - 87) * ratio);
-                    const b = Math.round(51 + (237 - 51) * ratio);
+                    const r = Math.round(255 + (139 - 255) * ratio);
+                    const g = Math.round(94 + (92 - 94) * ratio);
+                    const b = Math.round(54 + (246 - 54) * ratio);
                     charColor = `rgba(${r},${g},${b},${opacity})`;
                 } else {
-                    charColor = `rgba(124, 58, 237, ${opacity * 0.52})`; // Violet trail
+                    charColor = `rgba(139, 92, 246, ${opacity * 0.52})`; // Violet trail
                 }
 
                 ctx.fillStyle = charColor;
@@ -1033,7 +1064,7 @@ function buildKnowledgeBase() {
         {
             topic: 'introduction',
             keywords: ['who', 'about', 'ashvin', 'introduce', 'yourself', 'bio', 'profile', 'background'],
-            answer: "**Ashvin Manoj** is an AI/ML engineer and researcher completing M.Tech in AI & ML at Rajagiri School of Engineering and Technology (CGPA: 9.71). He focuses on multimodal intelligent systems, graph learning, medical AI, and transformer-based NLP."
+            answer: "**Ashvin Manoj** is an Assistant Professor at Adi Shankara Institute of Engineering and Technology (ASIET) and an AI/ML researcher who completed M.Tech in AI & ML at Rajagiri School of Engineering and Technology (CGPA: 9.71). He focuses on multimodal intelligent systems, graph learning, medical AI, and NLP/LLMs."
         },
         {
             topic: 'research interests',
@@ -1062,8 +1093,13 @@ function buildKnowledgeBase() {
         },
         {
             topic: 'experience',
-            keywords: ['experience', 'job', 'work', 'intern', 'company', 'companies', 'mastermine', 'teaching', 'smec', 'sunlux', 'sinro', 'automation', 'internship', 'employment', 'career', 'role'],
-            answer: "**Work Experience:**\n- **Software Engineer Intern** @ Mastermine Technologies (Aug 2025 – May 2026) — Spring, React, RabbitMQ, multi-agent LLM assistant\n- **Teaching Assistant** @ RSET (Dec 2025 – Mar 2026) — AI/ML labs, mentoring\n- **Hardware Systems Intern** @ Sunlux Technovations (Feb–Apr 2024)\n- **Automation Intern** @ SMEC Automation (May 2023)\n- **Robotics Intern** @ Sinro Robotics (Nov 2022)"
+            keywords: ['experience', 'job', 'work', 'intern', 'company', 'companies', 'mastermine', 'teaching', 'smec', 'sunlux', 'sinro', 'automation', 'internship', 'employment', 'career', 'role', 'asiet', 'professor'],
+            answer: "**Work Experience:**\n- **Assistant Professor** @ Adi Shankara Institute of Engineering and Technology (ASIET) (June 2026 – Present) — Teaching CS, AI, and Data Science, outcome-based education\n- **Software Developer Intern** @ Mastermine Technologies (Aug 2025 – May 2026) — Spring, React, RabbitMQ, multi-agent LLM assistant\n- **Teaching Assistant** @ RSET (Dec 2025 – Mar 2026) — AI/ML labs, mentoring\n- **Hardware Systems Intern** @ Sunlux Technovations (Feb–Apr 2024)\n- **Automation Intern** @ SMEC Automation (May 2023)\n- **Robotics Intern** @ Sinro Robotics (Nov 2022)"
+        },
+        {
+            topic: 'teaching portfolio',
+            keywords: ['teaching', 'teach', 'course', 'courses', 'subject', 'subjects', 'classroom', 'student', 'students', 'mentoring', 'mentorship', 'academic', 'asiet', 'professor', 'semester'],
+            answer: "Ashvin is an **Assistant Professor at ASIET** (since June 2026). His **Teaching Portfolio** includes:\n- **Semester 1 (2026):**\n  1. *Algorithmic Thinking with Python* (S1 Mechanical Engineering)\n  2. *Natural Language Processing* (S5 Honours)\n  3. *Data Structures Laboratory* (S3 Data Science)\n  4. *Seminar Coordination*\n- **Future Semesters:** Planned modules in Graph Neural Networks, Advanced AI, and LLMs.\n- **Academic Activities:** He actively guides student mentorship, research pipelines, seminar coordination, and outcome-based academic advising."
         },
         {
             topic: 'education',
@@ -1116,6 +1152,45 @@ function buildKnowledgeBase() {
             answer: "**Simple Google PageRank Algorithm** is a graph analytics data science project (Jan 2025). It is a Python implementation of the classic PageRank algorithm using NetworkX and Matplotlib to calculate and visualize node authority scores and convergence in directed graphs."
         }
     ];
+}
+
+/* ─────────────────────────────────────────
+   EXPERIENCE DETAIL EXPANDABLES
+───────────────────────────────────────── */
+function initExperienceExpandables() {
+    const expandBtns = document.querySelectorAll('.exp-expand-btn');
+    expandBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const panel = btn.nextElementSibling;
+            const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+
+            // Toggle current
+            btn.setAttribute('aria-expanded', !isExpanded);
+            panel.classList.toggle('expanded', !isExpanded);
+
+            // Update button text
+            const span = btn.querySelector('span');
+            if (span) {
+                span.textContent = isExpanded ? 'Show Details' : 'Hide Details';
+            }
+        });
+    });
+}
+
+/* ─────────────────────────────────────────
+   TEACHING PORTFOLIO ACCORDIONS
+───────────────────────────────────────── */
+function initTeachingPortfolioAccordions() {
+    const triggers = document.querySelectorAll('.teaching-accordion-trigger');
+    triggers.forEach(trigger => {
+        trigger.addEventListener('click', () => {
+            const content = trigger.nextElementSibling;
+            const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+
+            trigger.setAttribute('aria-expanded', !isExpanded);
+            content.classList.toggle('open', !isExpanded);
+        });
+    });
 }
 
 /* ─────────────────────────────────────────
