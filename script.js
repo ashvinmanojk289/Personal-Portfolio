@@ -1127,7 +1127,7 @@ function buildKnowledgeBase() {
         {
             topic: 'teaching portfolio',
             keywords: ['teaching', 'teach', 'course', 'courses', 'subject', 'subjects', 'classroom', 'student', 'students', 'mentoring', 'mentorship', 'academic', 'asiet', 'professor', 'semester'],
-            answer: "Ashvin is an **Assistant Professor at ASIET** (since June 2026). His **Teaching Portfolio** includes:\n- **Semester 1 (2026):**\n  1. *Algorithmic Thinking with Python* (S1 Mechanical Engineering)\n  2. *Natural Language Processing* (S5 Honours)\n  3. *Data Structures Laboratory* (S3 Data Science)\n  4. *Seminar Coordination*\n- **Future Semesters:** Planned modules in Graph Neural Networks, Advanced AI, and LLMs.\n- **Academic Activities:** He actively guides student mentorship, research pipelines, seminar coordination, and outcome-based academic advising."
+            answer: "Ashvin is an **Assistant Professor at ASIET** (since June 2026). His **Teaching Portfolio** includes:\n- **Semester 1 (2026):**\n  1. *Algorithmic Thinking with Python* (S1 Mechanical Engineering)\n  2. *Natural Language Processing* (S5 Honours)\n  3. *Placement Training* (S1 Data Science, S3 Artificial Intelligence, S7 Data Science)\n  4. *Placement Coordinator* (S7 Data Science)\n  5. *Seminar Coordination*\n- **Future Semesters:** Planned modules in Graph Neural Networks, Advanced AI, and LLMs.\n- **Academic Activities:** He actively guides student mentorship, research pipelines, seminar coordination, and outcome-based academic advising."
         },
         {
             topic: 'education',
@@ -1191,10 +1191,17 @@ function initExperienceExpandables() {
         btn.addEventListener('click', () => {
             const panel = btn.nextElementSibling;
             const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+            const shouldExpand = !isExpanded;
 
             // Toggle current
-            btn.setAttribute('aria-expanded', !isExpanded);
-            panel.classList.toggle('expanded', !isExpanded);
+            btn.setAttribute('aria-expanded', shouldExpand);
+            panel.classList.toggle('expanded', shouldExpand);
+
+            if (shouldExpand) {
+                panel.style.maxHeight = `${panel.scrollHeight + 24}px`;
+            } else {
+                panel.style.maxHeight = '0px';
+            }
 
             // Update button text
             const span = btn.querySelector('span');

@@ -1546,10 +1546,11 @@ body::-webkit-scrollbar {
 }
 
 .project-item-no-img.hidden {
+  visibility: hidden;
   opacity: 0;
   pointer-events: none;
-  transform: translateY(10px);
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  transform: none;
+  transition: none;
 }
 
 .featured-card {
@@ -1768,7 +1769,7 @@ body::-webkit-scrollbar {
     opacity 0.4s ease,
     transform 0.4s ease;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  grid-template-columns: 1fr;
   gap: 24px;
   margin-top: 0;
 }
@@ -3599,12 +3600,14 @@ body::-webkit-scrollbar {
   max-height: 0;
   overflow: hidden;
   opacity: 0;
-  transition: max-height 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+  transform: translateY(-6px);
+  will-change: max-height, opacity, transform;
+  transition: max-height 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, transform 0.3s ease;
 }
 
 .exp-details-panel.expanded {
-  max-height: 600px;
   opacity: 1;
+  transform: translateY(0);
   margin-top: 14px;
   margin-bottom: 10px;
 }
