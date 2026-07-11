@@ -299,11 +299,11 @@ function initTypingEffect() {
     if (!target) return;
 
     const words = [
+        'AI/ML Researcher',
         'Assistant Professor',
-        'AI Researcher',
-        'NLP & LLM Enthusiast',
-        'GNN Researcher',
-        'ROS Developer'
+        'Multimodal Systems Builder',
+        'Graph Learning Engineer',
+        'NLP + LLM Developer'
     ];
     let wordIndex = 0;
     let charIndex = 0;
