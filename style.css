@@ -44,24 +44,24 @@
 
 /* ─── Dark Theme (Default) ──────────────────────────────── */
 :root {
-  --bg-main: #08090C;
-  --bg-section-alt: #0E1015;
-  --bg-card: rgba(20, 22, 28, 0.55);
-  --bg-card-hover: rgba(28, 31, 40, 0.75);
-  --bg-input: rgba(20, 22, 28, 0.65);
+  --bg-main: #0b0d13;
+  --bg-section-alt: #0b0d13;
+  --bg-card: #131620;
+  --bg-card-hover: #1c202e;
+  --bg-input: rgba(19, 22, 32, 0.65);
 
-  --accent: #FF5E36;
+  --accent: #f97316;
   /* Premium sunset orange */
-  --accent-dark: #D43A15;
-  --accent-glow: rgba(255, 94, 54, 0.18);
-  --accent-border: rgba(255, 94, 54, 0.28);
+  --accent-dark: #ea580c;
+  --accent-glow: rgba(249, 115, 22, 0.15);
+  --accent-border: rgba(249, 115, 22, 0.28);
 
   --text-primary: #F3F4F6;
   --text-secondary: #D1D5DB;
   --text-muted: #9CA3AF;
 
-  --border: rgba(255, 94, 54, 0.15);
-  --border-card: rgba(255, 255, 255, 0.06);
+  --border: rgba(249, 115, 22, 0.15);
+  --border-card: rgba(255, 255, 255, 0.08);
 
   --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.5);
   --shadow-glow: 0 0 40px rgba(255, 94, 54, 0.14);
@@ -4005,4 +4005,281 @@ body::-webkit-scrollbar {
   background: var(--accent);
   box-shadow: 0 0 0 6px var(--accent-glow), 0 0 16px var(--accent);
   transform: scale(1.3);
+}
+
+/* Mouse spotlight glow for cards */
+.reveal-card, .project-item-no-img, .service-card, .focus-card, .exp-item {
+  position: relative;
+  overflow: hidden;
+}
+.reveal-card::before, .project-item-no-img::before, .service-card::before, .focus-card::before, .exp-item::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    800px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(249, 115, 22, 0.15),
+    transparent 40%
+  );
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: 1;
+}
+.reveal-card:hover::before, .project-item-no-img:hover::before, .service-card:hover::before, .focus-card:hover::before, .exp-item:hover::before {
+  opacity: 1;
+}
+
+/* Lenis smooth scroll */
+html.lenis {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Curtain Wipe Transition */
+.curtain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  pointer-events: none;
+}
+.curtain-col {
+  flex: 1;
+  background-color: #0b0d13;
+  border-right: 1px solid rgba(249, 115, 22, 0.1);
+  transform: translateY(100%);
+  transition: transform 0.65s cubic-bezier(0.76, 0, 0.24, 1);
+}
+.curtain-overlay.active .curtain-col {
+  transform: translateY(0);
+}
+
+/* --- Cyber-Orbit Hero Visual Styles --- */
+.hero-section,
+.hero-container,
+.hero-image {
+  overflow: visible !important;
+}
+
+.cyber-hero-visual {
+  position: relative;
+  width: 440px;
+  height: 440px;
+  max-width: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Core atmospheric glow */
+.glow-core {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(249, 115, 22, 0.28) 0%, rgba(249, 115, 22, 0.05) 50%, transparent 70%);
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+/* Rotating SVG dial */
+.cyber-dial {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.rotating-ring {
+  transform-origin: center;
+  animation: rotateDial 45s linear infinite;
+}
+@keyframes rotateDial {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Cutout & Portrait frame */
+.cutout-wrapper {
+  position: relative;
+  width: 330px;
+  height: 330px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid rgba(249, 115, 22, 0.35);
+  box-shadow: 0 0 35px rgba(249, 115, 22, 0.2), inset 0 0 25px rgba(0,0,0,0.8);
+  z-index: 2;
+}
+.cutout-backdrop {
+  position: absolute;
+  inset: 0;
+  /* Deep indigo-obsidian gradient with a warm amber core */
+  background: 
+    radial-gradient(circle at 50% 28%, rgba(249, 115, 22, 0.22) 0%, rgba(30, 41, 59, 0.7) 40%, #0b0d13 85%),
+    radial-gradient(circle at 80% 80%, rgba(56, 189, 248, 0.15) 0%, transparent 50%);
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* Subtle Tech Dot Matrix Grid */
+.grid-texture {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-size: 16px 16px;
+  mask-image: radial-gradient(circle at center, black 40%, transparent 80%);
+  -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 80%);
+  pointer-events: none;
+}
+
+/* Neural Network Graph Layer */
+.neural-graph-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  animation: subtleDrift 16s ease-in-out infinite alternate;
+}
+
+@keyframes subtleDrift {
+  0% { transform: scale(1) translateY(0); }
+  100% { transform: scale(1.04) translateY(-6px); }
+}
+
+/* Pulsing glow animation for graph nodes */
+.pulse-node {
+  filter: drop-shadow(0 0 6px currentColor);
+  animation: nodePulse 3s ease-in-out infinite alternate;
+}
+.node-1 { animation-delay: 0.2s; }
+.node-2 { animation-delay: 0.8s; }
+.node-3 { animation-delay: 1.4s; }
+.node-4 { animation-delay: 2.0s; }
+.node-hub { animation-delay: 0.5s; transform-origin: 165px 140px; }
+
+@keyframes nodePulse {
+  0% { opacity: 0.4; r: 3; }
+  100% { opacity: 1; r: 5.5; }
+}
+
+/* Ensure the photo cutout sits cleanly on top of the graph layer */
+.profile-cutout {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  z-index: 3;
+}
+.bottom-gradient-fade {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 35%;
+  background: linear-gradient(to top, #0b0d13 10%, transparent 100%);
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* Glassmorphic HUD Chips */
+.hud-chip {
+  position: absolute;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 18px;
+  background: rgba(19, 22, 32, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), 0 0 15px rgba(249, 115, 22, 0.15);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s;
+}
+.hud-chip:hover {
+  transform: scale(1.05) translateY(-3px);
+  border-color: rgba(249, 115, 22, 0.5);
+}
+
+/* Glowing indicator dots */
+.chip-glow-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f97316;
+  box-shadow: 0 0 8px #f97316;
+}
+.chip-glow-dot.cyan {
+  background: #38bdf8;
+  box-shadow: 0 0 8px #38bdf8;
+}
+.chip-glow-dot.emerald {
+  background: #34d399;
+  box-shadow: 0 0 8px #34d399;
+}
+
+/* Harmonic floating positions around orbit */
+.chip-aiml {
+  top: 10%;
+  left: -15px;
+  animation: floatA 4.5s ease-in-out infinite alternate;
+}
+.chip-graph {
+  bottom: 12%;
+  left: -20px;
+  animation: floatB 5.5s ease-in-out infinite alternate;
+}
+.chip-nlp {
+  top: 42%;
+  right: -25px;
+  animation: floatC 5s ease-in-out infinite alternate;
+}
+
+@keyframes floatA {
+  from { transform: translateY(0px) rotate(0deg); }
+  to { transform: translateY(-10px) rotate(-1deg); }
+}
+@keyframes floatB {
+  from { transform: translateY(0px) rotate(0deg); }
+  to { transform: translateY(-8px) rotate(1deg); }
+}
+@keyframes floatC {
+  from { transform: translateY(0px) rotate(0deg); }
+  to { transform: translateY(-12px) rotate(0.5deg); }
+}
+
+@media (max-width: 640px) {
+  .cyber-hero-visual {
+    width: 320px;
+    height: 320px;
+  }
+  .cutout-wrapper {
+    width: 240px;
+    height: 240px;
+  }
+  .hud-chip {
+    padding: 6px 12px;
+    font-size: 0.75rem;
+  }
 }

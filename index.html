@@ -31,9 +31,17 @@
     rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.6.2/dist/fuse.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
 </head>
 
 <body>
+  <div class="curtain-overlay" id="curtainOverlay">
+    <div class="curtain-col"></div>
+    <div class="curtain-col" style="transition-delay: 0.1s"></div>
+    <div class="curtain-col" style="transition-delay: 0.2s"></div>
+    <div class="curtain-col" style="transition-delay: 0.3s"></div>
+    <div class="curtain-col" style="transition-delay: 0.4s"></div>
+  </div>
 
   <!-- Loading Spinner -->
   <div class="loading-spinner" id="loadingSpinner">
@@ -122,15 +130,72 @@
       </div>
 
       <div class="hero-image" data-reveal="right">
-        <div class="avatar-scene">
-          <!-- Rotating gradient ring -->
-          <div class="avatar-ring" aria-hidden="true"></div>
-          <!-- Subtle outer glow pulse -->
-          <div class="avatar-glow" aria-hidden="true"></div>
-          <!-- The photo itself -->
-          <div class="avatar-frame">
-            <img src="assets/profile.png" alt="Ashvin Manoj — AI/ML Engineer" width="320" height="320" loading="eager"
-              id="avatar-img">
+        <div class="cyber-hero-visual">
+          <!-- Layer 1: Ambient Neon Glow Core -->
+          <div class="glow-core" aria-hidden="true"></div>
+
+          <!-- Layer 2: Rotating Technical Orbit Rings (SVG Dial) -->
+          <svg class="cyber-dial" viewBox="0 0 450 450" fill="none" aria-hidden="true">
+            <!-- Outer thin orbit -->
+            <circle cx="225" cy="225" r="215" stroke="rgba(255, 255, 255, 0.08)" stroke-width="1" />
+            <!-- Dashed rotating tech ring -->
+            <circle class="rotating-ring" cx="225" cy="225" r="195" stroke="rgba(249, 115, 22, 0.4)" stroke-width="1.5"
+              stroke-dasharray="10 16" />
+            <!-- Inner accent arc -->
+            <circle cx="225" cy="225" r="175" stroke="rgba(249, 115, 22, 0.2)" stroke-width="1"
+              stroke-dasharray="120 400" />
+            <!-- Technical Crosshair Ticks -->
+            <line x1="225" y1="5" x2="225" y2="15" stroke="#f97316" stroke-width="2" />
+            <line x1="225" y1="435" x2="225" y2="445" stroke="#f97316" stroke-width="2" />
+            <line x1="5" y1="225" x2="15" y2="225" stroke="#f97316" stroke-width="2" />
+            <line x1="435" y1="225" x2="445" y2="225" stroke="#f97316" stroke-width="2" />
+          </svg>
+
+          <!-- Layer 3: Profile Cutout with Bottom Fade -->
+          <div class="cutout-wrapper">
+            <div class="cutout-backdrop">
+              <!-- Atmospheric Tech Grid Pattern -->
+              <div class="grid-texture" aria-hidden="true"></div>
+
+              <!-- Connected Neural Network / Graph Nodes -->
+              <svg class="neural-graph-svg" viewBox="0 0 330 330" fill="none" aria-hidden="true">
+                <!-- Connecting Graph Edges (Orange & Cyan) -->
+                <line x1="60" y1="80" x2="165" y2="45" stroke="rgba(249, 115, 22, 0.35)" stroke-width="1.2"
+                  stroke-dasharray="3 3" />
+                <line x1="165" y1="45" x2="270" y2="90" stroke="rgba(249, 115, 22, 0.35)" stroke-width="1.2" />
+                <line x1="60" y1="80" x2="100" y2="180" stroke="rgba(56, 189, 248, 0.3)" stroke-width="1.2" />
+                <line x1="270" y1="90" x2="240" y2="190" stroke="rgba(56, 189, 248, 0.3)" stroke-width="1.2" />
+                <line x1="100" y1="180" x2="165" y2="140" stroke="rgba(249, 115, 22, 0.25)" stroke-width="1" />
+                <line x1="240" y1="190" x2="165" y2="140" stroke="rgba(249, 115, 22, 0.25)" stroke-width="1" />
+                <line x1="165" y1="45" x2="165" y2="140" stroke="rgba(249, 115, 22, 0.4)" stroke-width="1.5" />
+
+                <!-- Graph Nodes (Pulsing Dots) -->
+                <circle cx="165" cy="45" r="4.5" fill="#f97316" class="pulse-node node-1" />
+                <circle cx="60" cy="80" r="3.5" fill="#38bdf8" class="pulse-node node-2" />
+                <circle cx="270" cy="90" r="3.5" fill="#f97316" class="pulse-node node-3" />
+                <circle cx="100" cy="180" r="3" fill="#38bdf8" class="pulse-node node-4" />
+                <circle cx="240" cy="190" r="3" fill="#34d399" class="pulse-node node-5" />
+                <circle cx="165" cy="140" r="5" fill="#f97316" class="pulse-node node-hub" />
+              </svg>
+            </div>
+            <img src="assets/profile.png" alt="Ashvin Manoj" class="profile-cutout" />
+            <div class="bottom-gradient-fade"></div>
+          </div>
+
+          <!-- Layer 4: Glassmorphic Floating HUD Chips -->
+          <div class="hud-chip chip-aiml">
+            <span class="chip-glow-dot"></span>
+            <span class="chip-text">Multimodal Systems</span>
+          </div>
+
+          <div class="hud-chip chip-graph">
+            <span class="chip-glow-dot cyan"></span>
+            <span class="chip-text">Graph Neural Network</span>
+          </div>
+
+          <div class="hud-chip chip-nlp">
+            <span class="chip-glow-dot emerald"></span>
+            <span class="chip-text">NLP + LLM</span>
           </div>
         </div>
       </div>
@@ -762,7 +827,8 @@
             <p class="exp-summary">
               Teaching undergraduate and honours-level courses in Computer Science, Artificial Intelligence, and Data
               Science programs. Contributing to engineering education through lecture delivery, laboratory instruction,
-              student mentoring, and research in intelligent systems.
+              student mentoring, and research in intelligent systems. Additionally serving as the Placement Coordinator
+              for the Data Science Students.
             </p>
 
             <div class="exp-tech-wrap">
@@ -832,18 +898,10 @@
                     <h5>Seminar Coordinator</h5>
                     <p>Student presentations &amp; reviews</p>
                   </div>
-                  <div class="course-card">
-                    <div class="course-header">
-                      <ion-icon name="people-outline"></ion-icon>
-                    </div>
-                    <h5>Placement Coordinator</h5>
-                    <p>Program: Data Science</p>
-                  </div>
                 </div>
               </div>
-            </div>
 
-          </div>
+            </div>
         </li>
 
         <!-- 2. Software Developer (Mastermine Technologies) -->

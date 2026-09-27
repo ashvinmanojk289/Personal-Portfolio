@@ -2,6 +2,9 @@
 
 document.addEventListener('DOMContentLoaded', () => {
     initLoadingSpinner();
+    initLenis();
+    initMouseSpotlight();
+    initCurtainWipe();
     initScrollNavigation();
     initMobileMenu();
     initScrollSpy();
@@ -301,9 +304,6 @@ function initTypingEffect() {
     const words = [
         'AI/ML Researcher',
         'Assistant Professor',
-        'Multimodal Systems Builder',
-        'Graph Learning Engineer',
-        'NLP + LLM Developer'
     ];
     let wordIndex = 0;
     let charIndex = 0;
@@ -1243,4 +1243,65 @@ function disableRightClickAndSelection() {
             e.preventDefault();
         }
     }, false);
+}
+
+/* ─────────────────────────────────────────
+   LENIS SMOOTH SCROLL
+   ───────────────────────────────────────── */
+function initLenis() {
+    if (typeof window.Lenis === 'undefined') return;
+    const lenis = new window.Lenis({
+        duration: 1.2,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smooth: true,
+    });
+
+    function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+}
+
+/* ─────────────────────────────────────────
+   MOUSE SPOTLIGHT GLOW
+   ───────────────────────────────────────── */
+function initMouseSpotlight() {
+    document.addEventListener('mousemove', (e) => {
+        const cards = document.querySelectorAll('.reveal-card, .project-item-no-img, .service-card, .focus-card, .exp-item');
+        for (const card of cards) {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            card.style.setProperty('--mouse-x', `${x}px`);
+            card.style.setProperty('--mouse-y', `${y}px`);
+        }
+    });
+}
+
+/* ─────────────────────────────────────────
+   CURTAIN WIPE TRANSITION
+   ───────────────────────────────────────── */
+function initCurtainWipe() {
+    const overlay = document.getElementById('curtainOverlay');
+    if (!overlay) return;
+
+    // Remove active state on load to reveal page
+    setTimeout(() => {
+        overlay.classList.remove('active');
+    }, 100);
+
+    // Apply curtain wipe on internal navigation links
+    const links = document.querySelectorAll('a[href^="/"], a[href^="http"]:not([target="_blank"])');
+    links.forEach(link => {
+        link.addEventListener('click', (e) => {
+            const href = link.getAttribute('href');
+            if (href.startsWith('#')) return; // ignore anchor links
+            e.preventDefault();
+            overlay.classList.add('active');
+            setTimeout(() => {
+                window.location.href = href;
+            }, 800);
+        });
+    });
 }
