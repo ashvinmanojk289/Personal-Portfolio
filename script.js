@@ -831,9 +831,9 @@ function initAIBg() {
     }, { passive: true });
 }
 
-/* ─────────────────────────────────────────
+/* -----------------------------------------------------------------------------------------------------------------------
    AI PORTFOLIO ASSISTANT
-───────────────────────────────────────── */
+------------------------------------------------------------------------------------------------------------------------- */
 function initPortfolioAssistant() {
     const fabPrimary = document.getElementById('assistantFab');
     const fabMobile = document.getElementById('assistantFabMobile');
@@ -849,6 +849,11 @@ function initPortfolioAssistant() {
 
     if (!fabs.length || !panel) return;
 
+    // Conversation history for context-aware replies
+    const conversationHistory = [];
+    const KB = buildKnowledgeBase();
+    const GLOSSARY = buildGlossary();
+
     const setFabExpanded = (val) => {
         fabs.forEach(f => f.setAttribute('aria-expanded', String(val)));
     };
@@ -858,6 +863,7 @@ function initPortfolioAssistant() {
         setFabExpanded(true);
         if (backdrop) backdrop.removeAttribute('hidden');
         document.body.classList.add('assistant-active');
+        if (window.globalLenis) window.globalLenis.stop();
         setTimeout(() => input && input.focus(), 400);
     };
 
@@ -866,12 +872,24 @@ function initPortfolioAssistant() {
         setFabExpanded(false);
         if (backdrop) backdrop.setAttribute('hidden', '');
         document.body.classList.remove('assistant-active');
+        if (window.globalLenis) window.globalLenis.start();
     };
 
     fabs.forEach(f => f.addEventListener('click', () => {
         const isOpen = panel.getAttribute('aria-hidden') === 'false';
         isOpen ? closePanel() : openPanel();
     }));
+
+    const sendBtn = form.querySelector('.assistant-send-btn');
+    if (input && sendBtn) {
+        input.addEventListener('input', () => {
+            if (input.value.trim().length > 0) {
+                sendBtn.classList.add('ready');
+            } else {
+                sendBtn.classList.remove('ready');
+            }
+        });
+    }
 
     closeBtn && closeBtn.addEventListener('click', closePanel);
     backdrop && backdrop.addEventListener('click', closePanel);
@@ -880,11 +898,18 @@ function initPortfolioAssistant() {
         if (e.key === 'Escape' && panel.getAttribute('aria-hidden') === 'false') closePanel();
     });
 
+    const promptsToggle = document.getElementById('assistantPromptsToggle');
+    if (promptsToggle) {
+        promptsToggle.addEventListener('click', () => {
+            const isExpanded = promptsToggle.getAttribute('aria-expanded') === 'true';
+            promptsToggle.setAttribute('aria-expanded', !isExpanded);
+        });
+    }
+
     promptBtns.forEach(btn => {
         btn.addEventListener('click', () => {
             const prompt = btn.dataset.assistantPrompt;
-            if (prompt && input) {
-                input.value = prompt;
+            if (prompt) {
                 submitMessage(prompt);
             }
         });
@@ -894,31 +919,68 @@ function initPortfolioAssistant() {
         e.preventDefault();
         const text = input ? input.value.trim() : '';
         if (!text) return;
-        input.value = '';
         submitMessage(text);
     });
 
-    function submitMessage(text) {
-        addMessage(text, 'user');
-        if (typing) typing.removeAttribute('hidden');
-        if (messages) messages.scrollTop = messages.scrollHeight;
+    let messageQueue = [];
+    let isProcessing = false;
 
-        setTimeout(() => {
-            if (typing) typing.setAttribute('hidden', '');
-            const reply = generateReply(text);
-            addMessage(reply, 'bot');
-        }, 900 + Math.random() * 600);
+    function submitMessage(text) {
+        if (input) {
+            input.value = '';
+            input.dispatchEvent(new Event('input'));
+        }
+        
+        messageQueue.push(text);
+        if (!isProcessing) {
+            processQueue();
+        }
     }
 
-    function addMessage(text, role) {
+    function processQueue() {
+        if (messageQueue.length === 0) {
+            isProcessing = false;
+            return;
+        }
+
+        isProcessing = true;
+        const text = messageQueue.shift();
+
+        addMessage(text, 'user');
+        conversationHistory.push({ role: 'user', text });
+        if (typing) typing.removeAttribute('hidden');
+        if (messages) {
+            messages.scrollTo({
+                top: messages.scrollHeight,
+                behavior: 'smooth'
+            });
+        }
+
+        const delay = 700 + Math.random() * 500;
+        setTimeout(() => {
+            if (typing) typing.setAttribute('hidden', '');
+            const result = generateReply(text, conversationHistory);
+            conversationHistory.push({ role: 'bot', text: result.reply });
+            addMessage(result.reply, 'bot', result.followUps || []);
+            
+            // Wait slightly before processing the next item in queue for visual pacing
+            setTimeout(processQueue, 500);
+        }, delay);
+    }
+
+    function addMessage(text, role, followUps) {
+        followUps = followUps || [];
         if (!messages) return;
         const article = document.createElement('article');
-        article.className = `assistant-message assistant-message-${role === 'user' ? 'user' : 'bot'}`;
+        article.className = 'assistant-message assistant-message-' + (role === 'user' ? 'user' : 'bot');
+
         const badge = document.createElement('div');
         badge.className = 'assistant-message-badge';
         badge.textContent = role === 'user' ? 'You' : 'AI';
+
         const body = document.createElement('div');
         body.className = 'assistant-message-body';
+
         const p = document.createElement('p');
         if (typeof marked !== 'undefined') {
             p.innerHTML = marked.parse(text);
@@ -926,68 +988,182 @@ function initPortfolioAssistant() {
             p.textContent = text;
         }
         body.appendChild(p);
+
+        // Add follow-up suggestion chips after bot messages
+        if (role === 'bot' && followUps.length > 0) {
+            const chipsWrap = document.createElement('div');
+            chipsWrap.className = 'assistant-followup-chips';
+            followUps.forEach(function (fu) {
+                const chip = document.createElement('button');
+                chip.className = 'assistant-followup-chip';
+                chip.textContent = fu;
+                chip.type = 'button';
+                chip.addEventListener('click', function () {
+                    submitMessage(fu);
+                    chipsWrap.style.opacity = '0';
+                    setTimeout(function () { chipsWrap.remove(); }, 300);
+                });
+                chipsWrap.appendChild(chip);
+            });
+            body.appendChild(chipsWrap);
+        }
+
         article.appendChild(badge);
         article.appendChild(body);
         messages.appendChild(article);
 
-        requestAnimationFrame(() => {
+        requestAnimationFrame(function () {
             article.classList.add('is-visible');
-            messages.scrollTop = messages.scrollHeight;
+            messages.scrollTo({
+                top: messages.scrollHeight,
+                behavior: 'smooth'
+            });
         });
     }
 
-    const KB = buildKnowledgeBase();
+    function generateReply(query, history) {
+        const q = query.toLowerCase().trim();
+        const lastBotEntries = history.filter(function (h) { return h.role === 'bot'; });
+        const lastBotReply = lastBotEntries.length > 0 ? lastBotEntries[lastBotEntries.length - 1].text : '';
 
-    const TECHNICAL_GLOSSARY = [
-        {
-            keywords: ['graph neural network', 'gnn', 'graph transformer', 'graph learning'],
-            answer: "**Graph Neural Networks (GNNs)** process data structured as graphs (nodes and connections). Ashvin uses GNNs and Graph Transformers in his research for medical AI, specifically mapping brain networks (MRI/DTI) to classify early stages of Alzheimer's Disease (fusing connectivity graphs with genomic data)."
-        },
-        {
-            keywords: ['transformer', 'attention mechanism', 'mbart', 'wav2vec'],
-            answer: "**Transformers** rely on self-attention mechanisms to model relationships in sequential data. Ashvin uses transformer architectures extensively: **Wav2Vec 2.0 + mBART** in his Multilingual Audio Translator project, and attention-guided modality fusion in his medical AI research."
-        },
-        {
-            keywords: ['rag', 'retrieval augmented generation', 'document intelligence', 'vector database', 'chromadb'],
-            answer: "**Retrieval-Augmented Generation (RAG)** fuzes LLMs with external knowledge stores (vector databases). Ashvin utilizes RAG and vector databases (like **ChromaDB**) in his **PDF Query Application** and **Health Mind AI** platform to enable secure, local, context-aware document answering."
-        },
-        {
-            keywords: ['medical ai', 'neuroimaging', 'mri', 'dti', 'alzheimer'],
-            answer: "**Medical AI** is a primary research area for Ashvin. In his M.Tech research (**MAGMF-Net**), he works with structural MRI, Diffusion Tensor Imaging (DTI) tractography, and Single Nucleotide Polymorphism (SNP) genetic data for early prediction and classification of neurodegenerative diseases."
-        },
-        {
-            keywords: ['robotics', 'ros', 'robot', 'arduino', 'smec', 'sinro'],
-            answer: "**Robotics & Automation** is Ashvin's B.Tech field of study (Hons). He has worked on **ROS (Robot Operating System)**, built a precision weed detection agricultural robot, and completed robotics prototypes integrating sensors and microcontrollers during his automation and robotic internships."
+        // 1. Smalltalk / Meta
+        if (/^(hello|hi|hey|greetings|good (morning|afternoon|evening)|howdy|yo\b)/i.test(q)) {
+            return {
+                reply: "Hello! I am Ashvin's **AI Portfolio Assistant**. I can tell you about:\n\n- Research projects (MAGMF-Net, XAI-JackNet, Health-Mind-AI)\n- Work experience & teaching roles\n- Education & achievements\n- Technical skills & tools\n- Publications & certifications\n\nWhat would you like to know?",
+                followUps: ["Tell me about Ashvin", "What are his research interests?", "Show me his projects"]
+            };
         }
-    ];
+        if (/^(thanks?|thank you|great|awesome|perfect|cool|nice|wonderful|brilliant)/i.test(q)) {
+            return {
+                reply: "You're welcome! Feel free to ask me anything else about Ashvin's research, projects, or background.",
+                followUps: ["What is his most impressive project?", "Tell me about his publications", "How can I contact Ashvin?"]
+            };
+        }
+        if (/(who are you|what are you|your name|are you (an? )?ai|are you (a )?bot)/i.test(q)) {
+            return {
+                reply: "I'm an **AI Portfolio Assistant** built for Ashvin Manoj's portfolio. I have detailed knowledge of his research, projects, experience, and skills. Ask me anything about him!",
+                followUps: ["Tell me about Ashvin", "What projects has he built?", "What are his skills?"]
+            };
+        }
+        if (/(how are you|how's it going|how do you do)/i.test(q)) {
+            return {
+                reply: "I'm running at full capacity! Ready to answer your questions about Ashvin's AI research, engineering projects, or academic background. What would you like to explore?",
+                followUps: ["Tell me about his research", "Show me NLP projects", "What is his experience?"]
+            };
+        }
+        if (/^(bye|goodbye|see you|cya|later|farewell)/i.test(q)) {
+            return {
+                reply: "Goodbye! Thanks for visiting Ashvin's portfolio. If you'd like to collaborate or get in touch, reach him at **ashvinmanojk@gmail.com** or use the Contact form below. Have a great day!",
+                followUps: []
+            };
+        }
+
+        // 2. Score all KB entries
+        let bestKbItem = null;
+        let maxKbScore = 0;
+        const scoredItems = [];
+
+        for (let i = 0; i < KB.length; i++) {
+            const item = KB[i];
+            let score = 0;
+
+            const topicEscaped = item.topic.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
+            if (new RegExp('\\b' + topicEscaped + '(s|es|ing)?\\b', 'i').test(q)) score += 5;
+
+            for (let j = 0; j < item.keywords.length; j++) {
+                const kw = item.keywords[j];
+                const kwEscaped = kw.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
+                const kwRegex = new RegExp('\\b' + kwEscaped + '(s|es|ing)?\\b', 'i');
+                if (kwRegex.test(q)) {
+                    score += kw.length > 6 ? 4 : 3;
+                } else if (q.indexOf(kw.toLowerCase()) !== -1 && kw.length > 3) {
+                    score += 1;
+                }
+            }
+
+            // Context boost - only apply if we already have some match (score > 0)
+            if (lastBotReply && score > 0) {
+                for (let k = 0; k < item.keywords.length; k++) {
+                    if (lastBotReply.toLowerCase().indexOf(item.keywords[k].toLowerCase()) !== -1) {
+                        score += 1.5;
+                        break;
+                    }
+                }
+            }
+
+            scoredItems.push({ item: item, score: score });
+            if (score > maxKbScore) {
+                maxKbScore = score;
+                bestKbItem = item;
+            }
+        }
+
+        if (maxKbScore >= 4 && bestKbItem) {
+            return { reply: bestKbItem.answer, followUps: bestKbItem.followUps || [] };
+        }
+
+        // 3. Technical Glossary
+        for (let i = 0; i < GLOSSARY.length; i++) {
+            const entry = GLOSSARY[i];
+            let matched = false;
+            for (let j = 0; j < entry.keywords.length; j++) {
+                const kw = entry.keywords[j];
+                if (new RegExp('\\b' + kw.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&') + '(s|es|ing)?\\b', 'i').test(q)) {
+                    matched = true;
+                    break;
+                }
+            }
+            if (matched) return { reply: entry.answer, followUps: entry.followUps || [] };
+        }
+
+        // 4. Moderate KB match
+        if (maxKbScore >= 2 && bestKbItem) {
+            return { reply: bestKbItem.answer, followUps: bestKbItem.followUps || [] };
+        }
+
+        // 5. DOM search
+        const domResult = searchPortfolioDOM(query);
+        if (domResult) {
+            return {
+                reply: domResult,
+                followUps: ["Tell me more about this", "What are his other projects?", "What skills does he use?"]
+            };
+        }
+
+        // 6. Soft match
+        for (let i = 0; i < scoredItems.length; i++) {
+            if (scoredItems[i].score >= 1) {
+                return { reply: scoredItems[i].item.answer, followUps: scoredItems[i].item.followUps || [] };
+            }
+        }
+
+        // 7. Fallback
+        return {
+            reply: "I did not find a specific answer for \"" + query + "\". Here is what I can help with:\n\n**Research:** MAGMF-Net (Alzheimer's AI), XAI-JackNet, IndiaAI Fellowship\n**Projects:** Health-Mind-AI, PDF Query App, Multilingual Translator, Weed Robot\n**Experience:** Assistant Professor (ASIET), Software Developer (Mastermine)\n**Education:** M.Tech AI/ML (CGPA 9.71), B.Tech Robotics (CGPA 9.54)\n**Skills:** PyTorch, GNNs, RAG, LLMs, ROS, FastAPI, React\n\nTry rephrasing, or pick a topic above!",
+            followUps: ["Tell me about MAGMF-Net", "What projects has he built?", "How can I contact Ashvin?"]
+        };
+    }
 
     function searchPortfolioDOM(query) {
-        const words = query.toLowerCase().replace(/[^\w\s]/g, '').split(/\s+/).filter(w => w.length > 2);
+        const words = query.toLowerCase().replace(/[^\w\s]/g, '').split(/\s+/).filter(function (w) { return w.length > 2; });
         if (!words.length) return null;
 
-        const elements = document.querySelectorAll('.achievement-card, .edu-body, .exp-item, .project-card, .pub-feature, .section-bio, .hero-bio, .about-card, .skill-group');
+        const selectors = '.achievement-card, .edu-body, .exp-item, .project-item-no-img, .pub-feature, .hero-bio, .about-text p, .cert-card';
+        const elements = document.querySelectorAll(selectors);
         let bestMatch = null;
         let highestScore = 0;
 
-        elements.forEach(el => {
+        elements.forEach(function (el) {
             const text = el.textContent.toLowerCase();
             let score = 0;
-            words.forEach(w => {
+            words.forEach(function (w) {
                 const escaped = w.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
                 const wordRegex = new RegExp('\\b' + escaped + '\\b', 'i');
-                if (wordRegex.test(text)) {
-                    score += 2; // Matches exact word
-                } else if (text.includes(w)) {
-                    score += 0.5; // Matches substring
-                }
+                if (wordRegex.test(text)) score += 2;
+                else if (text.indexOf(w) !== -1) score += 0.5;
 
-                const titleEl = el.querySelector('h3, h4, .section-heading, .project-title, .edu-degree, .exp-role');
-                if (titleEl) {
-                    const titleText = titleEl.textContent.toLowerCase();
-                    if (wordRegex.test(titleText)) {
-                        score += 4; // High weight for exact title matches
-                    }
-                }
+                const titleEl = el.querySelector('h3, h4, .project-title, .edu-degree, .exp-title, .ach-title, .cert-title');
+                if (titleEl && wordRegex.test(titleEl.textContent.toLowerCase())) score += 4;
             });
 
             if (score > highestScore) {
@@ -996,94 +1172,12 @@ function initPortfolioAssistant() {
             }
         });
 
-        const threshold = 1.8;
-        if (highestScore >= threshold && bestMatch) {
+        if (highestScore >= 2 && bestMatch) {
             let text = bestMatch.textContent.replace(/\s+/g, ' ').trim();
-            if (text.length > 350) {
-                text = text.substring(0, 350) + '...';
-            }
-            return `Based on Ashvin's portfolio content:\n\n> "${text}"`;
+            if (text.length > 400) text = text.substring(0, 400) + '...';
+            return 'Here is what I found in Ashvin\'s portfolio:\n\n> ' + text;
         }
         return null;
-    }
-
-    function generateReply(query) {
-        const q = query.toLowerCase().trim();
-
-        // 1. Check Smalltalk / Greetings
-        if (/(hello|hi|hey|greetings|good morning|good afternoon|yo\b)/i.test(q)) {
-            return "Hello! I am Ashvin's AI Assistant. How can I help you today? You can ask me about his academic background, Python/NLP projects, publications, or technical skillset.";
-        }
-        if (/(thank|thanks|great|awesome|perfect|cool)/i.test(q)) {
-            return "You're welcome! Let me know if there's anything else you'd like to query about Ashvin's profile or projects.";
-        }
-        if (/(who are you|your name|what are you)/i.test(q)) {
-            return "I am Ashvin's AI Portfolio Assistant, trained on his research projects, skills, and academic profile. I can answer queries about his experience, publications, or technical background.";
-        }
-        if (/(how are you|how's it going)/i.test(q)) {
-            return "I'm running optimally! Ready to help you query anything about Ashvin's work and research.";
-        }
-        if (/(bye|goodbye|see you)/i.test(q)) {
-            return "Goodbye! Thanks for visiting Ashvin's portfolio. Feel free to reach out to him via the contact form below.";
-        }
-
-        // 2. Pre-calculate Knowledge Base match score
-        let bestKbItem = null;
-        let maxKbScore = 0;
-
-        for (const item of KB) {
-            let score = 0;
-            item.keywords.forEach(kw => {
-                const escaped = kw.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
-                const regex = new RegExp('\\b' + escaped + '(s|es)?\\b', 'i');
-                if (regex.test(q)) {
-                    score += 3; // Word boundary match
-                } else if (q.includes(kw.toLowerCase()) && kw.length > 3) {
-                    score += 0.6; // Substring fallback for longer keywords
-                }
-            });
-
-            // Check topic matches
-            const topicEscaped = item.topic.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
-            if (new RegExp('\\b' + topicEscaped + '(s|es)?\\b', 'i').test(q)) {
-                score += 4;
-            }
-
-            if (score > maxKbScore) {
-                maxKbScore = score;
-                bestKbItem = item;
-            }
-        }
-
-        // 3. If we have a strong KB match (e.g., matching topic or multiple keywords), use it first
-        if (maxKbScore >= 5.0 && bestKbItem) {
-            return bestKbItem.answer;
-        }
-
-        // 4. Check technical concepts glossary (with strict word boundaries + optional plural suffix)
-        for (const entry of TECHNICAL_GLOSSARY) {
-            if (entry.keywords.some(kw => new RegExp('\\b' + kw.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&') + '(s|es)?\\b', 'i').test(q))) {
-                return entry.answer;
-            }
-        }
-
-        // 5. Fall back to moderate KB matches if glossary didn't intercept
-        if (maxKbScore >= 2.5 && bestKbItem) {
-            return bestKbItem.answer;
-        }
-
-        // 6. Try live DOM search of the page content
-        const domResult = searchPortfolioDOM(query);
-        if (domResult) return domResult;
-
-        // 7. Generic intelligent fallback
-        return `I couldn't find a direct answer to "${query}" in my knowledge base. However, you can ask about:
-- **Research:** IndiaAI Fellowship, MAGMF-Net, neuroimaging.
-- **Projects:** news audio translator, PDF querying, Health Mind AI.
-- **Experience:** Mastermine software engineering, Teaching Assistant.
-- **Skills:** Python, PyTorch, RAG, GNNs, ROS.
-
-Or you can use the **Contact Me** form below to send Ashvin a direct message!`;
     }
 }
 
@@ -1091,93 +1185,170 @@ function buildKnowledgeBase() {
     return [
         {
             topic: 'introduction',
-            keywords: ['who', 'about', 'ashvin', 'introduce', 'yourself', 'bio', 'profile', 'background'],
-            answer: "**Ashvin Manoj** is an Assistant Professor at Adi Shankara Institute of Engineering and Technology (ASIET) and an AI/ML researcher who completed M.Tech in AI & ML at Rajagiri School of Engineering and Technology (CGPA: 9.71). He focuses on multimodal intelligent systems, graph learning, medical AI, and NLP/LLMs."
+            keywords: ['who is ashvin', 'about ashvin', 'introduce', 'yourself', 'bio', 'profile', 'background', 'tell me about', 'ashvin manoj'],
+            answer: "**Ashvin Manoj** is an **AI/ML Engineer, Researcher, and Assistant Professor** based in Kerala, India.\n\n**Currently:**\n- Assistant Professor at ASIET (June 2026 - Present)\n- AI/ML Researcher focused on multimodal systems, graph learning, and medical AI\n\n**Academic Excellence:**\n- M.Tech CSE (AI/ML) - CGPA **9.71** | First Rank, Merit Topper\n- B.Tech Robotics and Automation (Honours) - CGPA **9.54** | University Rank Holder\n\n**Recognition:** IndiaAI Fellowship recipient (Government of India, 2026)",
+            followUps: ["What are his research interests?", "Tell me about his projects", "What experience does he have?"]
         },
         {
             topic: 'research interests',
-            keywords: ['research', 'interest', 'focus', 'topic', 'study', 'studies'],
-            answer: "Ashvin's research interests include:\n- **Graph Neural Networks & Graph Transformers**\n- **Multimodal Learning** (MRI, DTI, genomic data)\n- **Medical AI** (neuroimaging, clinical prediction)\n- **NLP Systems** (RAG, LLMs, multilingual pipelines)\n- **Explainable AI (XAI)**"
+            keywords: ['research', 'interest', 'focus area', 'research topic', 'study', 'working on', 'specialization'],
+            answer: "Ashvin's research interests span multiple cutting-edge AI domains:\n\n- **Graph Neural Networks and Graph Transformers** - modelling complex relational data\n- **Medical AI and Neuroimaging** - MRI/DTI-based disease classification\n- **Multimodal Learning** - fusing imaging, genomic, and structured data\n- **NLP and LLMs** - RAG pipelines, multilingual systems, prompt engineering\n- **Computer Vision and Explainable AI (XAI)** - interpretable deep learning\n- **Robotics and Intelligent Automation** - ROS-based autonomous systems",
+            followUps: ["Tell me about MAGMF-Net", "What are his NLP projects?", "Explain XAI-JackNet"]
         },
         {
-            topic: 'alzheimer project',
-            keywords: ['alzheimer', 'alzheimers', 'magmf', 'magmf-net', 'multimodal graph', 'mri', 'dti', 'snp', 'neuroimaging', 'disease', 'prediction'],
-            answer: "**Multimodal Graph Learning for Early Alzheimer's Disease Prediction** is Ashvin's primary research project (Aug 2025 – May 2026). It fuses structural MRI, DTI tractography, and SNP genetic data using **Graph Neural Networks**, **Graph Transformers**, and attention-guided modality fusion for early AD classification. This work is backed by the **IndiaAI Fellowship 2025**."
+            topic: 'MAGMF-Net',
+            keywords: ['magmf', 'magmf-net', 'alzheimer', 'alzheimers', 'multimodal graph', 'neuroimaging', 'mri', 'dti', 'snp', 'brain connectivity', 'modality fusion', 'neurological', 'disease prediction'],
+            answer: "**MAGMF-Net: Multimodal Attention-Guided Modality Fusion Network** (Aug 2025 - May 2026)\n\nThis is Ashvin's **primary M.Tech research project** for early Alzheimer's Disease classification.\n\n**What it does:**\n- Fuses **structural MRI**, **Diffusion Tensor Imaging (DTI)**, and **SNP genomic biomarkers**\n- Uses **Graph Neural Network-based** representation learning\n- Applies **attention-guided modality fusion** for explainable disease modeling\n- Analyses brain connectivity and network topology\n- Classifies patients across CN (Cognitively Normal), MCI, and AD stages\n\n**Tech Stack:** PyTorch, Graph Neural Networks, Graph Transformers, Medical image analysis, Explainable AI, Multimodal learning\n\nBacked by the **IndiaAI Fellowship** from the Government of India.",
+            followUps: ["What is the IndiaAI Fellowship?", "What are GNNs?", "What other research has he done?"]
         },
         {
-            topic: 'indiaai fellowship',
-            keywords: ['indiaai', 'fellowship', 'government', 'award', 'achievement', 'recognition', 'india ai'],
-            answer: "Ashvin was **selected for the IndiaAI Fellowship 2025** by the IndiaAI Mission, Government of India (May 2026). The fellowship recognises his research on Multimodal Graph Learning for Early Alzheimer's Disease Classification — one of his top achievements."
+            topic: 'XAI-JackNet',
+            keywords: ['xai-jacknet', 'jacknet', 'jackfruit', 'maturity', 'agricultural ai', 'agri', 'grad-cam', 'explainable vision', 'resnet', 'efficientnet', 'swin', 'convnext', 'crop', 'harvest'],
+            answer: "**XAI-JackNet: Explainable Deep Learning for Jackfruit Maturity Classification** (Jan 2026 - Present)\n\nA research-oriented deep learning framework for **automated jackfruit maturity classification** using explainable AI - targeting manual assessment problems in harvesting, quality control, and supply-chain management.\n\n**Key Highlights:**\n- Dataset: **15,000 jackfruit images** across 5 maturity classes (W12, W34, W56, W78, W910)\n- **XAI-JackNet V3** achieved **91.62% accuracy** with Grad-CAM-based interpretability\n- Compared baseline models: **ResNet50, EfficientNetV2-S, Swin Transformer, ConvNeXt**\n- Explored attention mechanisms, feature fusion, and XAI for real-world agriculture\n\n**Tech Stack:** PyTorch, Computer Vision, Explainable AI, Attention Mechanisms, Feature Fusion",
+            followUps: ["Tell me about his other projects", "What is Explainable AI?", "What is Grad-CAM?"]
         },
         {
-            topic: 'nlp projects',
-            keywords: ['nlp', 'language', 'translation', 'speech', 'multilingual', 'audio', 'pdf', 'query', 'nlp project', 'translator'],
-            answer: "Ashvin's NLP/speech projects include:\n- **Multilingual News Audio Translator (Flask UI)** — Wav2Vec 2.0 + mBART pipeline\n- **PDF Query Application** — natural language document intelligence\n- **Language Translator** — multilingual GUI tool\n- **Multilingual Audio Translator (Training & Deployment)** — end-to-end model training to inference"
+            topic: 'Health-Mind-AI',
+            keywords: ['health mind', 'healthmind', 'health-mind', 'healthcare platform', 'medical app', 'electron', 'healthcare ecosystem', 'diagnostic ai', 'xray', 'dermatology', 'retinal', 'dental'],
+            answer: "**Health-Mind-AI: A Next-Generation AI Healthcare Ecosystem** (Oct 2025 - Present)\n\nA holistic healthcare platform leveraging state-of-the-art ML to assist doctors in diagnostics and empower patients - available as both a **web app** and a **native desktop application**.\n\n**Key Features:**\n- **Multi-Specialty AI Screening** - analyzes medical imaging across X-Rays, dermatology, dental, and retinal disciplines\n- **Explainable AI (XAI)** - diagnostic transparency for clinicians\n- **Smart Patient Dashboard** - AI health companion, medication tracking, Longitudinal Lab Tracker\n- **Cross-Platform** - packaged with Electron for desktop and web access\n\n**Tech Stack:** Next.js, Electron, React, Tailwind CSS, Python (FastAPI), Supabase, Vector RAG, LLMs",
+            followUps: ["What other full-stack projects has he built?", "What is RAG?", "Tell me about his other AI/ML projects"]
+        },
+        {
+            topic: 'NLP projects',
+            keywords: ['nlp', 'natural language', 'translation', 'speech', 'multilingual', 'audio translator', 'pdf query', 'query application', 'wav2vec', 'mbart', 'translator', 'document'],
+            answer: "Ashvin has built multiple **NLP and Speech AI** projects:\n\n1. **Multilingual News Audio Translator (Flask UI)** (Jan-Apr 2025)\n   - End-to-end Flask UI converting spoken news to translated audio\n   - Wav2Vec 2.0 (ASR) + mBART with RL (NMT) + FastSpeech 2 (TTS)\n\n2. **PDF Query Application** (Jan-Jun 2024)\n   - Chat with PDF documents using LLMs\n   - FAISS vector store + LangChain + Google Gemini Pro\n\n3. **Language Translator** (Jan 2025)\n   - Hugging Face MarianMT models + Google Translate fallback\n\n4. **Multilingual Audio Translator (Training and Deployment)** (Apr 2025)\n   - Reproducible training notebooks for Wav2Vec 2.0 + mBART",
+            followUps: ["What is RAG?", "Tell me about the PDF Query App", "What NLP tools does he use?"]
+        },
+        {
+            topic: 'projects',
+            keywords: ['projects', 'project', 'portfolio', 'built', 'created', 'developed', 'what has he made', 'github', 'show me'],
+            answer: "Here is an overview of Ashvin's **key projects**:\n\n**Featured Research:**\n- MAGMF-Net (Alzheimer's AI, M.Tech thesis)\n- XAI-JackNet (Explainable Agricultural AI)\n- Health-Mind-AI (Healthcare Ecosystem)\n\n**NLP and Speech:**\n- Multilingual News Audio Translator\n- PDF Query Application (RAG + Gemini)\n- Language Translator\n\n**Robotics:**\n- Weed Detection Robot (ROS + Transformer vision)\n- 4-Legged Emoji Bot (Quadrobot, Arduino)\n\n**Data Science:**\n- Fraudulent Transaction Detection (Random Forest)\n- Simple Google PageRank Algorithm",
+            followUps: ["Tell me about MAGMF-Net", "Explain the Weed Detection Robot", "What NLP projects has he built?"]
         },
         {
             topic: 'skills',
-            keywords: ['skill', 'technology', 'tech', 'stack', 'tool', 'python', 'pytorch', 'framework', 'technologies', 'skillset'],
-            answer: "**Core Technical Skills:**\n- **AI/ML:** PyTorch, HuggingFace, Scikit-Learn, GNNs, Transformers\n- **NLP:** RAG, LLMs, multilingual pipelines, prompt engineering\n- **Computer Vision:** CNNs, object detection, medical imaging\n- **Backend:** FastAPI, Java Spring, Python\n- **Frontend:** React.js, Next.js\n- **Robotics:** ROS, Arduino, sensor fusion\n- **Data:** SQL, ChromaDB, R"
+            keywords: ['skill', 'skills', 'technology', 'tech stack', 'tools', 'python', 'pytorch', 'framework', 'technologies', 'knows', 'proficient', 'what can he do'],
+            answer: "**Ashvin's Technical Skills:**\n\n**AI/ML:** PyTorch, TensorFlow, HuggingFace, Scikit-Learn, GNNs, Transformers, CNNs\n**NLP/LLMs:** RAG, LangChain, ChromaDB, FAISS, Prompt Engineering, mBART, Wav2Vec\n**Computer Vision:** Object Detection, Medical Imaging, Grad-CAM, XAI\n**Backend:** Python, FastAPI, Java Spring Boot, RabbitMQ\n**Frontend:** React.js, Next.js, Electron, HTML/CSS\n**Robotics:** ROS, Arduino, Sensor Fusion, Embedded Systems\n**Data:** SQL, R, Pandas, NumPy, Matplotlib\n**Tools:** Git, Supabase, Streamlit, Flask",
+            followUps: ["What projects use these skills?", "Tell me about his NLP experience", "What is his robotics background?"]
         },
         {
             topic: 'experience',
-            keywords: ['experience', 'job', 'work', 'intern', 'company', 'companies', 'mastermine', 'teaching', 'smec', 'sunlux', 'sinro', 'automation', 'internship', 'employment', 'career', 'role', 'asiet', 'professor'],
-            answer: "**Work Experience:**\n- **Assistant Professor** @ Adi Shankara Institute of Engineering and Technology (ASIET) (June 2026 – Present) — Teaching CS, AI, and Data Science, outcome-based education\n- **Software Developer Intern** @ Mastermine Technologies (Aug 2025 – May 2026) — Spring, React, RabbitMQ, multi-agent LLM assistant\n- **Teaching Assistant** @ RSET (Dec 2025 – Mar 2026) — AI/ML labs, mentoring\n- **Hardware Systems Intern** @ Sunlux Technovations (Feb–Apr 2024)\n- **Automation Intern** @ SMEC Automation (May 2023)\n- **Robotics Intern** @ Sinro Robotics (Nov 2022)"
+            keywords: ['experience', 'job', 'work', 'employment', 'career', 'intern', 'internship', 'company', 'mastermine', 'asiet', 'rset', 'sunlux', 'smec', 'sinro', 'professor', 'teaching assistant', 'role', 'position'],
+            answer: "**Ashvin's Work Experience:**\n\n**Assistant Professor** at ASIET (June 2026 - Present)\nTeaching CS, AI and Data Science; Placement Coordinator; Seminar Coordinator\n\n**Software Developer** at Mastermine Technologies (Aug 2025 - June 2026)\nJava Spring Boot, React.js, Electron, RabbitMQ; built async photo-matching pipeline and multi-agent LLM assistant\n\n**Teaching Assistant** at RSET (Dec 2025 - Mar 2026)\nConducted AI/ML labs for engineering undergrads; viva evaluation and mentoring\n\n**Hardware Systems Intern** at Sunlux Technovations (Feb-Apr 2024)\nAssembly language, microprocessor programs, hardware-software co-design\n\n**Automation Intern** at SMEC Automation (May 2023, 5 days)\nPLCs, HMI, SCADA, process control training\n\n**Robotics Intern** at Sinro Robotics (Nov 2022, 5 days)\nArduino robotics: line-following, obstacle-avoidance",
+            followUps: ["Tell me about his teaching role", "What did he do at Mastermine?", "What is his academic background?"]
         },
         {
-            topic: 'teaching portfolio',
-            keywords: ['teaching', 'teach', 'course', 'courses', 'subject', 'subjects', 'classroom', 'student', 'students', 'mentoring', 'mentorship', 'academic', 'asiet', 'professor', 'semester'],
-            answer: "Ashvin is an **Assistant Professor at ASIET** (since June 2026). His **Teaching Portfolio** includes:\n- **Semester 1 (2026):**\n  1. *Algorithmic Thinking with Python* (S1 Mechanical Engineering)\n  2. *Natural Language Processing* (S5 Honours)\n  3. *Placement Training* (S1 Data Science, S3 Artificial Intelligence, S7 Data Science)\n  4. *Placement Coordinator* (S7 Data Science)\n  5. *Seminar Coordination*\n- **Future Semesters:** Planned modules in Graph Neural Networks, Advanced AI, and LLMs.\n- **Academic Activities:** He actively guides student mentorship, research pipelines, seminar coordination, and outcome-based academic advising."
+            topic: 'teaching',
+            keywords: ['teaching', 'teach', 'course', 'courses', 'subject', 'classroom', 'student', 'students', 'mentoring', 'mentorship', 'asiet', 'professor', 'semester', 'placement coordinator', 'seminar', 'lab'],
+            answer: "Ashvin is an **Assistant Professor at ASIET** (since June 2026), teaching and mentoring at the undergraduate and honours level.\n\n**2026-27 Academic Year Courses:**\n- Algorithmic Thinking with Python - S1 Mechanical Engineering\n- Placement Training - S1 Data Science, S3 AI, S7 Data Science, S7 AI\n- Seminar Coordination - student presentations and reviews\n\n**Roles:**\n- Placement Coordinator for Data Science students\n- Student Mentorship: **50+ students** mentored\n- Implements Outcome-Based Education (OBE) principles\n- Supervises honours-level research programs",
+            followUps: ["Tell me about his experience at Mastermine", "What academic activities does he do?", "What is his education?"]
         },
         {
             topic: 'education',
-            keywords: ['education', 'degree', 'university', 'college', 'cgpa', 'grade', 'mtech', 'btech', 'studies', 'study'],
-            answer: "**Education:**\n- **M.Tech CSE (AI/ML)** — Rajagiri School of Engineering & Technology | CGPA: **9.71** | 2024–2026 *(Merit Topper)*\n- **B.Tech (Hons) Robotics & Automation** — Adi Shankara Institute | CGPA: **9.54** | 2020–2024 *(University Rank Holder)*"
+            keywords: ['education', 'degree', 'university', 'college', 'cgpa', 'grade', 'mtech', 'btech', 'rajagiri', 'rset', 'adi shankara', 'qualified', 'graduated', 'school'],
+            answer: "**Ashvin's Educational Background:**\n\n**M.Tech CSE (AI and ML)** - Rajagiri School of Engineering and Technology\n- CGPA: **9.71** | 2024-2026\n- Merit Topper (First Rank)\n\n**B.Tech (Honours) Robotics and Automation** - Adi Shankara Institute of Engineering and Technology\n- CGPA: **9.54** | 2020-2024\n- University Rank Holder with Honours\n\n**Higher Secondary (12th)** - St. Mary's Public School, Thamarachal\n- Score: **92.6%** | 2020 | Computer/Maths\n\n**High School (10th)** - St. Mary's Public School, Thamarachal\n- Score: **90.6%** | 2018",
+            followUps: ["What achievements has he earned?", "Tell me about the IndiaAI Fellowship", "What did he study in M.Tech?"]
+        },
+        {
+            topic: 'achievements',
+            keywords: ['achievement', 'award', 'recognition', 'honour', 'honor', 'rank', 'topper', 'merit', 'accolade', 'distinction', 'fellowship'],
+            answer: "**Ashvin's Key Achievements:**\n\n**IndiaAI Fellowship** - IndiaAI Mission, Government of India (May 2026)\nSelected for research on Multimodal Graph Learning for Early Alzheimer's Disease Classification\n\n**M.Tech First Rank (Merit Topper)** - RSET (May 2026)\nCGPA: **9.71** in M.Tech CSE (AI and ML)\n\n**B.Tech University Rank Holder with Honours** - ASIET (June 2024)\nCGPA: **9.54** in B.Tech Robotics and Automation",
+            followUps: ["Tell me about the IndiaAI Fellowship", "What research did he do for M.Tech?", "Tell me about his education"]
+        },
+        {
+            topic: 'IndiaAI Fellowship',
+            keywords: ['indiaai', 'india ai', 'fellowship', 'government of india', 'govt', 'ministry', 'prestigious'],
+            answer: "**IndiaAI Fellowship** (May 2026)\n\nAshvin was **selected for the prestigious IndiaAI Fellowship** by the **IndiaAI Mission, Government of India** - one of the most competitive AI research fellowships in the country.\n\n**Research Topic:** Multimodal Graph Learning for Early Alzheimer's Disease Classification\n\nThis fellowship recognizes his work on the **MAGMF-Net** project, which fuses MRI, DTI, and genomic data using Graph Neural Networks to classify Alzheimer's progression stages (CN to MCI to AD).",
+            followUps: ["Tell me more about MAGMF-Net", "What other achievements does he have?", "Tell me about his education"]
         },
         {
             topic: 'publication',
-            keywords: ['publication', 'paper', 'ieee', 'journal', 'conference', 'weed', 'access'],
-            answer: "**IEEE Publication:**\n*A Hybrid Transformer Model Approach for Precision Weed Detection*\nBy S. Krishnan, M. Karuppasamypandiyan, and **A. Manoj**\nPublished at the 2025 ACCESS Conference, Ernakulam, India.\nDOI: [10.1109/ACCESS65134.2025.11135583](https://doi.org/10.1109/ACCESS65134.2025.11135583)"
+            keywords: ['publication', 'published', 'paper', 'ieee', 'journal', 'conference', 'weed detection', 'hybrid transformer', 'access conference', 'doi', 'research paper', 'author'],
+            answer: "**IEEE Research Publication:**\n\n*A Hybrid Transformer Model Approach for Precision Weed Detection*\n\n**Authors:** S. Krishnan, M. Karuppasamypandiyan, and **A. Manoj**\n\n**Published at:** 2025 4th International Conference on Advances in Computing, Communication, Embedded and Secure Systems (ACCESS), Ernakulam, India, 2025, pp. 1-7\n\n**DOI:** [10.1109/ACCESS65134.2025.11135583](https://doi.org/10.1109/ACCESS65134.2025.11135583)\n\nThis paper describes the transformer-based vision model developed for the **Weed Detection Robot** project.",
+            followUps: ["Tell me about the Weed Detection Robot", "What other projects has he built?", "What are his research interests?"]
         },
         {
-            topic: 'contact',
-            keywords: ['contact', 'email', 'phone', 'linkedin', 'github', 'reach', 'hire', 'collaborate', 'social'],
-            answer: "You can reach Ashvin via:\n- **Email:** ashvinmanojk@gmail.com\n- **Phone:** (+91) 88482 36253\n- **LinkedIn:** [ashvinmanojk289](https://www.linkedin.com/in/ashvinmanojk289)\n- **GitHub:** [ashvinmanojk289](https://github.com/ashvinmanojk289)\n\nOr use the **Contact form** on this page!"
+            topic: 'Weed Detection Robot',
+            keywords: ['weed', 'weed robot', 'weed detection', 'agriculture', 'agricultural robot', 'herbicide', 'sprayer', 'ros', 'precision', 'field', 'crop', 'farming'],
+            answer: "**Weed Detection Robot** (Apr 2025)\n\nAn autonomous ROS-based robot combining transformer-based vision models and ROS perception/control nodes to detect weeds and trigger a precision herbicide sprayer for field-scale automation.\n\n**Key Highlights:**\n- Transformer-based vision model for real-time weed detection\n- ROS nodes for perception, navigation, and actuator control\n- Herbicide sprayer integration for precision application\n- Designed for edge deployment on Raspberry Pi/embedded hardware\n\n**IEEE Published:** A Hybrid Transformer Model Approach for Precision Weed Detection (2025 ACCESS Conference)\n\n[GitHub](https://github.com/ashvinmanojk289/Weed-Detection-Robot)",
+            followUps: ["Tell me about his IEEE publication", "What other robotics projects has he built?", "What is ROS?"]
         },
         {
-            topic: 'resume',
-            keywords: ['resume', 'cv', 'download', 'pdf'],
-            answer: "You can **[download Ashvin's resume](assets/Ashvin%20Manoj%20Resume.pdf)** directly from the Contact section or the hero area of the portfolio."
+            topic: 'Quadrobot',
+            keywords: ['quadrobot', 'emoji bot', 'quadruped', 'four legged', '4 legged', 'arduino', 'bluetooth', 'servo', 'locomotion', 'oled', 'hc-05'],
+            answer: "**4-Legged Emoji Bot (Quadrobot)** (Jan 2025)\n\nAn interactive Arduino Nano quadruped robot that displays emojis on an OLED screen and is controlled via a Bluetooth mobile app.\n\n**Key Highlights:**\n- Arduino Nano firmware with servo-based quadruped locomotion\n- OLED emoji display (facial expressions)\n- Bluetooth (HC-05) wireless mobile app control\n- Assembly guides, circuit diagrams, and customization notes\n\n[GitHub](https://github.com/ashvinmanojk289/Quadrobot)",
+            followUps: ["Tell me about his other robotics projects", "What is his robotics background?", "Tell me about his B.Tech degree"]
         },
         {
-            topic: 'health mind ai',
-            keywords: ['health mind', 'healthmind', 'health ai', 'wellness', 'privacy', 'medical app'],
-            answer: "**Health Mind AI** is a privacy-first health intelligence platform (Dec 2025 – Present). It uses on-device inference, OCR/NLP for medication workflows, and a local AI assistant — built with Next.js 16, FastAPI, PyTorch, HuggingFace, and ChromaDB. Currently 50% complete."
+            topic: 'Fraudulent Transaction Detection',
+            keywords: ['fraud', 'fraudulent', 'transaction', 'anomaly detection', 'random forest', 'finance', 'flask app', 'csv', 'class imbalance'],
+            answer: "**Fraudulent Transaction Detection** (Mar 2026)\n\nA Flask web app and ML pipeline for fraudulent transaction detection.\n\n**Key Highlights:**\n- Random Forest model with class imbalance handling\n- Evaluation metrics: ROC, precision/recall\n- Flask UI for uploading CSVs and viewing prediction results\n- Training pipeline with data preprocessing\n\n[GitHub](https://github.com/ashvinmanojk289/Fraudulent-Transaction-Detection)",
+            followUps: ["Tell me about his other data science projects", "What ML skills does he have?", "Show me all projects"]
+        },
+        {
+            topic: 'PageRank',
+            keywords: ['pagerank', 'page rank', 'google algorithm', 'networkx', 'graph algorithm', 'ranking algorithm', 'node authority'],
+            answer: "**Simple Google PageRank Algorithm** (Jan 2025)\n\nA Python implementation of the classic PageRank algorithm using NetworkX, with interactive visualization.\n\n**Key Highlights:**\n- PageRank computation with configurable damping and convergence criteria\n- Graph visualization using Matplotlib with node sizes proportional to rank\n- Demonstrates iterative convergence and graph-based ranking\n\n[GitHub](https://github.com/ashvinmanojk289/Simple-Google-PageRank-Algorithm)",
+            followUps: ["Tell me about his graph learning research", "What are GNNs?", "Show me all his projects"]
         },
         {
             topic: 'certifications',
-            keywords: ['certification', 'certificate', 'course', 'mooc', 'nptel', 'coursera', 'google'],
-            answer: "**Notable Certifications:**\n- Introduction to LLMs — NPTEL (IIT Madras)\n- Generative AI Learning Path — Coursera (Google Cloud)\n- Prompt Engineering — Infosys Springboard\n- Google Data Analytics — Google Career Certificates\n- GenAI for UX Designers — Coursera\n- Industrial Robots — Siemens CoE (NIT Trichy)\n- Wheeled Mobile Robots — NPTEL (IIT Madras)"
+            keywords: ['certification', 'certificate', 'certifications', 'course', 'mooc', 'nptel', 'coursera', 'google', 'credential', 'online'],
+            answer: "**Ashvin's Certifications:**\n\n**AI/ML:**\n- AI-based Predictive Analysis for Disease Diagnosis - FDP, RSET (Mar 2026)\n- Introduction to LLMs - NPTEL, IIT Madras (Oct 2025)\n- Generative AI Learning Path - Coursera, Google Cloud (Apr 2025)\n- GenAI for UX Designers - Coursera (Apr 2025)\n- Prompt Engineering - Infosys Springboard (Apr 2025)\n\n**Data and Software:**\n- Google Data Analytics - Google Career Certificates (Jul 2025)\n- Introduction to Software Engineering - Coursera, IBM (Oct 2025)\n- Programming, Data Structures and Algorithms Using Python - NPTEL, IIT Madras (Sep 2021)\n\n**Robotics:**\n- Wheeled Mobile Robots - NPTEL, IIT Madras (Mar 2024)\n- Automation in Production Systems - NPTEL, IIT Kharagpur (Oct 2023)",
+            followUps: ["Tell me about his LLM experience", "What NLP skills does he have?", "Tell me about his education"]
         },
         {
-            topic: 'weed detection robot',
-            keywords: ['weed', 'robot', 'agriculture', 'detection', 'precision', 'sprayer', 'hybrid transformer', 'access'],
-            answer: "**Precision Weed Detection Robot** is an autonomous ROS-based robot project (Apr 2025). It combines transformer-based vision models and ROS perception/control nodes to detect weeds and trigger a precision herbicide sprayer. Ashvin published a paper on this topic: *A Hybrid Transformer Model Approach for Precision Weed Detection* at the 2025 IEEE ACCESS Conference."
+            topic: 'contact',
+            keywords: ['contact', 'email', 'phone', 'linkedin', 'github', 'reach', 'hire', 'collaborate', 'social', 'get in touch', 'message', 'connect'],
+            answer: "You can reach Ashvin through multiple channels:\n\n**Email:** ashvinmanojk@gmail.com\n**Phone:** (+91) 88482 36253\n**LinkedIn:** [ashvinmanojk289](https://www.linkedin.com/in/ashvinmanojk289)\n**GitHub:** [ashvinmanojk289](https://github.com/ashvinmanojk289)\n\nOr use the **Contact Form** at the bottom of this page to send him a direct message! He is open to:\n- Research collaborations\n- AI/ML engineering projects\n- Academic opportunities",
+            followUps: ["Download his resume", "What is he currently working on?", "Tell me about his experience"]
         },
         {
-            topic: 'fraudulent transaction detection',
-            keywords: ['fraud', 'transaction', 'detection', 'anomaly', 'random forest', 'finance', 'flask app'],
-            answer: "**Fraudulent Transaction Detection** is an applied AI/ML project (Mar 2026). It features a Python ML pipeline using Random Forest (handling class imbalance via SMOTE and evaluating on ROC, precision/recall metrics) and serves real-time predictions via a Flask web dashboard that supports CSV uploads."
+            topic: 'resume',
+            keywords: ['resume', 'cv', 'curriculum vitae', 'download', 'pdf', 'download resume'],
+            answer: "You can **[download Ashvin's Resume (PDF)](assets/Ashvin%20Manoj%20Resume.pdf)** directly.\n\nThe resume covers his:\n- AI/ML research and projects\n- Work experience (Professor, Software Developer, Internships)\n- Education (M.Tech CGPA 9.71, B.Tech CGPA 9.54)\n- Technical skills and certifications\n- IEEE publication",
+            followUps: ["Tell me about his experience", "What projects has he built?", "How can I contact Ashvin?"]
         },
         {
-            topic: 'quadrobot',
-            keywords: ['quadrobot', 'emoji bot', 'quadruped', 'arduino', 'bluetooth', 'servo', 'locomotion'],
-            answer: "**4-Legged Emoji Bot (Quadrobot)** is an interactive robotics project (Jan 2025). Built with an Arduino Nano, it features servo-based quadruped locomotion and displays emojis on an OLED screen. It can be controlled wirelessly via a custom Bluetooth mobile application."
+            topic: 'Mastermine',
+            keywords: ['mastermine', 'mastermine technologies', 'software developer', 'spring', 'springboot', 'react', 'rabbitmq', 'multi-agent', 'llm assistant', 'photo management'],
+            answer: "**Software Developer at Mastermine Technologies** (Aug 2025 - June 2026)\n\nEngineered backend services, frontend workflows, and desktop packaging for a cross-platform product stack.\n\n**Key Contributions:**\n- Implemented asynchronous photo-matching pipeline using Spring Scheduler, RabbitMQ, and Python workers\n- Developed a **multi-agent LLM analytics assistant** for automated insight generation and decision support\n- Implemented safe cascading deletion and database integrity controls\n- Improved application performance and UX for large-scale photo management workflows\n\n**Tech Stack:** Java Spring Boot, React.js, Electron, RabbitMQ, Python, Multi-Agent LLMs",
+            followUps: ["Tell me about his teaching role", "What other work experience does he have?", "What LLM skills does he have?"]
+        }
+    ];
+}
+
+function buildGlossary() {
+    return [
+        {
+            keywords: ['graph neural network', 'gnn', 'graph transformer', 'graph learning', 'gnns'],
+            answer: "**Graph Neural Networks (GNNs)** are deep learning models that operate on graph-structured data (nodes and edges). They learn representations by aggregating information from neighboring nodes.\n\n**Ashvin's GNN applications:**\n- Brain connectivity graphs for Alzheimer's classification (MAGMF-Net)\n- PageRank algorithm exploration\n- Graph Transformers with attention-guided fusion for multimodal medical data\n\nGNNs are one of his primary research specializations.",
+            followUps: ["Tell me about MAGMF-Net", "What are his research interests?", "Tell me about his M.Tech research"]
         },
         {
-            topic: 'pagerank',
-            keywords: ['pagerank', 'page rank', 'google', 'networkx', 'graph algorithm', 'ranking'],
-            answer: "**Simple Google PageRank Algorithm** is a graph analytics data science project (Jan 2025). It is a Python implementation of the classic PageRank algorithm using NetworkX and Matplotlib to calculate and visualize node authority scores and convergence in directed graphs."
+            keywords: ['transformer', 'attention mechanism', 'self-attention', 'mbart', 'wav2vec', 'bert'],
+            answer: "**Transformers** use self-attention mechanisms to model relationships in sequences/graphs without recurrence. Ashvin applies them across domains:\n\n- **Wav2Vec 2.0** - Speech recognition (ASR) in his Audio Translator\n- **mBART** - Neural machine translation\n- **Hybrid Transformer** - Weed detection vision model (IEEE published)\n- **Graph Transformers** - Attention-guided fusion in MAGMF-Net",
+            followUps: ["Tell me about the Audio Translator project", "What is MAGMF-Net?", "Tell me about the Weed Detection Robot"]
+        },
+        {
+            keywords: ['rag', 'retrieval augmented generation', 'vector database', 'chromadb', 'faiss', 'langchain', 'document retrieval'],
+            answer: "**Retrieval-Augmented Generation (RAG)** combines LLMs with a vector database to answer questions using specific knowledge sources without hallucination.\n\n**Ashvin's RAG applications:**\n- **PDF Query Application** - FAISS + LangChain + Google Gemini Pro for document Q&A\n- **Health-Mind-AI** - Vector RAG for local, secure health knowledge\n- **ChromaDB** used as vector store in the health platform",
+            followUps: ["Tell me about the PDF Query App", "Tell me about Health-Mind-AI", "What LLM tools does he use?"]
+        },
+        {
+            keywords: ['explainable ai', 'xai', 'grad-cam', 'interpretability', 'interpretable', 'explainability'],
+            answer: "**Explainable AI (XAI)** makes model predictions transparent and interpretable - critical for medical and high-stakes applications.\n\n**Ashvin's XAI work:**\n- **XAI-JackNet** - Grad-CAM based interpretability for jackfruit maturity classification (91.62% accuracy)\n- **Health-Mind-AI** - XAI layer ensures diagnostic transparency for doctors\n- **MAGMF-Net** - Brain connectivity analysis for explainable neurological disease modeling",
+            followUps: ["Tell me about XAI-JackNet", "Tell me about MAGMF-Net", "What is Grad-CAM?"]
+        },
+        {
+            keywords: ['ros', 'robot operating system', 'robotics', 'autonomous robot', 'navigation', 'actuator', 'sensor'],
+            answer: "**ROS (Robot Operating System)** is a flexible framework for writing robot software. Ashvin used it in his **Weed Detection Robot** project:\n\n- ROS perception nodes for real-time weed detection\n- Navigation and actuator control nodes\n- Herbicide sprayer actuation integration\n- Edge deployment on Raspberry Pi\n\nHe also holds a B.Tech (Hons) in Robotics and Automation and completed internships at Sinro Robotics and SMEC Automation.",
+            followUps: ["Tell me about the Weed Detection Robot", "What is his robotics background?", "Tell me about his B.Tech degree"]
+        },
+        {
+            keywords: ['llm', 'large language model', 'gpt', 'gemini', 'chatgpt', 'fine-tuning', 'generative ai'],
+            answer: "**Large Language Models (LLMs)** are Ashvin's active area of expertise:\n\n- Built a **multi-agent LLM analytics assistant** at Mastermine Technologies\n- Used **Google Gemini Pro** in the PDF Query Application (LangChain integration)\n- LLMs power the AI health companion in **Health-Mind-AI**\n- Certified: Introduction to LLMs (NPTEL, IIT Madras)\n- Teaches LLM concepts as part of his courses at ASIET",
+            followUps: ["Tell me about his experience at Mastermine", "Tell me about the PDF Query App", "What certifications does he have?"]
         }
     ];
 }
@@ -1255,6 +1426,9 @@ function initLenis() {
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         smooth: true,
     });
+    
+    // Store globally so panels can pause/resume scrolling
+    window.globalLenis = lenis;
 
     function raf(time) {
         lenis.raf(time);
@@ -1268,7 +1442,7 @@ function initLenis() {
    ───────────────────────────────────────── */
 function initMouseSpotlight() {
     document.addEventListener('mousemove', (e) => {
-        const cards = document.querySelectorAll('.reveal-card, .project-item-no-img, .service-card, .focus-card, .exp-item');
+        const cards = document.querySelectorAll('.reveal-card, .project-item-no-img, .service-card, .focus-card, .exp-item, .assistant-message-body');
         for (const card of cards) {
             const rect = card.getBoundingClientRect();
             const x = e.clientX - rect.left;
