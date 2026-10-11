@@ -13,9 +13,9 @@ document.addEventListener('DOMContentLoaded', () => {
     initStatCounters();
     initRevealOnScroll();
     initAvatarInteraction();
+    initPeriodicStack();
     initProjectFilter();
     initMoreCertsToggle();
-    initMoreProjectsToggle();
     initPortfolioAssistant();
     initAIBg();
     initContactForm();
@@ -364,7 +364,6 @@ function animateCount(el, target) {
 
 function initStatCounters() {
     const statsSection = document.querySelector('.stats-row');
-    const academicSection = document.querySelector('.academic-grid');
 
     const statMap = {
         'stat-projects': 15,
@@ -372,20 +371,8 @@ function initStatCounters() {
         'stat-exp': 2
     };
 
-    const academicMap = {
-        'stat-courses-guided': 4,
-        'stat-students-guided': 50,
-        'stat-papers-guided': 3,
-        'stat-seminars-guided': 12,
-        'stat-sessions-guided': 30
-    };
-
     if (typeof IntersectionObserver !== 'function') {
         Object.entries(statMap).forEach(([id, val]) => {
-            const el = document.getElementById(id);
-            if (el) el.textContent = String(val);
-        });
-        Object.entries(academicMap).forEach(([id, val]) => {
             const el = document.getElementById(id);
             if (el) el.textContent = String(val);
         });
@@ -408,23 +395,237 @@ function initStatCounters() {
         }, { threshold: 0.5 });
         observer.observe(statsSection);
     }
+}
 
-    if (academicSection) {
-        let triggered = false;
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting && !triggered) {
-                    triggered = true;
-                    Object.entries(academicMap).forEach(([id, val]) => {
-                        const el = document.getElementById(id);
-                        if (el) animateCount(el, val);
-                    });
-                    observer.disconnect();
+/* ─────────────────────────────────────────
+   PERIODIC TABLE OF MY STACK (INTERACTIVE & FILTERING)
+───────────────────────────────────────── */
+function initPeriodicStack() {
+    const filterBtns = document.querySelectorAll('.stack-filter-bar .stack-filter-btn');
+    const tiles = document.querySelectorAll('.periodic-grid .periodic-tile');
+    const inspector = document.getElementById('periodicInspector');
+    if (!tiles.length || !inspector) return;
+
+    const periodicStackData = {
+        'pt': {
+            num: '01', symbol: 'Pt', name: 'PyTorch', cat: 'core-ai', catName: 'Core AI & ML',
+            confidence: 96, tier: 'Expert Level • Production & Research Proven',
+            desc: 'Primary deep learning framework for training GNNs, multimodal fusion networks, and medical vision backbones.',
+            projects: ['MAGMF-Net', 'XAI-JackNet', 'Weed Detection Robot']
+        },
+        'py': {
+            num: '02', symbol: 'Py', name: 'Python', cat: 'core-ai', catName: 'Core AI & ML',
+            confidence: 98, tier: 'Mastery • Core Research & Engineering Language',
+            desc: 'Core language powering reproducible research, algorithmic graph pipelines, and backend AI services.',
+            projects: ['Health-Mind-AI', 'Mastermine Assistant', 'Research Tooling']
+        },
+        'sk': {
+            num: '03', symbol: 'Sk', name: 'Scikit-Learn', cat: 'core-ai', catName: 'Core AI & ML',
+            confidence: 92, tier: 'Advanced • Statistical ML & Baseline Evaluation',
+            desc: 'Classical machine learning toolkit for feature extraction, baselines, cross-validation, and metrics.',
+            projects: ['Fraudulent Transaction Detection', 'Benchmark Baselines']
+        },
+        'xa': {
+            num: '04', symbol: 'Xa', name: 'Explainable AI', cat: 'core-ai', catName: 'Core AI & ML',
+            confidence: 91, tier: 'Specialist • Model Interpretability & Attribution',
+            desc: 'Interpretability methods including Grad-CAM, integrated gradients, and attention map attribution.',
+            projects: ['XAI-JackNet', 'MAGMF-Net Neuroimaging']
+        },
+        'gn': {
+            num: '05', symbol: 'Gn', name: 'Graph Neural Nets', cat: 'graph-ml', catName: 'Graph & Multimodal',
+            confidence: 95, tier: 'Expert Level • Topological Deep Learning',
+            desc: 'Topological graph learning with GCN, GAT, and GraphSAGE architectures for relational representations.',
+            projects: ['MAGMF-Net', 'Brain Connectivity Graphs']
+        },
+        'gt': {
+            num: '06', symbol: 'Gt', name: 'Graph Transformers', cat: 'graph-ml', catName: 'Graph & Multimodal',
+            confidence: 92, tier: 'Advanced • Relational Attention Models',
+            desc: 'Relational self-attention capturing long-range node dependencies across brain networks and graphs.',
+            projects: ['MAGMF-Net', 'Multimodal Fusion Pipeline']
+        },
+        'mm': {
+            num: '07', symbol: 'Mm', name: 'Multimodal Fusion', cat: 'graph-ml', catName: 'Graph & Multimodal',
+            confidence: 94, tier: 'Specialist • Cross-Modal Representation',
+            desc: 'Attention-guided cross-modal architectures uniting sMRI, DTI, genomic SNPs, and clinical tabular data.',
+            projects: ['MAGMF-Net (sMRI + DTI + SNP)']
+        },
+        'nx': {
+            num: '08', symbol: 'Nx', name: 'NetworkX', cat: 'graph-ml', catName: 'Graph & Multimodal',
+            confidence: 89, tier: 'Proficient • Graph Theory & Topology Analysis',
+            desc: 'Graph theory algorithm implementation, network topology metrics, and structural connectivity analysis.',
+            projects: ['PageRank Algorithm', 'Neuroimaging Topologies']
+        },
+        'tr': {
+            num: '09', symbol: 'Tr', name: 'Transformers', cat: 'nlp-llm', catName: 'NLP & LLMs',
+            confidence: 94, tier: 'Advanced • Self-Attention Architectures',
+            desc: 'Self-attention models and HuggingFace pipelines for generative NLP, sequence classification, and vision.',
+            projects: ['Hybrid Transformer Vision', 'Mastermine Agent']
+        },
+        'rg': {
+            num: '10', symbol: 'Rg', name: 'Vector RAG', cat: 'nlp-llm', catName: 'NLP & LLMs',
+            confidence: 93, tier: 'Advanced • Retrieval-Augmented Generation',
+            desc: 'Retrieval-Augmented Generation architectures with dense embeddings, semantic reranking, and citation synthesis.',
+            projects: ['Health-Mind-AI Knowledge Core', 'AI Portfolio Assistant']
+        },
+        'cd': {
+            num: '11', symbol: 'Cd', name: 'ChromaDB / FAISS', cat: 'nlp-llm', catName: 'NLP & LLMs',
+            confidence: 90, tier: 'Proficient • High-Dimensional Vector Search',
+            desc: 'Vector databases and indexing algorithms for low-latency similarity search over high-dimensional vector spaces.',
+            projects: ['RAG Document Search', 'Conversational Engine']
+        },
+        'mb': {
+            num: '12', symbol: 'Mb', name: 'mBART & Audio', cat: 'nlp-llm', catName: 'NLP & LLMs',
+            confidence: 88, tier: 'Proficient • Multilingual Sequence-to-Sequence',
+            desc: 'Multilingual sequence-to-sequence translation paired with Wav2Vec 2.0 ASR and FastSpeech 2 TTS.',
+            projects: ['Multilingual News Audio Translator']
+        },
+        'cv': {
+            num: '13', symbol: 'Cv', name: 'Computer Vision', cat: 'vision-med', catName: 'Vision & Medical',
+            confidence: 93, tier: 'Advanced • Deep Feature Extraction & Detection',
+            desc: 'Deep convolutional backbones, object detection, image classification, and transfer learning workflows.',
+            projects: ['XAI-JackNet', 'Precision Weed Detection']
+        },
+        'mi': {
+            num: '14', symbol: 'Mi', name: 'Medical Imaging', cat: 'vision-med', catName: 'Vision & Medical',
+            confidence: 92, tier: 'Specialist • Neuroinformatics & Clinical AI',
+            desc: 'Neuroimaging preprocessing and classification across structural MRI, DTI tractography, and clinical scans.',
+            projects: ['MAGMF-Net', 'Health-Mind-AI Multi-Specialty']
+        },
+        'gc': {
+            num: '15', symbol: 'Gc', name: 'Grad-CAM', cat: 'vision-med', catName: 'Vision & Medical',
+            confidence: 91, tier: 'Advanced • Visual Saliency & Verification',
+            desc: 'Visual explanation algorithms generating class-discriminative saliency heatmaps for deep networks.',
+            projects: ['XAI-JackNet V3 Interpretability']
+        },
+        'gp': {
+            num: '16', symbol: 'Gp', name: 'Genomic SNPs', cat: 'vision-med', catName: 'Vision & Medical',
+            confidence: 87, tier: 'Specialist • Bioinformatics & Variant Analysis',
+            desc: 'Single Nucleotide Polymorphism feature extraction and genomic biomarker representation for neurodegeneration.',
+            projects: ['MAGMF-Net Alzheimer\'s Classifier']
+        },
+        'fa': {
+            num: '17', symbol: 'Fa', name: 'FastAPI', cat: 'systems-robotics', catName: 'Robotics & Systems',
+            confidence: 95, tier: 'Expert Level • High-Throughput Async Backend',
+            desc: 'High-performance asynchronous Python REST APIs for machine learning model serving and microservices.',
+            projects: ['Health-Mind-AI Backend', 'ML Inference Endpoints']
+        },
+        'ro': {
+            num: '18', symbol: 'Ro', name: 'ROS / Robotics', cat: 'systems-robotics', catName: 'Robotics & Systems',
+            confidence: 89, tier: 'Proficient • Autonomous Robotics Middleware',
+            desc: 'Robot Operating System nodes for perception, actuator control, sensor fusion, and autonomous mobile robots.',
+            projects: ['Weed Detection Robot', 'Quadrobot']
+        },
+        'rc': {
+            num: '19', symbol: 'Rc', name: 'React & Next.js', cat: 'systems-robotics', catName: 'Robotics & Systems',
+            confidence: 91, tier: 'Advanced • Modern Component Architecture',
+            desc: 'Modern reactive frontends, SSR architectures, component-driven UIs, and interactive dashboard systems.',
+            projects: ['Health-Mind-AI Web & Desktop', 'Interactive Tools']
+        },
+        'sb': {
+            num: '20', symbol: 'Sb', name: 'Spring Boot', cat: 'systems-robotics', catName: 'Robotics & Systems',
+            confidence: 88, tier: 'Proficient • Enterprise Microservices & Queues',
+            desc: 'Enterprise Java backend services with RabbitMQ async message queues, RESTful controllers, and microservices.',
+            projects: ['Mastermine Technologies Platform']
+        }
+    };
+
+    const inspSymbol = document.getElementById('inspSymbol');
+    const inspNum = document.getElementById('inspNum');
+    const inspCategory = document.getElementById('inspCategory');
+    const inspName = document.getElementById('inspName');
+    const inspDesc = document.getElementById('inspDesc');
+    const inspConfidenceVal = document.getElementById('inspConfidenceVal');
+    const inspConfidenceBar = document.getElementById('inspConfidenceBar');
+    const inspTier = document.getElementById('inspTier');
+    const inspProjects = document.getElementById('inspProjects');
+
+    let currentSelectedId = 'pt';
+
+    function updateInspector(id) {
+        const data = periodicStackData[id];
+        if (!data) return;
+
+        if (inspSymbol) {
+            inspSymbol.textContent = data.symbol;
+            inspSymbol.className = 'inspector-symbol-badge';
+        }
+        if (inspNum) inspNum.textContent = 'Atomic No. ' + data.num;
+        if (inspCategory) {
+            inspCategory.textContent = data.catName;
+            inspCategory.className = 'inspector-category-pill';
+        }
+        if (inspName) inspName.textContent = data.name;
+        if (inspDesc) inspDesc.textContent = data.desc;
+        if (inspConfidenceVal) inspConfidenceVal.textContent = data.confidence + '%';
+        if (inspConfidenceBar) {
+            inspConfidenceBar.style.width = data.confidence + '%';
+            inspConfidenceBar.className = 'confidence-bar-fill';
+        }
+        if (inspTier) inspTier.textContent = data.tier;
+        if (inspProjects) {
+            inspProjects.textContent = data.projects.join(', ');
+        }
+    }
+
+    function selectTile(tile) {
+        tiles.forEach(t => t.classList.remove('selected'));
+        tile.classList.add('selected');
+        currentSelectedId = tile.dataset.id;
+        updateInspector(currentSelectedId);
+    }
+
+    tiles.forEach(tile => {
+        tile.addEventListener('click', () => {
+            selectTile(tile);
+        });
+
+        tile.addEventListener('mouseenter', () => {
+            updateInspector(tile.dataset.id);
+        });
+
+        tile.addEventListener('mouseleave', () => {
+            updateInspector(currentSelectedId);
+        });
+    });
+
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', function () {
+            filterBtns.forEach(b => {
+                b.classList.remove('active');
+                b.setAttribute('aria-selected', 'false');
+            });
+            this.classList.add('active');
+            this.setAttribute('aria-selected', 'true');
+
+            const filterCat = this.dataset.stackFilter;
+            let firstVisibleTile = null;
+
+            tiles.forEach(tile => {
+                const tileCat = tile.dataset.category;
+                if (filterCat === 'all' || tileCat === filterCat) {
+                    tile.classList.remove('filtered-out');
+                    tile.classList.add('visible');
+                    if (!firstVisibleTile) firstVisibleTile = tile;
+                } else {
+                    tile.classList.add('filtered-out');
+                    tile.classList.remove('visible');
                 }
             });
-        }, { threshold: 0.2 });
-        observer.observe(academicSection);
-    }
+
+            // If current tile is hidden under filter, switch selection to first visible tile
+            const currentTile = document.querySelector(`.periodic-tile[data-id="${currentSelectedId}"]`);
+            if (!currentTile || currentTile.classList.contains('filtered-out')) {
+                if (firstVisibleTile) {
+                    selectTile(firstVisibleTile);
+                }
+            } else {
+                updateInspector(currentSelectedId);
+            }
+        });
+    });
+
+    // Initial load state
+    updateInspector('pt');
 }
 
 /* ─────────────────────────────────────────
@@ -487,36 +688,6 @@ function initMoreCertsToggle() {
     });
 }
 
-/* ─────────────────────────────────────────
-   MORE PROJECTS TOGGLE
-───────────────────────────────────────── */
-function initMoreProjectsToggle() {
-    const btn = document.getElementById('more-projects-btn');
-    const list = document.getElementById('additional-projects');
-    if (!btn || !list) return;
-
-    btn.addEventListener('click', () => {
-        const isHidden = list.classList.contains('hidden');
-        const spanEl = btn.querySelector('span');
-
-        if (isHidden) {
-            list.classList.remove('hidden');
-            btn.classList.add('expanded');
-            if (spanEl) spanEl.textContent = 'Hide Additional Projects';
-            list.setAttribute('aria-hidden', 'false');
-            btn.setAttribute('aria-expanded', 'true');
-            requestAnimationFrame(() => {
-                list.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            });
-        } else {
-            list.classList.add('hidden');
-            btn.classList.remove('expanded');
-            if (spanEl) spanEl.textContent = 'Show Additional Projects';
-            list.setAttribute('aria-hidden', 'true');
-            btn.setAttribute('aria-expanded', 'false');
-        }
-    });
-}
 
 /* ─────────────────────────────────────────
    CONTACT FORM (Getform)
@@ -1148,7 +1319,7 @@ function initPortfolioAssistant() {
         const words = query.toLowerCase().replace(/[^\w\s]/g, '').split(/\s+/).filter(function (w) { return w.length > 2; });
         if (!words.length) return null;
 
-        const selectors = '.achievement-card, .edu-body, .exp-item, .project-item-no-img, .pub-feature, .hero-bio, .about-text p, .cert-card';
+        const selectors = '.edu-body, .exp-item, .project-item-no-img, .pub-feature, .hero-bio, .about-text p, .cert-card';
         const elements = document.querySelectorAll(selectors);
         let bestMatch = null;
         let highestScore = 0;
@@ -1241,7 +1412,7 @@ function buildKnowledgeBase() {
             topic: 'teaching',
             keywords: ['teaching', 'teach', 'course', 'courses', 'subject', 'classroom', 'student', 'students', 'mentoring', 'mentorship', 'asiet', 'professor', 'semester', 'placement coordinator', 'seminar', 'lab'],
             answer: "Ashvin is an **Assistant Professor at ASIET** (since June 2026), teaching and mentoring at the undergraduate and honours level.\n\n**2026-27 Academic Year Courses:**\n- Algorithmic Thinking with Python - S1 Mechanical Engineering\n- Placement Training - S1 Data Science, S3 AI, S7 Data Science, S7 AI\n- Seminar Coordination - student presentations and reviews\n\n**Roles:**\n- Placement Coordinator for Data Science students\n- Student Mentorship: **50+ students** mentored\n- Implements Outcome-Based Education (OBE) principles\n- Supervises honours-level research programs",
-            followUps: ["Tell me about his experience at Mastermine", "What academic activities does he do?", "What is his education?"]
+            followUps: ["Tell me about his experience at Mastermine", "Tell me about the IndiaAI Fellowship", "What is his education?"]
         },
         {
             topic: 'education',
@@ -1442,7 +1613,7 @@ function initLenis() {
    ───────────────────────────────────────── */
 function initMouseSpotlight() {
     document.addEventListener('mousemove', (e) => {
-        const cards = document.querySelectorAll('.reveal-card, .project-item-no-img, .service-card, .focus-card, .exp-item, .assistant-message-body');
+        const cards = document.querySelectorAll('.project-item-no-img, .periodic-inspector-card, .about-highlight-card, .cert-card, .pub-feature, .course-card, .exp-body, .edu-body, .assistant-message-body');
         for (const card of cards) {
             const rect = card.getBoundingClientRect();
             const x = e.clientX - rect.left;

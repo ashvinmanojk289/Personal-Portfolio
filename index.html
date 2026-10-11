@@ -292,115 +292,405 @@
        ABOUT SECTION
   ═══════════════════════════════════════ -->
   <section id="about" class="section about-section" aria-labelledby="about-heading">
-    <div class="section-container about-grid">
+    <div class="section-container">
 
-      <!-- Left: Service cards + stats -->
-      <div class="about-left" data-reveal="left">
-        <div class="service-card reveal-card">
-          <div class="service-card-icon">
-            <ion-icon name="pulse-outline" aria-hidden="true"></ion-icon>
-          </div>
-          <div class="service-card-content">
-            <h3 class="service-card-title">AI / ML Research</h3>
-            <p class="service-card-text">Multimodal graph learning, transformer architectures, attention mechanisms,
-              and production-ready model pipelines.</p>
+      <!-- Section Header -->
+      <div class="section-header" data-reveal>
+        <div class="section-label">Who I Am</div>
+        <h2 class="section-heading" id="about-heading">About Me</h2>
+        <p class="section-sub">
+          Assistant Professor &amp; AI/ML researcher bridging foundational machine learning with robust, real-world intelligent systems.
+        </p>
+      </div>
+
+      <!-- About Intro: Bio Narrative + Quick Stats -->
+      <div class="about-intro-grid" data-reveal>
+        <div class="about-intro-content">
+          <div class="about-text">
+            <p>
+              Currently serving as an Assistant Professor at Adi Shankara Institute of Engineering and Technology
+              (ASIET),
+              contributing to engineering education through teaching, mentoring, and research in Artificial
+              Intelligence,
+              Natural Language Processing, Data Science, and emerging intelligent systems.
+            </p>
+            <p>
+              I am an AI/ML engineer and researcher completing M.Tech in Artificial Intelligence and Machine Learning,
+              with a focus on multimodal intelligent systems, graph learning, medical AI, and transformer-based language
+              modelling.
+            </p>
+            <p>
+              My work combines research-led experimentation with pragmatic engineering, spanning multimodal fusion
+              pipelines, conversational AI systems, and reproducible machine learning workflows.
+            </p>
+            <p>
+              I build toward production-ready, explainable AI systems that translate research ideas into reliable
+              applications for healthcare, language, and intelligent automation.
+            </p>
           </div>
         </div>
 
-        <div class="service-card reveal-card">
-          <div class="service-card-icon">
-            <ion-icon name="chatbubble-ellipses-outline" aria-hidden="true"></ion-icon>
+        <div class="about-stats-aside">
+          <!-- Stats row -->
+          <div class="stats-row">
+            <div class="stat-item">
+              <span class="stat-number" id="stat-projects">15</span><span class="stat-suffix accent-text">+</span>
+              <p class="stat-label">GitHub Projects</p>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number" id="stat-pubs">1</span><span class="stat-suffix accent-text">+</span>
+              <p class="stat-label">Publication</p>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number" id="stat-exp">2</span><span class="stat-suffix accent-text">+</span>
+              <p class="stat-label">Years Experience</p>
+            </div>
           </div>
-          <div class="service-card-content">
-            <h3 class="service-card-title">NLP &amp; Conversational AI</h3>
-            <p class="service-card-text">RAG pipelines, LLM fine-tuning, multilingual systems, prompt engineering,
-              and conversational agent design.</p>
-          </div>
-        </div>
 
-        <div class="service-card reveal-card">
-          <div class="service-card-icon">
-            <ion-icon name="medical-outline" aria-hidden="true"></ion-icon>
-          </div>
-          <div class="service-card-content">
-            <h3 class="service-card-title">Medical AI &amp; Graph Learning</h3>
-            <p class="service-card-text">Neuroimaging (MRI/DTI), genomic data fusion, GNNs, graph transformers,
-              and explainable clinical prediction systems.</p>
-          </div>
-        </div>
-
-        <!-- Stats -->
-        <div class="stats-row">
-          <div class="stat-item">
-            <span class="stat-number" id="stat-projects">15</span><span class="stat-suffix accent-text">+</span>
-            <p class="stat-label">GitHub Projects</p>
-          </div>
-          <div class="stat-item">
-            <span class="stat-number" id="stat-pubs">1</span><span class="stat-suffix accent-text">+</span>
-            <p class="stat-label">Publication</p>
-          </div>
-          <div class="stat-item">
-            <span class="stat-number" id="stat-exp">2</span><span class="stat-suffix accent-text">+</span>
-            <p class="stat-label">Years Experience</p>
+          <div class="about-highlight-card">
+            <div class="highlight-card-header">
+              <ion-icon name="ribbon-outline" aria-hidden="true"></ion-icon>
+              <h4>IndiaAI Fellowship Recipient</h4>
+            </div>
+            <p>
+              Awarded prestigious national fellowship by the IndiaAI Mission, Government of India for pioneering
+              multimodal neuroimaging and genomic graph AI research (MAGMF-Net).
+            </p>
           </div>
         </div>
       </div>
 
-      <!-- Right: About text + expertise -->
-      <div class="about-right" data-reveal="right">
-        <div class="section-label">Who I Am</div>
-        <h2 class="section-heading" id="about-heading">About me</h2>
-        <div class="about-text">
-          <p>
-            Currently serving as an Assistant Professor at Adi Shankara Institute of Engineering and Technology (ASIET),
-            contributing to engineering education through teaching, mentoring, and research in Artificial Intelligence,
-            Natural Language Processing, Data Science, and emerging intelligent systems.
-          </p>
-          <p>
-            I am an AI/ML engineer and researcher completing M.Tech in Artificial Intelligence and Machine Learning,
-            with a focus on multimodal intelligent systems, graph learning, medical AI, and transformer-based language
-            modelling.
-          </p>
-          <p>
-            My work combines research-led experimentation with pragmatic engineering, spanning multimodal fusion
-            pipelines, conversational AI systems, and reproducible machine learning workflows.
-          </p>
-          <p>
-            I build toward production-ready, explainable AI systems that can translate research ideas into reliable
-            applications for healthcare, language, and intelligent automation.
+      <!-- ═══════════════════════════════════════
+           PERIODIC TABLE OF MY STACK (2-COLUMN)
+      ═══════════════════════════════════════ -->
+      <div class="stack-periodic-wrapper" data-reveal id="my-stack">
+        <div class="stack-section-header">
+          <div class="section-label">Technical Arsenal</div>
+          <h3 class="stack-section-title">Periodic Table of My Stack</h3>
+          <p class="stack-section-sub">
+            Interactive taxonomy of core AI frameworks, specialized architectures, and engineering tools with live
+            proficiency confidence indexing.
           </p>
         </div>
 
-        <!-- Research Focus -->
-        <div class="focus-cards">
-          <div class="focus-card reveal-card">
-            <ion-icon name="pulse-outline" aria-hidden="true"></ion-icon>
-            <div>
-              <h4>Research Direction</h4>
-              <p>Multimodal graph-learning architectures for neurological disorder prediction using structural MRI, DTI,
-                and genetic data integration.</p>
-            </div>
-          </div>
-          <div class="focus-card reveal-card">
-            <ion-icon name="git-network-outline" aria-hidden="true"></ion-icon>
-            <div>
-              <h4>Research Interests</h4>
-              <p>Graph Neural Networks, Graph Transformers, Multimodal Learning, Medical AI, NLP Systems, and
-                Explainable AI.</p>
-            </div>
-          </div>
+        <!-- Live Category Filter Bar -->
+        <div class="stack-filter-bar" role="tablist" aria-label="Filter tech stack categories">
+          <button type="button" class="stack-filter-btn active" data-stack-filter="all" role="tab" aria-selected="true">
+            <span>All Elements</span>
+            <span class="filter-count">20</span>
+          </button>
+          <button type="button" class="stack-filter-btn" data-stack-filter="core-ai" role="tab" aria-selected="false">
+            <span class="filter-dot"></span>
+            <span>Core AI &amp; ML</span>
+          </button>
+          <button type="button" class="stack-filter-btn" data-stack-filter="graph-ml" role="tab" aria-selected="false">
+            <span class="filter-dot"></span>
+            <span>Graph &amp; Multimodal</span>
+          </button>
+          <button type="button" class="stack-filter-btn" data-stack-filter="nlp-llm" role="tab" aria-selected="false">
+            <span class="filter-dot"></span>
+            <span>NLP &amp; LLMs</span>
+          </button>
+          <button type="button" class="stack-filter-btn" data-stack-filter="vision-med" role="tab"
+            aria-selected="false">
+            <span class="filter-dot"></span>
+            <span>Vision &amp; Medical</span>
+          </button>
+          <button type="button" class="stack-filter-btn" data-stack-filter="systems-robotics" role="tab"
+            aria-selected="false">
+            <span class="filter-dot"></span>
+            <span>Robotics &amp; Systems</span>
+          </button>
         </div>
 
-        <!-- Expertise domain pills -->
-        <div class="expertise-pills">
-          <span class="skill-pill"><ion-icon name="analytics-outline"></ion-icon> Deep Learning</span>
-          <span class="skill-pill"><ion-icon name="git-network-outline"></ion-icon> Graph Neural Networks</span>
-          <span class="skill-pill"><ion-icon name="chatbubble-ellipses-outline"></ion-icon> NLP</span>
-          <span class="skill-pill"><ion-icon name="eye-outline"></ion-icon> Computer Vision</span>
-          <span class="skill-pill"><ion-icon name="medical-outline"></ion-icon> Medical AI</span>
-          <span class="skill-pill"><ion-icon name="hardware-chip-outline"></ion-icon> Robotics &amp; ROS</span>
-          <span class="skill-pill"><ion-icon name="code-slash-outline"></ion-icon> Generative AI</span>
-          <span class="skill-pill"><ion-icon name="flask-outline"></ion-icon> XAI</span>
+        <!-- 2-Column Periodic Table Architecture -->
+        <div class="periodic-2col-container">
+          <!-- Column 1: 4-Column Periodic Table Grid -->
+          <div class="periodic-grid-col">
+            <div class="periodic-grid" id="periodicGrid">
+              <!-- Element 01: PyTorch -->
+              <button type="button" class="periodic-tile visible selected" data-id="pt"
+                data-category="core-ai" aria-label="PyTorch (96% Confidence)">
+                <div class="tile-header">
+                  <span class="tile-number">01</span>
+                  <span class="tile-conf">96%</span>
+                </div>
+                <div class="tile-symbol">Pt</div>
+                <div class="tile-name">PyTorch</div>
+                <div class="tile-indicator"></div>
+              </button>
+
+              <!-- Element 02: Python -->
+              <button type="button" class="periodic-tile visible" data-id="py" data-category="core-ai"
+                aria-label="Python (98% Confidence)">
+                <div class="tile-header">
+                  <span class="tile-number">02</span>
+                  <span class="tile-conf">98%</span>
+                </div>
+                <div class="tile-symbol">Py</div>
+                <div class="tile-name">Python</div>
+                <div class="tile-indicator"></div>
+              </button>
+
+              <!-- Element 03: Scikit-Learn -->
+              <button type="button" class="periodic-tile visible" data-id="sk" data-category="core-ai"
+                aria-label="Scikit-Learn (92% Confidence)">
+                <div class="tile-header">
+                  <span class="tile-number">03</span>
+                  <span class="tile-conf">92%</span>
+                </div>
+                <div class="tile-symbol">Sk</div>
+                <div class="tile-name">Scikit-Learn</div>
+                <div class="tile-indicator"></div>
+              </button>
+
+              <!-- Element 04: Explainable AI -->
+              <button type="button" class="periodic-tile visible" data-id="xa" data-category="core-ai"
+                aria-label="Explainable AI (91% Confidence)">
+                <div class="tile-header">
+                  <span class="tile-number">04</span>
+                  <span class="tile-conf">91%</span>
+                </div>
+                <div class="tile-symbol">Xa</div>
+                <div class="tile-name">Explainable AI</div>
+                <div class="tile-indicator"></div>
+              </button>
+
+              <!-- Element 05: Graph Neural Networks -->
+              <button type="button" class="periodic-tile visible" data-id="gn" data-category="graph-ml"
+                aria-label="Graph Neural Networks (95% Confidence)">
+                <div class="tile-header">
+                  <span class="tile-number">05</span>
+                  <span class="tile-conf">95%</span>
+                </div>
+                <div class="tile-symbol">Gn</div>
+                <div class="tile-name">Graph Neural Nets</div>
+                <div class="tile-indicator"></div>
+              </button>
+
+              <!-- Element 06: Graph Transformers -->
+              <button type="button" class="periodic-tile visible" data-id="gt" data-category="graph-ml"
+                aria-label="Graph Transformers (92% Confidence)">
+                <div class="tile-header">
+                  <span class="tile-number">06</span>
+                  <span class="tile-conf">92%</span>
+                </div>
+                <div class="tile-symbol">Gt</div>
+                <div class="tile-name">Graph Transformers</div>
+                <div class="tile-indicator"></div>
+              </button>
+
+              <!-- Element 07: Multimodal Fusion -->
+              <button type="button" class="periodic-tile visible" data-id="mm" data-category="graph-ml"
+                aria-label="Multimodal Fusion (94% Confidence)">
+                <div class="tile-header">
+                  <span class="tile-number">07</span>
+                  <span class="tile-conf">94%</span>
+                </div>
+                <div class="tile-symbol">Mm</div>
+                <div class="tile-name">Multimodal Fusion</div>
+                <div class="tile-indicator"></div>
+              </button>
+
+              <!-- Element 08: NetworkX -->
+              <button type="button" class="periodic-tile visible" data-id="nx" data-category="graph-ml"
+                aria-label="NetworkX (89% Confidence)">
+                <div class="tile-header">
+                  <span class="tile-number">08</span>
+                  <span class="tile-conf">89%</span>
+                </div>
+                <div class="tile-symbol">Nx</div>
+                <div class="tile-name">NetworkX</div>
+                <div class="tile-indicator"></div>
+              </button>
+
+              <!-- Element 09: Transformers -->
+              <button type="button" class="periodic-tile visible" data-id="tr" data-category="nlp-llm"
+                aria-label="Transformers (94% Confidence)">
+                <div class="tile-header">
+                  <span class="tile-number">09</span>
+                  <span class="tile-conf">94%</span>
+                </div>
+                <div class="tile-symbol">Tr</div>
+                <div class="tile-name">Transformers</div>
+                <div class="tile-indicator"></div>
+              </button>
+
+              <!-- Element 10: Vector RAG -->
+              <button type="button" class="periodic-tile visible" data-id="rg" data-category="nlp-llm"
+                aria-label="Vector RAG (93% Confidence)">
+                <div class="tile-header">
+                  <span class="tile-number">10</span>
+                  <span class="tile-conf">93%</span>
+                </div>
+                <div class="tile-symbol">Rg</div>
+                <div class="tile-name">Vector RAG</div>
+                <div class="tile-indicator"></div>
+              </button>
+
+              <!-- Element 11: ChromaDB & FAISS -->
+              <button type="button" class="periodic-tile visible" data-id="cd" data-category="nlp-llm"
+                aria-label="ChromaDB & FAISS (90% Confidence)">
+                <div class="tile-header">
+                  <span class="tile-number">11</span>
+                  <span class="tile-conf">90%</span>
+                </div>
+                <div class="tile-symbol">Cd</div>
+                <div class="tile-name">ChromaDB / FAISS</div>
+                <div class="tile-indicator"></div>
+              </button>
+
+              <!-- Element 12: mBART & Audio -->
+              <button type="button" class="periodic-tile visible" data-id="mb" data-category="nlp-llm"
+                aria-label="mBART & Audio (88% Confidence)">
+                <div class="tile-header">
+                  <span class="tile-number">12</span>
+                  <span class="tile-conf">88%</span>
+                </div>
+                <div class="tile-symbol">Mb</div>
+                <div class="tile-name">mBART &amp; Audio</div>
+                <div class="tile-indicator"></div>
+              </button>
+
+              <!-- Element 13: Computer Vision -->
+              <button type="button" class="periodic-tile visible" data-id="cv" data-category="vision-med"
+                aria-label="Computer Vision (93% Confidence)">
+                <div class="tile-header">
+                  <span class="tile-number">13</span>
+                  <span class="tile-conf">93%</span>
+                </div>
+                <div class="tile-symbol">Cv</div>
+                <div class="tile-name">Computer Vision</div>
+                <div class="tile-indicator"></div>
+              </button>
+
+              <!-- Element 14: Medical Imaging -->
+              <button type="button" class="periodic-tile visible" data-id="mi" data-category="vision-med"
+                aria-label="Medical Imaging (92% Confidence)">
+                <div class="tile-header">
+                  <span class="tile-number">14</span>
+                  <span class="tile-conf">92%</span>
+                </div>
+                <div class="tile-symbol">Mi</div>
+                <div class="tile-name">Medical Imaging</div>
+                <div class="tile-indicator"></div>
+              </button>
+
+              <!-- Element 15: Grad-CAM Saliency -->
+              <button type="button" class="periodic-tile visible" data-id="gc" data-category="vision-med"
+                aria-label="Grad-CAM Saliency (91% Confidence)">
+                <div class="tile-header">
+                  <span class="tile-number">15</span>
+                  <span class="tile-conf">91%</span>
+                </div>
+                <div class="tile-symbol">Gc</div>
+                <div class="tile-name">Grad-CAM</div>
+                <div class="tile-indicator"></div>
+              </button>
+
+              <!-- Element 16: Genomic Biomarkers -->
+              <button type="button" class="periodic-tile visible" data-id="gp" data-category="vision-med"
+                aria-label="Genomic Biomarkers (87% Confidence)">
+                <div class="tile-header">
+                  <span class="tile-number">16</span>
+                  <span class="tile-conf">87%</span>
+                </div>
+                <div class="tile-symbol">Gp</div>
+                <div class="tile-name">Genomic SNPs</div>
+                <div class="tile-indicator"></div>
+              </button>
+
+              <!-- Element 17: FastAPI -->
+              <button type="button" class="periodic-tile visible" data-id="fa"
+                data-category="systems-robotics" aria-label="FastAPI (95% Confidence)">
+                <div class="tile-header">
+                  <span class="tile-number">17</span>
+                  <span class="tile-conf">95%</span>
+                </div>
+                <div class="tile-symbol">Fa</div>
+                <div class="tile-name">FastAPI</div>
+                <div class="tile-indicator"></div>
+              </button>
+
+              <!-- Element 18: ROS / Robotics -->
+              <button type="button" class="periodic-tile visible" data-id="ro"
+                data-category="systems-robotics" aria-label="ROS / Robotics (89% Confidence)">
+                <div class="tile-header">
+                  <span class="tile-number">18</span>
+                  <span class="tile-conf">89%</span>
+                </div>
+                <div class="tile-symbol">Ro</div>
+                <div class="tile-name">ROS / Robotics</div>
+                <div class="tile-indicator"></div>
+              </button>
+
+              <!-- Element 19: React & Next.js -->
+              <button type="button" class="periodic-tile visible" data-id="rc"
+                data-category="systems-robotics" aria-label="React & Next.js (91% Confidence)">
+                <div class="tile-header">
+                  <span class="tile-number">19</span>
+                  <span class="tile-conf">91%</span>
+                </div>
+                <div class="tile-symbol">Rc</div>
+                <div class="tile-name">React &amp; Next.js</div>
+                <div class="tile-indicator"></div>
+              </button>
+
+              <!-- Element 20: Spring Boot -->
+              <button type="button" class="periodic-tile visible" data-id="sb"
+                data-category="systems-robotics" aria-label="Spring Boot (88% Confidence)">
+                <div class="tile-header">
+                  <span class="tile-number">20</span>
+                  <span class="tile-conf">88%</span>
+                </div>
+                <div class="tile-symbol">Sb</div>
+                <div class="tile-name">Spring Boot</div>
+                <div class="tile-indicator"></div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Column 2: Detailed Inspector Card & Category Stack Summary -->
+          <div class="periodic-details-col">
+            <!-- Active Inspector Card -->
+            <div class="periodic-inspector-card" id="periodicInspector">
+              <div class="inspector-badge-row">
+                <div class="inspector-symbol-badge" id="inspSymbol">Pt</div>
+                <div class="inspector-meta">
+                  <div class="inspector-top-line">
+                    <span class="inspector-atomic-num" id="inspNum">Atomic No. 01</span>
+                    <span class="inspector-category-pill" id="inspCategory">Core AI &amp; ML</span>
+                  </div>
+                  <h3 class="inspector-name" id="inspName">PyTorch</h3>
+                </div>
+              </div>
+
+              <!-- Description Box -->
+              <div class="inspector-desc-section">
+                <div class="desc-heading">Description</div>
+                <p class="inspector-desc" id="inspDesc">
+                  Primary deep learning framework for training GNNs, multimodal fusion networks, and medical vision
+                  backbones.
+                </p>
+              </div>
+
+              <div class="inspector-confidence-section">
+                <div class="confidence-header">
+                  <span class="confidence-label">Proficiency Confidence Index</span>
+                  <span class="confidence-value" id="inspConfidenceVal">96%</span>
+                </div>
+                <div class="confidence-bar-track">
+                  <div class="confidence-bar-fill" id="inspConfidenceBar" style="width: 96%;"></div>
+                </div>
+                <div class="confidence-tier-pill" id="inspTier">Expert Level • Production &amp; Research Proven</div>
+              </div>
+
+              <div class="inspector-footer">
+                <span class="inspector-app-label">Key Applications:</span>
+                <span class="inspector-app-tags" id="inspProjects">MAGMF-Net, XAI-JackNet, Weed Detection Robot</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -412,9 +702,13 @@
   ═══════════════════════════════════════ -->
   <section id="projects" class="section projects-section" aria-labelledby="projects-heading">
     <div class="section-container">
-      <div class="section-label" data-reveal>Projects</div>
-      <h2 class="section-heading centered" id="projects-heading" data-reveal>My Work</h2>
-      <p class="section-sub centered" data-reveal>Research platforms, AI systems, and engineering projects.</p>
+      <div class="section-header" data-reveal>
+        <div class="section-label">Featured Work</div>
+        <h2 class="section-heading" id="projects-heading">Featured Projects</h2>
+        <p class="section-sub">
+          Interactive research platforms, specialized multimodal architectures, and production-grade machine learning solutions.
+        </p>
+      </div>
 
       <!-- Filter -->
       <ul class="filter-list" data-reveal>
@@ -519,28 +813,33 @@
           <div class="project-header">
             <div class="project-icon"><ion-icon name="analytics-outline"></ion-icon></div>
             <div class="project-header-content">
-              <p class="project-label">Featured Research Project</p>
+              <p class="project-label">Featured Research Project • IndiaAI Sponsored</p>
               <h3 class="project-title">MAGMF-Net: Multimodal Attention-Guided Modality Fusion Network</h3>
               <p class="project-category">Multimodal learning / neuroinformatics / explainable AI</p>
               <p class="project-date">Aug 2025 - May 2026</p>
             </div>
           </div>
           <p class="project-description">
-            MAGMF-Net is a research-oriented multimodal AI framework for the early identification and classification of
-            Alzheimer's Disease by integrating neuroimaging and genomic information. The study explores how structural
-            MRI, DTI, and SNP biomarkers can be fused to improve disease understanding and diagnostic performance.
+            MAGMF-Net is a research-oriented multimodal AI framework selected for the prestigious <strong>IndiaAI
+              Fellowship (May 2026)</strong> by the <strong>IndiaAI Mission, Government of India</strong> for early
+            identification and classification of Alzheimer's Disease. The study investigates multimodal graph learning
+            and attention-guided fusion across structural MRI, Diffusion Tensor Imaging (DTI), and SNP genomic
+            biomarkers.
           </p>
           <div class="project-highlights">
             <h4 class="project-highlights-heading">Key Highlights:</h4>
             <ul class="project-key-features">
+              <li><strong>IndiaAI Fellowship (May 2026):</strong> Awarded prestigious national fellowship by IndiaAI
+                Mission, Government of India for pioneering multimodal neuroimaging and genomic graph AI research</li>
               <li>Multimodal integration of sMRI, DTI, and SNP biomarkers</li>
               <li>Graph Neural Network-based representation learning with attention-guided fusion</li>
               <li>Brain connectivity and network topology analysis for explainable disease modeling</li>
-              <li>Supports Alzheimer's Disease progression classification across CN, MCI, and AD</li>
+              <li>Supports Alzheimer's Disease progression classification across CN, MCI, and AD stages</li>
             </ul>
           </div>
           <div class="tech-label">Core Technologies &amp; Skills:</div>
           <ul class="project-tech-list">
+            <li>IndiaAI Fellowship</li>
             <li>PyTorch</li>
             <li>Graph Neural Networks</li>
             <li>Graph Transformers</li>
@@ -648,158 +947,6 @@
           </div>
         </li>
       </ul>
-
-      <button class="more-btn" id="more-projects-btn" type="button" aria-expanded="false"
-        aria-controls="additional-projects">
-        <span>Show Additional Projects</span>
-        <ion-icon name="chevron-down-outline" aria-hidden="true"></ion-icon>
-      </button>
-
-      <ul class="project-grid hidden" id="additional-projects" aria-hidden="true">
-        <li class="project-item-no-img reveal-card" data-category="ai/ml app-dev">
-          <div class="project-header">
-            <div class="project-icon"><ion-icon name="headset-outline"></ion-icon></div>
-            <div class="project-header-content">
-              <h3 class="project-title">Multilingual Audio Translator (Training &amp; Deployment)</h3>
-              <p class="project-category">Speech AI / model deployment</p>
-              <p class="project-date">Apr 2025</p>
-            </div>
-          </div>
-          <p class="project-description">
-            Training and deployment notebooks for speech AI: trains Wav2Vec 2.0 and mBART, exports model weights,
-            and provides reproducible pipelines to prepare multilingual audio translation models for production.
-          </p>
-          <div class="project-highlights">
-            <h4 class="project-highlights-heading">Key Highlights:</h4>
-            <ul class="project-key-features">
-              <li>Notebooks to train ASR (Wav2Vec 2.0) and NMT (mBART) models</li>
-              <li>Model export and reproducible training pipelines</li>
-              <li>Guides for packaging models for inference and deployment</li>
-            </ul>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/ashvinmanojk289/Multilingual-Audio-Translator" class="project-link-btn"
-              target="_blank" rel="noopener noreferrer"><span>GitHub</span> <ion-icon name="logo-github"></ion-icon></a>
-          </div>
-        </li>
-
-
-
-        <li class="project-item-no-img reveal-card" data-category="robotics app-dev">
-          <div class="project-header">
-            <div class="project-icon"><ion-icon name="paw-outline"></ion-icon></div>
-            <div class="project-header-content">
-              <h3 class="project-title">4-Legged Emoji Bot (Quadrobot)</h3>
-              <p class="project-category">Robotics / interactive systems</p>
-              <p class="project-date">Jan 2025</p>
-            </div>
-          </div>
-          <p class="project-description">
-            Arduino Nano quadruped that displays emojis on an OLED and is controlled via a Bluetooth mobile app;
-            includes firmware, wiring diagrams, and demo mobile integration for interactive robotics demos.
-          </p>
-          <div class="project-highlights">
-            <h4 class="project-highlights-heading">Key Highlights:</h4>
-            <ul class="project-key-features">
-              <li>Arduino Nano firmware and servo-based quadruped locomotion</li>
-              <li>Bluetooth (HC-05) mobile app control and OLED emoji display</li>
-              <li>Assembly guides, circuit diagrams, and customization notes</li>
-            </ul>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/ashvinmanojk289/Quadrobot" class="project-link-btn" target="_blank"
-              rel="noopener noreferrer"><span>GitHub</span> <ion-icon name="logo-github"></ion-icon></a>
-          </div>
-        </li>
-
-        <li class="project-item-no-img reveal-card" data-category="ai/ml data-science">
-          <div class="project-header">
-            <div class="project-icon"><ion-icon name="shield-checkmark-outline"></ion-icon></div>
-            <div class="project-header-content">
-              <h3 class="project-title">Fraudulent Transaction Detection</h3>
-              <p class="project-category">Applied AI / anomaly detection</p>
-              <p class="project-date">Mar 2026</p>
-            </div>
-          </div>
-          <p class="project-description">
-            Flask web app and ML pipeline for fraudulent transaction detection: trains a Random Forest, handles class
-            imbalance, and serves model predictions through a CSV upload interface and dashboard.
-          </p>
-          <div class="project-highlights">
-            <h4 class="project-highlights-heading">Key Highlights:</h4>
-            <ul class="project-key-features">
-              <li>Training pipeline with data preprocessing and Random Forest model</li>
-              <li>Class imbalance handling and evaluation metrics (ROC, precision/recall)</li>
-              <li>Flask UI for uploading CSVs and viewing prediction results</li>
-            </ul>
-          </div>
-          <div class="tech-label">Core Technologies &amp; Skills:</div>
-          <ul class="project-tech-list">
-            <li>Classification</li>
-            <li>Feature engineering</li>
-            <li>Evaluation metrics</li>
-          </ul>
-          <div class="project-links">
-            <a href="https://github.com/ashvinmanojk289/Fraudulent-Transaction-Detection" class="project-link-btn"
-              target="_blank" rel="noopener noreferrer"><span>GitHub</span> <ion-icon name="logo-github"></ion-icon></a>
-          </div>
-        </li>
-
-        <li class="project-item-no-img reveal-card" data-category="data-science">
-          <div class="project-header">
-            <div class="project-icon"><ion-icon name="code-slash-outline"></ion-icon></div>
-            <div class="project-header-content">
-              <h3 class="project-title">Simple Google PageRank Algorithm</h3>
-              <p class="project-category">Graph algorithms / data science</p>
-              <p class="project-date">Jan 2025</p>
-            </div>
-          </div>
-          <p class="project-description">
-            Python implementation of PageRank using NetworkX with visualization; computes node authority scores and
-            demonstrates iterative convergence and graph-based ranking.
-          </p>
-          <div class="project-highlights">
-            <h4 class="project-highlights-heading">Key Highlights:</h4>
-            <ul class="project-key-features">
-              <li>PageRank computation with configurable damping and convergence criteria</li>
-              <li>Graph visualization using Matplotlib with node sizes by rank</li>
-              <li>Simple, runnable examples for experimenting with graph structures</li>
-            </ul>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/ashvinmanojk289/Simple-Google-PageRank-Algorithm" class="project-link-btn"
-              target="_blank" rel="noopener noreferrer"><span>GitHub</span> <ion-icon name="logo-github"></ion-icon></a>
-          </div>
-        </li>
-
-        <li class="project-item-no-img reveal-card" data-category="app-dev ai/ml">
-          <div class="project-header">
-            <div class="project-icon"><ion-icon name="language-outline"></ion-icon></div>
-            <div class="project-header-content">
-              <h3 class="project-title">Language Translator</h3>
-              <p class="project-category">NLP / API integration</p>
-              <p class="project-date">Jan 2025</p>
-            </div>
-          </div>
-          <p class="project-description">
-            Lightweight Python translator combining Hugging Face MarianMT models with an optional Google Translate
-            fallback for practical, quick text translation workflows and demos.
-          </p>
-          <div class="project-highlights">
-            <h4 class="project-highlights-heading">Key Highlights:</h4>
-            <ul class="project-key-features">
-              <li>Hugging Face MarianMT models for offline translation</li>
-              <li>Optional Google Translate integration as a fallback</li>
-              <li>Simple CLI/GUI usage for quick translations and demos</li>
-            </ul>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/ashvinmanojk289/Language-Translator" class="project-link-btn" target="_blank"
-              rel="noopener noreferrer"><span>GitHub</span> <ion-icon name="logo-github"></ion-icon></a>
-          </div>
-        </li>
-      </ul>
-
     </div>
   </section>
 
@@ -808,8 +955,13 @@
   ═══════════════════════════════════════ -->
   <section id="experience" class="section experience-section" aria-labelledby="exp-heading">
     <div class="section-container">
-      <div class="section-label" data-reveal>Career</div>
-      <h2 class="section-heading" id="exp-heading" data-reveal>Experience</h2>
+      <div class="section-header" data-reveal>
+        <div class="section-label">Career Journey</div>
+        <h2 class="section-heading" id="exp-heading">Experience</h2>
+        <p class="section-sub">
+          Academic faculty appointments, software engineering roles, and collaborative applied AI research initiatives.
+        </p>
+      </div>
 
       <ol class="exp-timeline">
         <!-- 1. Assistant Professor (ASIET) -->
@@ -1116,188 +1268,76 @@
   </section>
 
   <!-- ═══════════════════════════════════════
-       ACADEMIC ACTIVITIES SECTION
-  ═══════════════════════════════════════ -->
-  <section id="academic-activities" class="section academic-section" aria-labelledby="academic-heading">
-    <div class="section-container">
-      <div class="section-label" data-reveal>Activities</div>
-      <h2 class="section-heading centered" id="academic-heading" data-reveal>Academic Activities</h2>
-      <p class="section-sub centered" data-reveal>Mentorship, pedagogical implementation, and active research
-        contributions.</p>
-
-      <div class="academic-grid">
-        <!-- Teaching Card -->
-        <div class="academic-card reveal-card">
-          <div class="academic-icon-wrap"><ion-icon name="school-outline"></ion-icon></div>
-          <h3>Teaching</h3>
-          <p>Delivering and coordinating undergraduate and honours-level courses in Artificial Intelligence, and Data
-            Science.</p>
-          <div class="academic-stat">
-            <span class="stat-num" id="stat-courses-guided">5</span>
-            <span class="stat-label-sub">Active Teaching Roles</span>
-          </div>
-        </div>
-
-        <!-- Mentorship Card -->
-        <div class="academic-card reveal-card">
-          <div class="academic-icon-wrap"><ion-icon name="people-outline"></ion-icon></div>
-          <h3>Student Mentorship</h3>
-          <p>Guiding students through labs, project development roadmaps, and programming paradigms.</p>
-          <div class="academic-stat">
-            <span class="stat-num" id="stat-students-guided">50</span><span class="stat-plus">+</span>
-            <span class="stat-label-sub">Students Mentored</span>
-          </div>
-        </div>
-
-        <!-- Research Card -->
-        <div class="academic-card reveal-card">
-          <div class="academic-icon-wrap"><ion-icon name="flask-outline"></ion-icon></div>
-          <h3>Research</h3>
-          <p>Fostering academic innovation in Graph Neural Networks, Large Language Models, and Multimodal systems.</p>
-          <div class="academic-stat">
-            <span class="stat-num" id="stat-papers-guided">3</span>
-            <span class="stat-label-sub">Active Research Fields</span>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════════════════════════════════════
-       EDUCATION & ACHIEVEMENTS SECTION
+       EDUCATION SECTION
   ═══════════════════════════════════════ -->
   <section id="education" class="section education-section" aria-labelledby="edu-heading">
     <div class="section-container">
-      <div class="edu-achievements-grid">
-
-        <!-- Achievements -->
-        <div class="achievements-col" data-reveal="left">
-          <div class="section-label">Recognition</div>
-          <h2 class="section-heading" id="edu-heading">Achievements</h2>
-
-          <!-- Achievement 1: IndiaAI Fellowship -->
-          <div class="achievement-card featured-achievement reveal-card">
-            <div class="recognition-glow-indicator"></div>
-            <div class="ach-badge featured-badge">
-              <ion-icon name="trophy-outline" aria-hidden="true"></ion-icon>
-              <span>Research Fellowship</span>
-            </div>
-            <h3 class="ach-title">IndiaAI Fellowship Recipient</h3>
-            <p class="ach-date">May 2026</p>
-            <p class="ach-org">IndiaAI Mission, Government of India</p>
-            <p class="ach-desc">
-              Selected for the prestigious fellowship for research on <strong>Multimodal Graph Learning for Early
-                Alzheimer's Disease Classification</strong>.
-            </p>
-            <div class="ach-tags">
-              <span class="achievement-tag tag-featured">AI Research</span>
-              <span class="achievement-tag tag-featured">Graph Learning</span>
-              <span class="achievement-tag tag-featured">Medical AI</span>
-            </div>
-          </div>
-
-          <!-- Achievement 2: M.Tech in AI Rank -->
-          <div class="achievement-card reveal-card">
-            <div class="ach-badge">
-              <ion-icon name="medal-outline" aria-hidden="true"></ion-icon>
-              <span>Academic Topper</span>
-            </div>
-            <h3 class="ach-title">M.Tech in Artificial Intelligence – First Rank</h3>
-            <p class="ach-date">May 2026</p>
-            <p class="ach-org">Rajagiri School of Engineering &amp; Technology</p>
-            <p class="ach-desc">
-              Recognized as Merit Topper in M.Tech Computer Science and Engineering (AI &amp; ML) with CGPA: 9.71.
-            </p>
-            <div class="ach-tags">
-              <span class="achievement-tag">Academic Excellence</span>
-              <span class="achievement-tag">AI &amp; ML</span>
-            </div>
-          </div>
-
-          <!-- Achievement 3: B.Tech Rank Holder -->
-          <div class="achievement-card reveal-card">
-            <div class="ach-badge">
-              <ion-icon name="ribbon-outline" aria-hidden="true"></ion-icon>
-              <span>University Rank</span>
-            </div>
-            <h3 class="ach-title">B.Tech Rank Holder with Honours</h3>
-            <p class="ach-date">June 2024</p>
-            <p class="ach-org">Adi Shankara Institute of Engineering and Technology</p>
-            <p class="ach-desc">
-              Graduated with Honours and secured University Rank in B.Tech Robotics &amp; Automation through consistent
-              academic excellence, technical innovation, and multidisciplinary engineering involvement.
-            </p>
-            <div class="ach-tags">
-              <span class="achievement-tag">University Rank</span>
-              <span class="achievement-tag">Robotics and Automation</span>
-              <span class="achievement-tag">Engineering Excellence</span>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Education -->
-        <div class="education-col" data-reveal="right">
-          <div class="section-label">Academic</div>
-          <h2 class="section-heading">Education</h2>
-
-          <ol class="edu-timeline">
-            <li class="edu-item reveal-card">
-              <div class="edu-dot" aria-hidden="true"></div>
-              <div class="edu-body">
-                <h3 class="edu-degree">MTech in Computer Science and Engineering (AI/ML)</h3>
-                <p class="edu-inst">Rajagiri School of Engineering and Technology</p>
-                <div class="edu-meta">
-                  <span class="edu-date">Aug 2024 – May 2026</span>
-                  <span class="edu-score">CGPA: 9.71</span>
-                </div>
-              </div>
-            </li>
-            <li class="edu-item reveal-card">
-              <div class="edu-dot" aria-hidden="true"></div>
-              <div class="edu-body">
-                <h3 class="edu-degree">BTech (Honours) in Robotics and Automation</h3>
-                <p class="edu-inst">Adi Shankara Institute of Engineering and Technology</p>
-                <div class="edu-meta">
-                  <span class="edu-date">Oct 2020 – Jun 2024</span>
-                  <span class="edu-score">CGPA: 9.54</span>
-                </div>
-              </div>
-            </li>
-            <li class="edu-item reveal-card">
-              <div class="edu-dot" aria-hidden="true"></div>
-              <div class="edu-body">
-                <h3 class="edu-degree">Higher Secondary (12th) – Computer/Maths</h3>
-                <p class="edu-inst">St. Mary's Public School, Thamarachal</p>
-                <div class="edu-meta">
-                  <span class="edu-date">2020</span>
-                  <span class="edu-score">92.6%</span>
-                </div>
-              </div>
-            </li>
-            <li class="edu-item reveal-card">
-              <div class="edu-dot" aria-hidden="true"></div>
-              <div class="edu-body">
-                <h3 class="edu-degree">High School (10th)</h3>
-                <p class="edu-inst">St. Mary's Public School, Thamarachal</p>
-                <div class="edu-meta">
-                  <span class="edu-date">2018</span>
-                  <span class="edu-score">90.6%</span>
-                </div>
-              </div>
-            </li>
-          </ol>
-        </div>
-
+      <div class="section-header" data-reveal>
+        <div class="section-label">Academic Pathway</div>
+        <h2 class="section-heading" id="edu-heading">Education</h2>
+        <p class="section-sub">
+          Postgraduate specializations in AI/ML, merit honors, and foundational computer science engineering.
+        </p>
       </div>
+
+      <ol class="edu-timeline">
+        <li class="edu-item reveal-card">
+          <div class="edu-dot" aria-hidden="true"></div>
+          <div class="edu-body">
+            <h3 class="edu-degree">MTech in Computer Science and Engineering (AI/ML)</h3>
+            <p class="edu-inst">Rajagiri School of Engineering and Technology</p>
+            <div class="edu-meta">
+              <span class="edu-date">Aug 2024 – May 2026</span>
+              <span class="edu-score">CGPA: 9.71 (Merit Topper, First Rank)</span>
+            </div>
+          </div>
+        </li>
+        <li class="edu-item reveal-card">
+          <div class="edu-dot" aria-hidden="true"></div>
+          <div class="edu-body">
+            <h3 class="edu-degree">BTech (Honours) in Robotics and Automation</h3>
+            <p class="edu-inst">Adi Shankara Institute of Engineering and Technology</p>
+            <div class="edu-meta">
+              <span class="edu-date">Oct 2020 – Jun 2024</span>
+              <span class="edu-score">CGPA: 9.54 (University Rank Holder)</span>
+            </div>
+          </div>
+        </li>
+        <li class="edu-item reveal-card">
+          <div class="edu-dot" aria-hidden="true"></div>
+          <div class="edu-body">
+            <h3 class="edu-degree">Higher Secondary (12th) – Computer/Maths</h3>
+            <p class="edu-inst">St. Mary's Public School, Thamarachal</p>
+            <div class="edu-meta">
+              <span class="edu-date">2020</span>
+              <span class="edu-score">92.6%</span>
+            </div>
+          </div>
+        </li>
+        <li class="edu-item reveal-card">
+          <div class="edu-dot" aria-hidden="true"></div>
+          <div class="edu-body">
+            <h3 class="edu-degree">High School (10th)</h3>
+            <p class="edu-inst">St. Mary's Public School, Thamarachal</p>
+            <div class="edu-meta">
+              <span class="edu-date">2018</span>
+              <span class="edu-score">90.6%</span>
+            </div>
+          </div>
+        </li>
+      </ol>
     </div>
   </section>
 
   <section id="certifications" class="section certifications-section" aria-labelledby="cert-heading">
     <div class="section-container">
-      <div class="section-label" data-reveal>Credentials</div>
-      <h2 class="section-heading" id="cert-heading" data-reveal>Publications</h2>
+      <div class="section-header" data-reveal>
+        <div class="section-label">Research &amp; Credentials</div>
+        <h2 class="section-heading" id="cert-heading">Publications &amp; Certifications</h2>
+        <p class="section-sub">
+          Peer-reviewed scientific contributions, specialized professional certifications, and technical accreditations.
+        </p>
+      </div>
 
       <div class="pub-feature reveal-card">
         <div class="recognition-glow-indicator"></div>
@@ -1321,7 +1361,13 @@
         </div>
       </div>
 
-      <h2 class="section-heading" data-reveal>Certifications</h2>
+      <div class="section-header subsection-header" data-reveal style="margin-top: 56px; margin-bottom: 28px;">
+        <div class="section-label">Continuous Learning</div>
+        <h3 class="section-heading" style="font-size: clamp(1.8rem, 2.8vw, 2.4rem); margin-bottom: 8px;">Professional Certifications</h3>
+        <p class="section-sub">
+          Industry-recognized specializations across Deep Learning, Large Language Models, and Cloud AI architectures.
+        </p>
+      </div>
 
       <!-- Major certs -->
       <ul class="cert-grid" id="major-moocs">
@@ -1415,17 +1461,18 @@
   ═══════════════════════════════════════ -->
   <section id="contact" class="section contact-section" aria-labelledby="contact-heading">
     <div class="section-container">
-      <div class="section-label" data-reveal>Get in touch</div>
-      <h2 class="section-heading centered" id="contact-heading" data-reveal>Contact Me</h2>
-      <p class="section-sub centered" data-reveal>
-        Open to research collaborations, AI/ML projects, and engineering opportunities. Let's build something
-        meaningful.
-      </p>
+      <div class="section-header" data-reveal>
+        <div class="section-label">Get In Touch</div>
+        <h2 class="section-heading" id="contact-heading">Contact Me</h2>
+        <p class="section-sub">
+          Open to research collaborations, AI/ML engineering opportunities, and technical discussions. Let's build something meaningful.
+        </p>
+      </div>
 
       <div class="contact-grid">
 
         <!-- Contact Form -->
-        <div class="contact-form-wrap" data-reveal="left">
+        <div class="contact-form-wrap" data-reveal>
           <form class="contact-form" id="contactForm" method="POST" action="https://getform.io/f/adrddnka" novalidate>
             <div class="form-row">
               <div class="form-group">
@@ -1454,45 +1501,6 @@
               <span>Send Message</span>
             </button>
           </form>
-        </div>
-
-        <div class="contact-info-wrap" data-reveal="right">
-          <a class="contact-info-card contact-info-link" href="mailto:ashvinmanojk@gmail.com">
-            <div class="contact-info-icon" aria-hidden="true">
-              <ion-icon name="mail-outline"></ion-icon>
-            </div>
-            <div class="contact-info-body">
-              <div class="contact-info-label">Email</div>
-              <div class="contact-info-value">Send an email</div>
-            </div>
-          </a>
-
-          <a class="contact-info-card contact-info-link" href="https://www.linkedin.com/in/ashvinmanojk289"
-            target="_blank" rel="noopener noreferrer">
-            <div class="contact-info-icon" aria-hidden="true">
-              <ion-icon name="logo-linkedin"></ion-icon>
-            </div>
-            <div class="contact-info-body">
-              <div class="contact-info-label">LinkedIn</div>
-              <div class="contact-info-value">Open LinkedIn</div>
-            </div>
-          </a>
-
-          <a class="contact-info-card contact-info-link" href="https://github.com/ashvinmanojk289" target="_blank"
-            rel="noopener noreferrer">
-            <div class="contact-info-icon" aria-hidden="true">
-              <ion-icon name="logo-github"></ion-icon>
-            </div>
-            <div class="contact-info-body">
-              <div class="contact-info-label">GitHub</div>
-              <div class="contact-info-value">Open GitHub</div>
-            </div>
-          </a>
-
-          <a href="assets/Ashvin Manoj Resume.pdf" class="btn-secondary resume-download-btn" download>
-            <ion-icon name="download-outline" aria-hidden="true"></ion-icon>
-            <span>Download Resume</span>
-          </a>
         </div>
 
       </div>
@@ -1553,7 +1561,8 @@
         <div class="assistant-prompts" id="assistantPrompts" aria-label="Suggested prompts">
           <button class="assistant-prompt" type="button" data-assistant-prompt="Tell me about Ashvin">About
             Ashvin</button>
-          <button class="assistant-prompt" type="button" data-assistant-prompt="What are his research interests?">Research
+          <button class="assistant-prompt" type="button"
+            data-assistant-prompt="What are his research interests?">Research
             Interests</button>
           <button class="assistant-prompt" type="button"
             data-assistant-prompt="Tell me about MAGMF-Net">MAGMF-Net</button>
