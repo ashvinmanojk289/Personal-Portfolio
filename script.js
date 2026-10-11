@@ -1650,3 +1650,20 @@ function initCurtainWipe() {
         });
     });
 }
+
+/* ─────────────────────────────────────────
+   PREVENT TEXT SELECTION & COPYING ON MOUSE CURSOR
+   ───────────────────────────────────────── */
+document.addEventListener('selectstart', function (e) {
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.isContentEditable)) {
+        return;
+    }
+    e.preventDefault();
+});
+
+document.addEventListener('copy', function (e) {
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.isContentEditable)) {
+        return;
+    }
+    e.preventDefault();
+});
