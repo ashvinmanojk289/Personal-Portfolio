@@ -1842,6 +1842,11 @@ body::-webkit-scrollbar {
   line-height: 1.5;
 }
 
+/* ─── MOBILE STACK CATEGORIES (8 BOXES) ─────────────────────── */
+.mobile-stack-categories {
+  display: none;
+}
+
 /* ─── PROJECTS SECTION ───────────────────────────────────── */
 .projects-section {
   padding: var(--section-pad) 0;
@@ -4493,23 +4498,170 @@ body::-webkit-scrollbar {
     flex-direction: column;
   }
 
-  /* Periodic Table 768px */
-  .periodic-grid {
-    grid-template-columns: repeat(4, 1fr);
+  /* Periodic Table 768px: Hide filter bar and 2-column layout (desktop grid & inspector/description box) */
+  .stack-filter-bar {
+    display: none !important;
+  }
+
+  .periodic-2col-container {
+    display: none !important;
+  }
+
+  /* Show 8 Category Boxes on Mobile */
+  .mobile-stack-categories {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 8px;
+  }
+
+  .mobile-cat-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-md, 14px);
+    padding: 16px 14px;
+    box-shadow: var(--shadow-card);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .mobile-cat-box:hover {
+    border-color: var(--accent-border);
+  }
+
+  .mobile-cat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .mobile-cat-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .mobile-cat-title {
+    font-family: var(--ff-display);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
+  }
+
+  .mobile-cat-count {
+    font-size: 1.0rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 2px 10px;
+    border-radius: 999px;
+  }
+
+  .mobile-cat-skills {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .mobile-skill-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: var(--radius-sm, 10px);
+    padding: 10px 10px 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 84px;
+    transition: border-color 0.2s, background-color 0.2s, transform 0.2s;
+  }
+
+  .mobile-skill-card:active {
+    background: rgba(249, 115, 22, 0.08);
+    border-color: var(--accent);
+    transform: scale(0.98);
+  }
+
+  .msk-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.0rem;
+    font-family: var(--ff-mono, monospace);
+    color: var(--text-muted);
+    margin-bottom: 4px;
+    line-height: 1;
+  }
+
+  .msk-num {
+    font-weight: 600;
+  }
+
+  .msk-conf {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .msk-body {
+    display: flex;
+    align-items: center;
     gap: 8px;
+    margin-bottom: 6px;
   }
 
-  .periodic-tile {
-    min-height: 82px;
-    padding: 8px 6px;
+  .msk-symbol {
+    font-family: var(--ff-display);
+    font-size: 1.65rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--text-primary);
+    min-width: 26px;
   }
 
-  .tile-symbol {
-    font-size: 1.8rem;
+  .msk-info {
+    min-width: 0;
+    flex: 1;
   }
 
-  .tile-name {
-    font-size: 1.05rem;
+  .msk-name {
+    font-family: var(--ff-display);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.2;
+  }
+
+  .msk-tier {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  .msk-bar-track {
+    width: 100%;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .msk-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), #ff9f43);
+    border-radius: 2px;
+  }
+}
+
+@media (max-width: 380px) {
+  .mobile-cat-skills {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -5229,6 +5381,11 @@ html.lenis {
   box-shadow: 0 0 8px #34d399;
 }
 
+.chip-glow-dot.violet {
+  background: #a855f7;
+  box-shadow: 0 0 8px #a855f7;
+}
+
 /* Harmonic floating positions around orbit */
 .chip-aiml {
   top: 10%;
@@ -5243,9 +5400,15 @@ html.lenis {
 }
 
 .chip-nlp {
-  top: 42%;
+  top: 24%;
   right: -25px;
   animation: floatC 5s ease-in-out infinite alternate;
+}
+
+.chip-gamedev {
+  bottom: 15%;
+  right: -20px;
+  animation: floatD 4.8s ease-in-out infinite alternate;
 }
 
 @keyframes floatA {
@@ -5275,6 +5438,16 @@ html.lenis {
 
   to {
     transform: translateY(-12px) rotate(0.5deg);
+  }
+}
+
+@keyframes floatD {
+  from {
+    transform: translateY(0px) rotate(0deg);
+  }
+
+  to {
+    transform: translateY(-9px) rotate(1deg);
   }
 }
 

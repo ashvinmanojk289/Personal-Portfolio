@@ -938,6 +938,58 @@
       margin-bottom: 24px;
     }
 
+    /* Empty State Quick Actions */
+    .empty-quick-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-empty-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 18px;
+      border-radius: var(--radius-full);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      outline: none;
+      font-family: var(--font-body);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn-empty-demo {
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.25), rgba(124, 58, 237, 0.2));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #ffffff;
+      box-shadow: 0 4px 16px rgba(6, 182, 212, 0.25);
+    }
+
+    .btn-empty-demo:hover {
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.4), rgba(124, 58, 237, 0.35));
+      border-color: var(--cyan-light);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 22px rgba(6, 182, 212, 0.35);
+    }
+
+    .btn-empty-upload {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-panel);
+      color: var(--text-muted);
+    }
+
+    .btn-empty-upload:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.2);
+      color: var(--text-main);
+      transform: translateY(-1px);
+    }
+
     /* Prompt Starter Chips */
     .prompt-starters-grid {
       display: grid;
@@ -1398,16 +1450,106 @@
       opacity: 1;
     }
 
-    /* ─── RESPONSIVE BREAKPOINTS ─────────────────────── */
-    @media (max-width: 1024px) {
+    /* ─── RESPONSIVE BREAKPOINTS & MOBILE STUDIO UX ─────── */
+    .mobile-tab-nav {
+      display: none;
+    }
+
+    @media (max-width: 860px) {
+      /* Segmented Navigation Bar for Mobile */
+      .mobile-tab-nav {
+        display: flex;
+        position: sticky;
+        top: 57px;
+        z-index: 40;
+        background: rgba(7, 9, 14, 0.94);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--border-panel);
+        padding: 8px 12px;
+        gap: 8px;
+        width: 100%;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+      }
+
+      .mobile-tab-btn {
+        flex: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        padding: 9px 12px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border-panel);
+        border-radius: var(--radius-full);
+        color: var(--text-muted);
+        font-family: var(--font-body);
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+        outline: none;
+        -webkit-tap-highlight-color: transparent;
+        min-height: 40px;
+      }
+
+      .mobile-tab-btn:hover {
+        background: rgba(255, 255, 255, 0.06);
+        color: #ffffff;
+      }
+
+      .mobile-tab-btn.active {
+        background: rgba(6, 182, 212, 0.15);
+        border-color: rgba(56, 189, 248, 0.45);
+        color: var(--cyan-light);
+        box-shadow: 0 0 16px rgba(6, 182, 212, 0.25);
+      }
+
+      .mobile-tab-badge {
+        font-size: 0.65rem;
+        font-weight: 700;
+        padding: 1px 6px;
+        border-radius: var(--radius-full);
+        background: rgba(6, 182, 212, 0.2);
+        color: var(--cyan-light);
+        font-family: var(--font-mono);
+        border: 1px solid rgba(6, 182, 212, 0.3);
+      }
+
+      /* Mobile View Switching */
+      body.mobile-view-chat .studio-sidebar {
+        display: none !important;
+      }
+
+      body.mobile-view-chat .studio-workspace {
+        display: flex !important;
+      }
+
+      body.mobile-view-hub .studio-sidebar {
+        display: flex !important;
+      }
+
+      body.mobile-view-hub .studio-workspace {
+        display: none !important;
+      }
+
       .studio-container {
         grid-template-columns: 1fr;
-        padding: 16px 14px;
+        padding: 12px 12px 24px;
+        gap: 14px;
       }
 
       .studio-sidebar {
         position: static;
         max-height: none;
+        padding: 16px 14px;
+        border-radius: var(--radius-md);
+      }
+
+      .studio-workspace {
+        padding: 16px 14px;
+        border-radius: var(--radius-md);
+        min-height: calc(100vh - 135px);
       }
 
       .nav-pipeline-chips {
@@ -1417,19 +1559,221 @@
 
     @media (max-width: 640px) {
       .studio-navbar {
+        padding: 10px 12px;
+        gap: 8px;
+      }
+
+      .brand-titles {
+        min-width: 0;
+      }
+
+      .brand-name {
+        font-size: 0.98rem;
+        white-space: nowrap;
+      }
+
+      .brand-tagline {
+        display: none;
+      }
+
+      .nav-actions {
+        gap: 6px;
+      }
+
+      .btn-nav-action {
+        padding: 6px 10px;
+        font-size: 0.72rem;
+        gap: 5px;
+      }
+
+      /* Chat Workspace on Mobile */
+      .workspace-heading {
+        font-size: 1.1rem;
+      }
+
+      .workspace-sub {
+        font-size: 0.7rem;
+      }
+
+      .hero-glow-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 16px;
+        margin-bottom: 12px;
+      }
+
+      .hero-title {
+        font-size: 1.25rem;
+        line-height: 1.3;
+        margin-bottom: 6px;
+      }
+
+      .hero-subtitle {
+        font-size: 0.78rem;
+        margin-bottom: 16px;
+        line-height: 1.45;
+      }
+
+      .empty-quick-actions {
+        flex-direction: column;
+        width: 100%;
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+
+      .btn-empty-action {
+        width: 100%;
+        justify-content: center;
         padding: 10px 14px;
       }
 
       .prompt-starters-grid {
         grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .prompt-chip-btn {
+        padding: 10px 12px;
+        min-height: 48px;
+      }
+
+      .prompt-chip-title {
+        font-size: 0.78rem;
+      }
+
+      .prompt-chip-desc {
+        font-size: 0.7rem;
+      }
+
+      .message-user-card {
+        max-width: 92%;
+        font-size: 0.86rem;
+        padding: 12px 14px;
+      }
+
+      .message-llm-card {
+        padding: 14px;
+      }
+
+      .llm-content-body {
+        font-size: 0.84rem;
+        line-height: 1.6;
+      }
+
+      /* Mobile Docked Query Input */
+      .docked-query-bar {
+        padding: 10px 12px;
+        border-radius: var(--radius-md);
+        position: sticky;
+        bottom: 8px;
+        z-index: 20;
+        background: rgba(8, 12, 22, 0.96);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+      }
+
+      .query-textarea {
+        font-size: 16px !important; /* Prevents iOS Safari auto-zoom */
+        min-height: 46px;
+        max-height: 100px;
+      }
+
+      .query-guide-wrap span:not(#charCountLabel) {
+        display: none; /* Hide desktop Enter/Shift+Enter pills on touchscreens */
+      }
+
+      .btn-run-query {
+        padding: 8px 16px;
+        font-size: 0.8rem;
+        min-height: 38px;
+      }
+
+      /* Knowledge Hub Sidebar on Mobile */
+      .dropzone {
+        padding: 18px 12px 14px;
+      }
+
+      .dropzone-icon-box {
+        width: 40px;
+        height: 40px;
+        margin-bottom: 8px;
+      }
+
+      .dropzone-title {
+        font-size: 0.88rem;
+      }
+
+      .dropzone-desc {
+        font-size: 0.72rem;
+        margin-bottom: 10px;
+      }
+
+      .ingested-card-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .doc-card-controls {
+        width: 100%;
+        justify-content: flex-end;
+      }
+
+      .ingested-file-title {
+        max-width: 100%;
       }
 
       .ingested-stats-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 6px;
+      }
+
+      .stat-badge {
+        padding: 6px 8px;
+      }
+
+      .stat-badge-val {
+        font-size: 0.78rem;
+      }
+
+      .chunks-list-scroll {
+        max-height: 280px;
       }
 
       .pipeline-stepper {
         grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .toast-msg {
+        width: calc(100% - 28px);
+        max-width: 360px;
+        text-align: center;
+        justify-content: center;
+        bottom: 14px;
+        font-size: 0.76rem;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .brand-name {
+        font-size: 0.9rem;
+      }
+
+      .brand-icon-box {
+        width: 28px;
+        height: 28px;
+      }
+
+      .btn-nav-action {
+        padding: 5px 8px;
+        font-size: 0.68rem;
+      }
+
+      .mobile-tab-btn {
+        padding: 7px 8px;
+        font-size: 0.74rem;
+        gap: 4px;
       }
     }
   </style>
@@ -1491,6 +1835,24 @@
       </a>
     </div>
   </header>
+
+  <!-- Mobile Segmented View Switcher (Displayed on screens <= 860px) -->
+  <nav class="mobile-tab-nav" id="mobileTabNav" aria-label="Mobile workspace view switcher">
+    <button type="button" class="mobile-tab-btn active" id="tabBtnChat" data-view="chat" role="tab" aria-selected="true">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+      </svg>
+      <span>AI Query Studio</span>
+    </button>
+    <button type="button" class="mobile-tab-btn" id="tabBtnHub" data-view="hub" role="tab" aria-selected="false">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+      </svg>
+      <span>Knowledge Hub</span>
+      <span class="mobile-tab-badge" id="mobileTabChunkBadge">0</span>
+    </button>
+  </nav>
 
   <!-- ═══════════════════════════════════════════
        TWO-PANEL WORKSPACE CONTAINER
@@ -1663,6 +2025,24 @@
           Query contracts, research publications, technical reports, or single-page notes. The in-memory FAISS engine retrieves relevant context and synthesizes grounded answers with citations.
         </p>
 
+        <!-- Quick Action Buttons -->
+        <div class="empty-quick-actions">
+          <button type="button" class="btn-empty-action btn-empty-demo" id="btnEmptyDemo">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="5 3 19 12 5 21 5 3" />
+            </svg>
+            <span>Load Demo Research Paper</span>
+          </button>
+          <button type="button" class="btn-empty-action btn-empty-upload" id="btnEmptyUpload">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" y1="3" x2="12" y2="15" />
+            </svg>
+            <span>Upload Your Own PDF</span>
+          </button>
+        </div>
+
         <!-- Quick Prompt Starters -->
         <div class="prompt-starters-grid">
           <button type="button" class="prompt-chip-btn" data-prompt="Summarize the core methodology, architecture, and executive findings of this document.">
@@ -1808,6 +2188,8 @@
       const chunksEmptyHint = document.getElementById('chunksEmptyHint');
 
       const chatEmptyState = document.getElementById('chatEmptyState');
+      const btnEmptyDemo = document.getElementById('btnEmptyDemo');
+      const btnEmptyUpload = document.getElementById('btnEmptyUpload');
       const chatFeedStream = document.getElementById('chatFeedStream');
       const chatHistoryList = document.getElementById('chatHistoryList');
       const btnClearChat = document.getElementById('btnClearChat');
@@ -1827,6 +2209,43 @@
 
       const toastMsg = document.getElementById('toastMsg');
       const toastText = document.getElementById('toastText');
+
+      // ─── MOBILE VIEW SWITCHER LOGIC ───────────────────────
+      const tabBtnChat = document.getElementById('tabBtnChat');
+      const tabBtnHub = document.getElementById('tabBtnHub');
+      const mobileTabChunkBadge = document.getElementById('mobileTabChunkBadge');
+
+      function switchMobileView(view) {
+        if (view === 'hub') {
+          document.body.classList.add('mobile-view-hub');
+          document.body.classList.remove('mobile-view-chat');
+          if (tabBtnHub) {
+            tabBtnHub.classList.add('active');
+            tabBtnHub.setAttribute('aria-selected', 'true');
+          }
+          if (tabBtnChat) {
+            tabBtnChat.classList.remove('active');
+            tabBtnChat.setAttribute('aria-selected', 'false');
+          }
+        } else {
+          document.body.classList.add('mobile-view-chat');
+          document.body.classList.remove('mobile-view-hub');
+          if (tabBtnChat) {
+            tabBtnChat.classList.add('active');
+            tabBtnChat.setAttribute('aria-selected', 'true');
+          }
+          if (tabBtnHub) {
+            tabBtnHub.classList.remove('active');
+            tabBtnHub.setAttribute('aria-selected', 'false');
+          }
+        }
+      }
+
+      if (tabBtnChat) tabBtnChat.addEventListener('click', () => switchMobileView('chat'));
+      if (tabBtnHub) tabBtnHub.addEventListener('click', () => switchMobileView('hub'));
+
+      // Default to AI Query Studio on mobile
+      document.body.classList.add('mobile-view-chat');
 
       // ─── NON-BLOCKING PDF.JS LOADER ───────────────────────
       let pdfjsLoaded = false;
@@ -2157,6 +2576,7 @@
         if (!chunks || chunks.length === 0) {
           sidebarChunksList.appendChild(chunksEmptyHint);
           sidebarChunkCount.textContent = '0 Chunks';
+          if (mobileTabChunkBadge) mobileTabChunkBadge.textContent = '0';
           return;
         }
 
@@ -2165,6 +2585,7 @@
           : chunks;
 
         sidebarChunkCount.textContent = `${chunks.length} Chunks`;
+        if (mobileTabChunkBadge) mobileTabChunkBadge.textContent = `${chunks.length}`;
 
         if (filtered.length === 0) {
           const empty = document.createElement('div');
@@ -2188,6 +2609,9 @@
           item.addEventListener('click', () => {
             queryInput.value = `Tell me more about chunk #${chunk.id}: "${chunk.text.slice(0, 80)}..."`;
             updateCharCount();
+            if (window.innerWidth <= 860) {
+              switchMobileView('chat');
+            }
             queryInput.focus();
           });
           sidebarChunksList.appendChild(item);
@@ -2260,6 +2684,11 @@
           queryStatusHint.style.color = '#34d399';
           btnRunQuery.disabled = false;
 
+          // Auto-switch to chat view on mobile so user sees the active query workspace
+          if (window.innerWidth <= 860) {
+            switchMobileView('chat');
+          }
+
           showToast(`✓ "${activeDoc.filename}" ingested and indexed!`);
           queryInput.focus();
 
@@ -2290,6 +2719,10 @@
         btnClearChat.classList.add('hidden');
         rawTextDrawer.classList.remove('open');
         updateCharCount();
+        if (mobileTabChunkBadge) mobileTabChunkBadge.textContent = '0';
+        if (window.innerWidth <= 860) {
+          switchMobileView('hub');
+        }
         showToast('Document cleared. Ready for new PDF.');
       }
 
@@ -2361,6 +2794,19 @@ The proposed hybrid architecture proves viable for battery-constrained field rob
         btnDropzoneDemo.addEventListener('click', (e) => {
           e.stopPropagation();
           loadDemoPaper();
+        });
+      }
+
+      if (btnEmptyDemo) {
+        btnEmptyDemo.addEventListener('click', loadDemoPaper);
+      }
+
+      if (btnEmptyUpload) {
+        btnEmptyUpload.addEventListener('click', () => {
+          if (window.innerWidth <= 860) {
+            switchMobileView('hub');
+          }
+          pdfFileInput.click();
         });
       }
 
@@ -2507,6 +2953,8 @@ The proposed hybrid architecture proves viable for battery-constrained field rob
         isProcessing = false;
         btnRunQuery.disabled = false;
         btnRunQuery.innerHTML = '<span>Ask LLM ▶</span>';
+        queryInput.value = '';
+        updateCharCount();
       }
 
       function runQuery() {
@@ -2523,6 +2971,10 @@ The proposed hybrid architecture proves viable for battery-constrained field rob
         }
 
         if (isProcessing) return;
+
+        // Clear query input box immediately upon submission
+        queryInput.value = '';
+        updateCharCount();
 
         isProcessing = true;
         cancelRequested = false;

@@ -302,8 +302,10 @@ function initTypingEffect() {
     if (!target) return;
 
     const words = [
+        'Asst.  Professor',
+        'Robotics Engineer',
         'AI/ML Researcher',
-        'Assistant Professor',
+        'Game Developer'
     ];
     let wordIndex = 0;
     let charIndex = 0;
@@ -407,125 +409,173 @@ function initPeriodicStack() {
     if (!tiles.length || !inspector) return;
 
     const periodicStackData = {
-        'pt': {
-            num: '01', symbol: 'Pt', name: 'PyTorch', cat: 'core-ai', catName: 'Core AI & ML',
-            confidence: 96, tier: 'Expert Level • Production & Research Proven',
-            desc: 'Primary deep learning framework for training GNNs, multimodal fusion networks, and medical vision backbones.',
-            projects: ['MAGMF-Net', 'XAI-JackNet', 'Weed Detection Robot']
+        '3d': {
+            num: '01', symbol: '3d', name: '3D Math & Shaders', cat: 'game-dev', catName: 'Game Development',
+            confidence: 58, tier: 'Novice • Vectors, Quaternions & HLSL',
+            desc: 'Vector algebra, matrix transformations, quaternion rotations, rigid body kinematics, collision detection, and custom HLSL/Shader Graph surface shaders.',
+            projects: ['Procedural Animation', 'Custom Surface Shaders', 'Physics Engines']
         },
-        'py': {
-            num: '02', symbol: 'Py', name: 'Python', cat: 'core-ai', catName: 'Core AI & ML',
-            confidence: 98, tier: 'Mastery • Core Research & Engineering Language',
-            desc: 'Core language powering reproducible research, algorithmic graph pipelines, and backend AI services.',
-            projects: ['Health-Mind-AI', 'Mastermine Assistant', 'Research Tooling']
+        'ar': {
+            num: '02', symbol: 'Ar', name: 'Arduino & Firmware', cat: 'systems-robotics', catName: 'Robotics & Systems',
+            confidence: 93, tier: 'Expert Level • Microcontroller Firmware & Actuators',
+            desc: 'Microcontroller programming, servo locomotion, sensor interfacing (IMU, ultrasonic, OLED), and real-time embedded control.',
+            projects: ['Quadrobot 4-Legged Bot', 'Sinro Robotics Line-Follower']
         },
-        'sk': {
-            num: '03', symbol: 'Sk', name: 'Scikit-Learn', cat: 'core-ai', catName: 'Core AI & ML',
-            confidence: 92, tier: 'Advanced • Statistical ML & Baseline Evaluation',
-            desc: 'Classical machine learning toolkit for feature extraction, baselines, cross-validation, and metrics.',
-            projects: ['Fraudulent Transaction Detection', 'Benchmark Baselines']
-        },
-        'xa': {
-            num: '04', symbol: 'Xa', name: 'Explainable AI', cat: 'core-ai', catName: 'Core AI & ML',
-            confidence: 91, tier: 'Specialist • Model Interpretability & Attribution',
-            desc: 'Interpretability methods including Grad-CAM, integrated gradients, and attention map attribution.',
-            projects: ['XAI-JackNet', 'MAGMF-Net Neuroimaging']
-        },
-        'gn': {
-            num: '05', symbol: 'Gn', name: 'Graph Neural Nets', cat: 'graph-ml', catName: 'Graph & Multimodal',
-            confidence: 95, tier: 'Expert Level • Topological Deep Learning',
-            desc: 'Topological graph learning with GCN, GAT, and GraphSAGE architectures for relational representations.',
-            projects: ['MAGMF-Net', 'Brain Connectivity Graphs']
-        },
-        'gt': {
-            num: '06', symbol: 'Gt', name: 'Graph Transformers', cat: 'graph-ml', catName: 'Graph & Multimodal',
-            confidence: 92, tier: 'Advanced • Relational Attention Models',
-            desc: 'Relational self-attention capturing long-range node dependencies across brain networks and graphs.',
-            projects: ['MAGMF-Net', 'Multimodal Fusion Pipeline']
-        },
-        'mm': {
-            num: '07', symbol: 'Mm', name: 'Multimodal Fusion', cat: 'graph-ml', catName: 'Graph & Multimodal',
-            confidence: 94, tier: 'Specialist • Cross-Modal Representation',
-            desc: 'Attention-guided cross-modal architectures uniting sMRI, DTI, genomic SNPs, and clinical tabular data.',
-            projects: ['MAGMF-Net (sMRI + DTI + SNP)']
-        },
-        'nx': {
-            num: '08', symbol: 'Nx', name: 'NetworkX', cat: 'graph-ml', catName: 'Graph & Multimodal',
-            confidence: 89, tier: 'Proficient • Graph Theory & Topology Analysis',
-            desc: 'Graph theory algorithm implementation, network topology metrics, and structural connectivity analysis.',
-            projects: ['PageRank Algorithm', 'Neuroimaging Topologies']
-        },
-        'tr': {
-            num: '09', symbol: 'Tr', name: 'Transformers', cat: 'nlp-llm', catName: 'NLP & LLMs',
-            confidence: 94, tier: 'Advanced • Self-Attention Architectures',
-            desc: 'Self-attention models and HuggingFace pipelines for generative NLP, sequence classification, and vision.',
-            projects: ['Hybrid Transformer Vision', 'Mastermine Agent']
-        },
-        'rg': {
-            num: '10', symbol: 'Rg', name: 'Vector RAG', cat: 'nlp-llm', catName: 'NLP & LLMs',
-            confidence: 93, tier: 'Advanced • Retrieval-Augmented Generation',
-            desc: 'Retrieval-Augmented Generation architectures with dense embeddings, semantic reranking, and citation synthesis.',
-            projects: ['Health-Mind-AI Knowledge Core', 'AI Portfolio Assistant']
+        'cp': {
+            num: '03', symbol: 'Cp', name: 'C & C++', cat: 'systems-robotics', catName: 'Robotics & Systems',
+            confidence: 97, tier: 'Mastery • Systems Programming & High-Performance Computing',
+            desc: 'Low-level memory management, pointers, object-oriented architecture, STL algorithms, hardware interfacing, and real-time execution for robotics and game engines.',
+            projects: ['ROS Navigation Nodes', 'Arduino Embedded Firmware', 'Unreal Engine Core']
         },
         'cd': {
-            num: '11', symbol: 'Cd', name: 'ChromaDB / FAISS', cat: 'nlp-llm', catName: 'NLP & LLMs',
-            confidence: 90, tier: 'Proficient • High-Dimensional Vector Search',
+            num: '04', symbol: 'Cd', name: 'ChromaDB / FAISS', cat: 'nlp-llm', catName: 'NLP & LLMs',
+            confidence: 78, tier: 'Proficient • High-Dimensional Vector Search',
             desc: 'Vector databases and indexing algorithms for low-latency similarity search over high-dimensional vector spaces.',
             projects: ['RAG Document Search', 'Conversational Engine']
         },
-        'mb': {
-            num: '12', symbol: 'Mb', name: 'mBART & Audio', cat: 'nlp-llm', catName: 'NLP & LLMs',
-            confidence: 88, tier: 'Proficient • Multilingual Sequence-to-Sequence',
-            desc: 'Multilingual sequence-to-sequence translation paired with Wav2Vec 2.0 ASR and FastSpeech 2 TTS.',
-            projects: ['Multilingual News Audio Translator']
-        },
         'cv': {
-            num: '13', symbol: 'Cv', name: 'Computer Vision', cat: 'vision-med', catName: 'Vision & Medical',
-            confidence: 93, tier: 'Advanced • Deep Feature Extraction & Detection',
+            num: '05', symbol: 'Cv', name: 'Computer Vision', cat: 'core-ai', catName: 'Core AI & ML',
+            confidence: 93, tier: 'Expert Level • Deep Feature Extraction & Detection',
             desc: 'Deep convolutional backbones, object detection, image classification, and transfer learning workflows.',
             projects: ['XAI-JackNet', 'Precision Weed Detection']
         },
-        'mi': {
-            num: '14', symbol: 'Mi', name: 'Medical Imaging', cat: 'vision-med', catName: 'Vision & Medical',
-            confidence: 92, tier: 'Specialist • Neuroinformatics & Clinical AI',
-            desc: 'Neuroimaging preprocessing and classification across structural MRI, DTI tractography, and clinical scans.',
-            projects: ['MAGMF-Net', 'Health-Mind-AI Multi-Specialty']
+        'ed': {
+            num: '06', symbol: 'Ed', name: 'Edge AI', cat: 'systems-robotics', catName: 'Robotics & Systems',
+            confidence: 68, tier: 'Novice • Edge Computing & Co-Design',
+            desc: 'Deploying neural networks on edge processors (Raspberry Pi), hardware-software co-design, and real-time inferencing.',
+            projects: ['Weed Detection Edge Vision', 'Sunlux Embedded Systems']
+        },
+        'xa': {
+            num: '07', symbol: 'Xa', name: 'Explainable AI', cat: 'core-ai', catName: 'Core AI & ML',
+            confidence: 87, tier: 'Specialist • Model Interpretability & Attribution',
+            desc: 'Interpretability methods including Grad-CAM, integrated gradients, and attention map attribution.',
+            projects: ['XAI-JackNet', 'MAGMF-Net Neuroimaging']
+        },
+        'fa': {
+            num: '08', symbol: 'Fa', name: 'FastAPI', cat: 'web-dev', catName: 'Web Development',
+            confidence: 94, tier: 'Specialist • High-Throughput Async Backend',
+            desc: 'High-performance asynchronous Python REST APIs for machine learning model serving, async workers, and microservices.',
+            projects: ['Health-Mind-AI Backend', 'ML Inference Endpoints']
+        },
+        'ga': {
+            num: '09', symbol: 'Ga', name: 'Game AI', cat: 'game-dev', catName: 'Game Development',
+            confidence: 82, tier: 'Advanced • Autonomous Agents & Decision Making',
+            desc: 'Autonomous NPC intelligence utilizing NavMesh navigation, A* pathfinding, hierarchical Behavior Trees, Finite State Machines (FSM), and sensory perception.',
+            projects: ['Intelligent Agent Navigation', 'Enemy AI Behavior Trees']
+        },
+        'gt': {
+            num: '10', symbol: 'Gt', name: 'Git', cat: 'tool', catName: 'Tool',
+            confidence: 85, tier: 'Advanced • Version Control & Collaborative GitOps',
+            desc: 'Distributed version control, branching strategies, Git flow, interactive rebasing, merge conflict resolution, CI/CD commit hooks, and collaborative GitOps.',
+            projects: ['GitHub Actions CI/CD', 'Open Source Workflows', 'Versioned Model Pipelines']
         },
         'gc': {
-            num: '15', symbol: 'Gc', name: 'Grad-CAM', cat: 'vision-med', catName: 'Vision & Medical',
-            confidence: 91, tier: 'Advanced • Visual Saliency & Verification',
+            num: '11', symbol: 'Gc', name: 'Grad-CAM', cat: 'core-ai', catName: 'Core AI & ML',
+            confidence: 80, tier: 'Proficient • Visual Saliency & Verification',
             desc: 'Visual explanation algorithms generating class-discriminative saliency heatmaps for deep networks.',
             projects: ['XAI-JackNet V3 Interpretability']
         },
-        'gp': {
-            num: '16', symbol: 'Gp', name: 'Genomic SNPs', cat: 'vision-med', catName: 'Vision & Medical',
-            confidence: 87, tier: 'Specialist • Bioinformatics & Variant Analysis',
-            desc: 'Single Nucleotide Polymorphism feature extraction and genomic biomarker representation for neurodegeneration.',
-            projects: ['MAGMF-Net Alzheimer\'s Classifier']
+        'gl': {
+            num: '12', symbol: 'Gl', name: 'Graph Learning', cat: 'core-ai', catName: 'Core AI & ML',
+            confidence: 83, tier: 'Advanced • Topological Deep Learning',
+            desc: 'Graph representation learning spanning GCN, GAT, GraphSAGE, and Graph Transformers with relational self-attention for topological data.',
+            projects: ['MAGMF-Net Brain Graphs', 'Relational Connectivity Modeling']
         },
-        'fa': {
-            num: '17', symbol: 'Fa', name: 'FastAPI', cat: 'systems-robotics', catName: 'Robotics & Systems',
-            confidence: 95, tier: 'Expert Level • High-Throughput Async Backend',
-            desc: 'High-performance asynchronous Python REST APIs for machine learning model serving and microservices.',
-            projects: ['Health-Mind-AI Backend', 'ML Inference Endpoints']
+        'hc': {
+            num: '13', symbol: 'Hc', name: 'HTML · CSS · JS', cat: 'web-dev', catName: 'Web Development',
+            confidence: 89, tier: 'Advanced • Semantic Web, CSS Architecture & Modern ES6+',
+            desc: 'Foundational web technologies, semantic HTML5 markup, responsive CSS3 (Flexbox/Grid, CSS custom properties, micro-animations), and modern ES6+ JavaScript.',
+            projects: ['Health-Mind-AI Web', 'Mastermine Platform', 'Personal Portfolio']
         },
-        'ro': {
-            num: '18', symbol: 'Ro', name: 'ROS / Robotics', cat: 'systems-robotics', catName: 'Robotics & Systems',
-            confidence: 89, tier: 'Proficient • Autonomous Robotics Middleware',
-            desc: 'Robot Operating System nodes for perception, actuator control, sensor fusion, and autonomous mobile robots.',
-            projects: ['Weed Detection Robot', 'Quadrobot']
+        'lc': {
+            num: '14', symbol: 'Lc', name: 'LangChain', cat: 'nlp-llm', catName: 'NLP & LLMs',
+            confidence: 64, tier: 'Novice • LLM Orchestration & Agent Tooling',
+            desc: 'Framework for developing context-aware reasoning applications powered by LLMs, prompt chaining, document loaders, vector retrievers, and agent tool calling.',
+            projects: ['AI Portfolio Assistant', 'RAG Retrieval Chains', 'Multi-Step Agent Pipelines']
+        },
+        'nx': {
+            num: '15', symbol: 'Nx', name: 'NetworkX', cat: 'core-ai', catName: 'Core AI & ML',
+            confidence: 72, tier: 'Proficient • Graph Theory & Topology Analysis',
+            desc: 'Graph theory algorithm implementation, network topology metrics, and structural connectivity analysis.',
+            projects: ['PageRank Algorithm', 'Neuroimaging Topologies']
+        },
+        'nl': {
+            num: '16', symbol: 'Nl', name: 'NLP', cat: 'nlp-llm', catName: 'NLP & LLMs',
+            confidence: 82, tier: 'Advanced • Natural Language & Speech Processing',
+            desc: 'Natural Language Processing pipelines, tokenization, sequence-to-sequence modeling, multilingual translation, and speech AI integration.',
+            projects: ['Multilingual News Audio Translator', 'DocuQuery AI Studio']
+        },
+        'py': {
+            num: '17', symbol: 'Py', name: 'Python', cat: 'core-ai', catName: 'Core AI & ML',
+            confidence: 96, tier: 'Mastery • Core Research & Engineering Language',
+            desc: 'Core language powering reproducible research, algorithmic graph pipelines, and backend AI services.',
+            projects: ['Health-Mind-AI', 'Mastermine Assistant', 'Research Tooling']
+        },
+        'pt': {
+            num: '18', symbol: 'Pt', name: 'PyTorch', cat: 'core-ai', catName: 'Core AI & ML',
+            confidence: 86, tier: 'Advanced • Production & Research Proven',
+            desc: 'Primary deep learning framework for training GNNs, multimodal fusion networks, and medical vision backbones.',
+            projects: ['MAGMF-Net', 'XAI-JackNet', 'Weed Detection Robot']
+        },
+        'rm': {
+            num: '19', symbol: 'Rm', name: 'RabbitMQ', cat: 'tool', catName: 'Tool',
+            confidence: 73, tier: 'Proficient • Asynchronous Messaging & Task Queues',
+            desc: 'Robust message broker implementing AMQP protocols, task distribution queues, publish/subscribe patterns, and decoupled microservice communication.',
+            projects: ['Mastermine Technologies Platform', 'Distributed Task Workers']
         },
         'rc': {
-            num: '19', symbol: 'Rc', name: 'React & Next.js', cat: 'systems-robotics', catName: 'Robotics & Systems',
-            confidence: 91, tier: 'Advanced • Modern Component Architecture',
+            num: '20', symbol: 'Rc', name: 'React & Next.js', cat: 'web-dev', catName: 'Web Development',
+            confidence: 70, tier: 'Proficient • Modern Component Architecture',
             desc: 'Modern reactive frontends, SSR architectures, component-driven UIs, and interactive dashboard systems.',
             projects: ['Health-Mind-AI Web & Desktop', 'Interactive Tools']
         },
+        'ro': {
+            num: '21', symbol: 'Ro', name: 'ROS', cat: 'systems-robotics', catName: 'Robotics & Systems',
+            confidence: 72, tier: 'Proficient • Autonomous Robotics Middleware',
+            desc: 'Robot Operating System nodes for perception, actuator control, and autonomous mobile robot pipelines.',
+            projects: ['Weed Detection Robot', 'Autonomous Navigation']
+        },
+        'sk': {
+            num: '22', symbol: 'Sk', name: 'Scikit-Learn', cat: 'core-ai', catName: 'Core AI & ML',
+            confidence: 85, tier: 'Advanced • Statistical ML & Baseline Evaluation',
+            desc: 'Classical machine learning toolkit for feature extraction, baselines, cross-validation, and metrics.',
+            projects: ['Fraudulent Transaction Detection', 'Benchmark Baselines']
+        },
         'sb': {
-            num: '20', symbol: 'Sb', name: 'Spring Boot', cat: 'systems-robotics', catName: 'Robotics & Systems',
-            confidence: 88, tier: 'Proficient • Enterprise Microservices & Queues',
+            num: '23', symbol: 'Sb', name: 'Spring Boot', cat: 'web-dev', catName: 'Web Development',
+            confidence: 64, tier: 'Novice • Enterprise Microservices & Queues',
             desc: 'Enterprise Java backend services with RabbitMQ async message queues, RESTful controllers, and microservices.',
             projects: ['Mastermine Technologies Platform']
+        },
+        'db': {
+            num: '24', symbol: 'Db', name: 'SQL & PostgreSQL', cat: 'web-dev', catName: 'Web Development',
+            confidence: 82, tier: 'Advanced • Relational Data & Schema Modeling',
+            desc: 'Relational database architecture, PostgreSQL, Supabase integration, indexing, complex analytical queries, and schema migration.',
+            projects: ['Health-Mind-AI DB', 'Mastermine Analytics']
+        },
+        'su': {
+            num: '25', symbol: 'Su', name: 'Supabase', cat: 'tool', catName: 'Tool',
+            confidence: 80, tier: 'Proficient • Cloud Database & BaaS Architecture',
+            desc: 'Open-source Firebase alternative leveraging hosted PostgreSQL, real-time database subscriptions, Row-Level Security (RLS), and secure cloud storage.',
+            projects: ['Health-Mind-AI Cloud DB', 'Realtime Sync Pipelines', 'Auth & Storage']
+        },
+        'un': {
+            num: '26', symbol: 'Un', name: 'Unity & C#', cat: 'game-dev', catName: 'Game Development',
+            confidence: 60, tier: 'Novice • Gameplay Architecture & Systems',
+            desc: 'Component-based architecture, physics simulation, custom character controllers, Coroutines, and interactive UI systems in Unity with C#.',
+            projects: ['3D Gameplay Prototypes', 'Physics Simulators', 'Interactive Mechanics']
+        },
+        'ue': {
+            num: '27', symbol: 'Ue', name: 'Unreal Engine', cat: 'game-dev', catName: 'Game Development',
+            confidence: 40, tier: 'Novice • High-Fidelity Graphics & Blueprints',
+            desc: 'Unreal Engine 5 development utilizing C++ gameplay classes, visual Blueprint scripting, Niagara VFX, and Lumen lighting systems.',
+            projects: ['Real-time Environments', 'Visual Scripting Systems']
+        },
+        'rg': {
+            num: '28', symbol: 'Rg', name: 'Vector RAG', cat: 'nlp-llm', catName: 'NLP & LLMs',
+            confidence: 75, tier: 'Proficient • Retrieval-Augmented Generation',
+            desc: 'Retrieval-Augmented Generation architectures with dense embeddings, semantic reranking, and citation synthesis.',
+            projects: ['Health-Mind-AI Knowledge Core', 'AI Portfolio Assistant']
         }
     };
 
@@ -539,7 +589,7 @@ function initPeriodicStack() {
     const inspTier = document.getElementById('inspTier');
     const inspProjects = document.getElementById('inspProjects');
 
-    let currentSelectedId = 'pt';
+    let currentSelectedId = '3d';
 
     function updateInspector(id) {
         const data = periodicStackData[id];
@@ -612,6 +662,19 @@ function initPeriodicStack() {
                 }
             });
 
+            // Mobile Category Boxes Filtering (8 Boxes on Mobile)
+            const mobileBoxes = document.querySelectorAll('.mobile-cat-box');
+            mobileBoxes.forEach(box => {
+                const boxCat = box.dataset.category;
+                if (filterCat === 'all' || boxCat === filterCat) {
+                    box.style.display = '';
+                    box.classList.remove('filtered-out');
+                } else {
+                    box.style.display = 'none';
+                    box.classList.add('filtered-out');
+                }
+            });
+
             // If current tile is hidden under filter, switch selection to first visible tile
             const currentTile = document.querySelector(`.periodic-tile[data-id="${currentSelectedId}"]`);
             if (!currentTile || currentTile.classList.contains('filtered-out')) {
@@ -625,7 +688,7 @@ function initPeriodicStack() {
     });
 
     // Initial load state
-    updateInspector('pt');
+    updateInspector('3d');
 }
 
 /* ─────────────────────────────────────────
@@ -1101,7 +1164,7 @@ function initPortfolioAssistant() {
             input.value = '';
             input.dispatchEvent(new Event('input'));
         }
-        
+
         messageQueue.push(text);
         if (!isProcessing) {
             processQueue();
@@ -1133,7 +1196,7 @@ function initPortfolioAssistant() {
             const result = generateReply(text, conversationHistory);
             conversationHistory.push({ role: 'bot', text: result.reply });
             addMessage(result.reply, 'bot', result.followUps || []);
-            
+
             // Wait slightly before processing the next item in queue for visual pacing
             setTimeout(processQueue, 500);
         }, delay);
@@ -1200,7 +1263,7 @@ function initPortfolioAssistant() {
         // 1. Smalltalk / Meta
         if (/^(hello|hi|hey|greetings|good (morning|afternoon|evening)|howdy|yo\b)/i.test(q)) {
             return {
-                reply: "Hello! I am Ashvin's **AI Portfolio Assistant**. I can tell you about:\n\n- Research projects (MAGMF-Net, XAI-JackNet, Health-Mind-AI)\n- Work experience & teaching roles\n- Education & achievements\n- Technical skills & tools\n- Publications & certifications\n\nWhat would you like to know?",
+                reply: "Hello! I am Ashvin's **AI Portfolio Assistant**. I can tell you about:\n\n- Research projects (MAGMF-Net, XAI-JackNet, Health-Mind-AI)\n- Work experience & teaching roles (ASIET, Mastermine)\n- Education & achievements (IndiaAI Fellowship)\n- Technical skills & Periodic Stack (28 skills across 6 domains)\n- Developer tools (Git, Supabase, RabbitMQ)\n- Publications & certifications\n\nWhat would you like to know?",
                 followUps: ["Tell me about Ashvin", "What are his research interests?", "Show me his projects"]
             };
         }
@@ -1244,7 +1307,9 @@ function initPortfolioAssistant() {
             for (let j = 0; j < item.keywords.length; j++) {
                 const kw = item.keywords[j];
                 const kwEscaped = kw.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
-                const kwRegex = new RegExp('\\b' + kwEscaped + '(s|es|ing)?\\b', 'i');
+                const endBoundary = /\w$/.test(kw) ? '(s|es|ing)?\\b' : '(?![\\w+])';
+                const startBoundary = /^\w/.test(kw) ? '\\b' : '(?<![\\w+])';
+                const kwRegex = new RegExp(startBoundary + kwEscaped + endBoundary, 'i');
                 if (kwRegex.test(q)) {
                     score += kw.length > 6 ? 4 : 3;
                 } else if (q.indexOf(kw.toLowerCase()) !== -1 && kw.length > 3) {
@@ -1279,7 +1344,10 @@ function initPortfolioAssistant() {
             let matched = false;
             for (let j = 0; j < entry.keywords.length; j++) {
                 const kw = entry.keywords[j];
-                if (new RegExp('\\b' + kw.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&') + '(s|es|ing)?\\b', 'i').test(q)) {
+                const kwEscaped = kw.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
+                const endBoundary = /\w$/.test(kw) ? '(s|es|ing)?\\b' : '(?![\\w+])';
+                const startBoundary = /^\w/.test(kw) ? '\\b' : '(?<![\\w+])';
+                if (new RegExp(startBoundary + kwEscaped + endBoundary, 'i').test(q)) {
                     matched = true;
                     break;
                 }
@@ -1310,7 +1378,7 @@ function initPortfolioAssistant() {
 
         // 7. Fallback
         return {
-            reply: "I did not find a specific answer for \"" + query + "\". Here is what I can help with:\n\n**Research:** MAGMF-Net (Alzheimer's AI), XAI-JackNet, IndiaAI Fellowship\n**Projects:** Health-Mind-AI, PDF Query App, Multilingual Translator, Weed Robot\n**Experience:** Assistant Professor (ASIET), Software Developer (Mastermine)\n**Education:** M.Tech AI/ML (CGPA 9.71), B.Tech Robotics (CGPA 9.54)\n**Skills:** PyTorch, GNNs, RAG, LLMs, ROS, FastAPI, React\n\nTry rephrasing, or pick a topic above!",
+            reply: "I did not find a specific answer for \"" + query + "\". Here is what I can help with:\n\n**Research:** MAGMF-Net (Alzheimer's AI), XAI-JackNet, IndiaAI Fellowship\n**Projects:** Health-Mind-AI, PDF Query App, Multilingual Translator, Weed Robot\n**Experience:** Assistant Professor (ASIET), Software Developer (Mastermine)\n**Education:** M.Tech AI/ML (CGPA 9.71), B.Tech Robotics (CGPA 9.54)\n**Skills & Stack:** 28 Periodic Stack skills across Core AI & ML, Web Dev, Robotics, NLP & LLMs, Tools (Git, Supabase, RabbitMQ), Game Dev\n\nTry rephrasing, or pick a suggested topic above!",
             followUps: ["Tell me about MAGMF-Net", "What projects has he built?", "How can I contact Ashvin?"]
         };
     }
@@ -1356,7 +1424,7 @@ function buildKnowledgeBase() {
     return [
         {
             topic: 'introduction',
-            keywords: ['who is ashvin', 'about ashvin', 'introduce', 'yourself', 'bio', 'profile', 'background', 'tell me about', 'ashvin manoj'],
+            keywords: ['who is ashvin', 'about ashvin', 'introduce', 'yourself', 'bio', 'profile', 'background', 'tell me about yourself', 'tell me about ashvin', 'ashvin manoj'],
             answer: "**Ashvin Manoj** is an **AI/ML Engineer, Researcher, and Assistant Professor** based in Kerala, India.\n\n**Currently:**\n- Assistant Professor at ASIET (June 2026 - Present)\n- AI/ML Researcher focused on multimodal systems, graph learning, and medical AI\n\n**Academic Excellence:**\n- M.Tech CSE (AI/ML) - CGPA **9.71** | First Rank, Merit Topper\n- B.Tech Robotics and Automation (Honours) - CGPA **9.54** | University Rank Holder\n\n**Recognition:** IndiaAI Fellowship recipient (Government of India, 2026)",
             followUps: ["What are his research interests?", "Tell me about his projects", "What experience does he have?"]
         },
@@ -1386,7 +1454,7 @@ function buildKnowledgeBase() {
         },
         {
             topic: 'NLP projects',
-            keywords: ['nlp', 'natural language', 'translation', 'speech', 'multilingual', 'audio translator', 'pdf query', 'query application', 'wav2vec', 'mbart', 'translator', 'document'],
+            keywords: ['nlp projects', 'nlp project', 'nlp research', 'natural language processing', 'nlp', 'natural language', 'translation', 'speech', 'multilingual', 'audio translator', 'pdf query', 'query application', 'wav2vec', 'mbart', 'translator', 'document'],
             answer: "Ashvin has built multiple **NLP and Speech AI** projects:\n\n1. **Multilingual News Audio Translator (Flask UI)** (Jan-Apr 2025)\n   - End-to-end Flask UI converting spoken news to translated audio\n   - Wav2Vec 2.0 (ASR) + mBART with RL (NMT) + FastSpeech 2 (TTS)\n\n2. **PDF Query Application** (Jan-Jun 2024)\n   - Chat with PDF documents using LLMs\n   - FAISS vector store + LangChain + Google Gemini Pro\n\n3. **Language Translator** (Jan 2025)\n   - Hugging Face MarianMT models + Google Translate fallback\n\n4. **Multilingual Audio Translator (Training and Deployment)** (Apr 2025)\n   - Reproducible training notebooks for Wav2Vec 2.0 + mBART",
             followUps: ["What is RAG?", "Tell me about the PDF Query App", "What NLP tools does he use?"]
         },
@@ -1398,9 +1466,39 @@ function buildKnowledgeBase() {
         },
         {
             topic: 'skills',
-            keywords: ['skill', 'skills', 'technology', 'tech stack', 'tools', 'python', 'pytorch', 'framework', 'technologies', 'knows', 'proficient', 'what can he do'],
-            answer: "**Ashvin's Technical Skills:**\n\n**AI/ML:** PyTorch, TensorFlow, HuggingFace, Scikit-Learn, GNNs, Transformers, CNNs\n**NLP/LLMs:** RAG, LangChain, ChromaDB, FAISS, Prompt Engineering, mBART, Wav2Vec\n**Computer Vision:** Object Detection, Medical Imaging, Grad-CAM, XAI\n**Backend:** Python, FastAPI, Java Spring Boot, RabbitMQ\n**Frontend:** React.js, Next.js, Electron, HTML/CSS\n**Robotics:** ROS, Arduino, Sensor Fusion, Embedded Systems\n**Data:** SQL, R, Pandas, NumPy, Matplotlib\n**Tools:** Git, Supabase, Streamlit, Flask",
-            followUps: ["What projects use these skills?", "Tell me about his NLP experience", "What is his robotics background?"]
+            keywords: ['skill', 'skills', 'technical skills', 'stack', 'tech stack', 'technologies', 'knows', 'proficient', 'what can he do', 'competencies', 'languages', 'programming languages'],
+            answer: "**Ashvin's Technical Skills (Periodic Table of My Stack - 28 Skills):**\n\n**1. Core AI & ML (8 skills):**\n- Python (96% • Mastery)\n- Computer Vision (93% • Mastery)\n- Explainable AI / XAI (87% • Advanced)\n- PyTorch (86% • Advanced)\n- Scikit-Learn (85% • Advanced)\n- Graph Learning / GNNs (83% • Advanced)\n- Grad-CAM Saliency (80% • Advanced)\n- NetworkX (72% • Intermediate)\n\n**2. Web Development (5 skills):**\n- FastAPI (94% • Mastery)\n- HTML · CSS · JavaScript (89% • Advanced)\n- SQL & Databases (82% • Advanced)\n- React & Next.js (70% • Intermediate)\n- Spring Boot (64% • Novice)\n\n**3. Robotics & Systems (4 skills):**\n- C & C++ (97% • Mastery)\n- Arduino & Firmware (93% • Mastery)\n- ROS (72% • Intermediate)\n- Edge AI (68% • Intermediate)\n\n**4. NLP & LLMs (4 skills):**\n- NLP (82% • Advanced)\n- ChromaDB (78% • Intermediate)\n- Vector RAG (75% • Intermediate)\n- LangChain (64% • Novice)\n\n**5. Game Development (4 skills):**\n- Game AI (82% • Advanced)\n- Unity & C# (60% • Novice)\n- 3D Math & Shaders (58% • Novice)\n- Unreal Engine & C++ (40% • Novice)\n\n**6. Tool (3 skills):**\n- Git (85% • Advanced)\n- Supabase (80% • Advanced)\n- RabbitMQ (73% • Intermediate)",
+            followUps: ["Tell me about the Periodic Table", "What tools does he use?", "Tell me about his game dev skills"]
+        },
+        {
+            topic: 'periodic table',
+            keywords: ['periodic table', 'periodic stack', 'my stack', 'atomic', 'confidence level', 'confidence levels', 'confidence percentage', 'confidence', 'proficiency', 'skill tiers', 'skill ratings', 'mastery tier', 'tier', 'tiers', 'mastery'],
+            answer: "**The Periodic Table of My Stack** organizes Ashvin's **28 core competencies** into 6 scientific domains and 4 proficiency tiers:\n\n**Proficiency Tiers:**\n- **Mastery (90%+):** C & C++ (97%), Python (96%), FastAPI (94%), Computer Vision (93%), Arduino & Firmware (93%)\n- **Advanced (80–89%):** HTML · CSS · JS (89%), Explainable AI (87%), PyTorch (86%), Scikit-Learn (85%), Git (85%), Graph Learning (83%), Game AI (82%), NLP (82%), SQL & Databases (82%), Supabase (80%), Grad-CAM (80%)\n- **Intermediate (65–79%):** ChromaDB (78%), Vector RAG (75%), RabbitMQ (73%), ROS (72%), NetworkX (72%), React & Next.js (70%), Edge AI (68%)\n- **Novice (<65%):** LangChain (64%), Spring Boot (64%), Unity & C# (60%), 3D Math & Shaders (58%), Unreal Engine & C++ (40%)\n\nExplore the interactive table and filter by category directly in the Skills section of this portfolio!",
+            followUps: ["What are his Core AI skills?", "What tools does he use?", "Tell me about Game AI"]
+        },
+        {
+            topic: 'tools',
+            keywords: ['tool', 'tools', 'dev tools', 'developer tools', 'version control', 'message broker', 'cloud database', 'tool stack'],
+            answer: "**Ashvin's Developer Tools & Infrastructure:**\n\n- **Git (85% • Advanced):** Distributed version control, branching strategies, collaborative PR workflows, Git CLI, and GitHub integration.\n- **Supabase (80% • Advanced):** Cloud PostgreSQL database backend, authentication, Row Level Security (RLS), and vector extensions in **Health-Mind-AI**.\n- **RabbitMQ (73% • Intermediate):** Distributed message broker enabling asynchronous queues, worker decoupling, and event pipelines at **Mastermine Technologies**.\n- **Additional Utilities:** Docker, Linux / Bash, Streamlit, Electron, Postman, VS Code.",
+            followUps: ["Tell me about Git", "Tell me about Supabase", "Tell me about RabbitMQ"]
+        },
+        {
+            topic: 'robotics',
+            keywords: ['robotics skills', 'robotics skill', 'robotics and systems', 'robotics', 'robot', 'robots', 'autonomous systems', 'embedded', 'firmware', 'quadrobot', 'weed robot'],
+            answer: "**Ashvin's Robotics & Embedded Systems Expertise:**\n\nAshvin graduated with a **B.Tech (Honours) in Robotics and Automation** from ASIET (CGPA **9.54**, University Rank Holder).\n\n**Core Skills:**\n- **C & C++ (97% • Mastery):** High-performance embedded firmware, algorithm implementation, and systems programming.\n- **Arduino & Firmware (93% • Mastery):** Microcontrollers, sensor integration, hardware-software interfacing, and actuator drivers.\n- **ROS (72% • Intermediate):** Robot Operating System nodes, publishers/subscribers, navigation stacks, and sensor fusion.\n- **Edge AI (68% • Intermediate):** Deploying lightweight computer vision and deep learning models onto embedded hardware (Raspberry Pi).\n\n**Key Projects:**\n- **Weed Detection Robot:** Autonomous ROS robot with precision herbicide sprayer (IEEE published).\n- **4-Legged Emoji Bot (Quadrobot):** Arduino Nano quadruped with OLED emotions and Bluetooth app.",
+            followUps: ["Tell me about the Weed Detection Robot", "Tell me about the Quadrobot", "What are his other skills?"]
+        },
+        {
+            topic: 'web development',
+            keywords: ['web dev skills', 'web dev skill', 'web skills', 'web skill', 'web development skills', 'web', 'web dev', 'web development', 'frontend', 'backend', 'fullstack', 'react', 'next.js', 'fastapi', 'spring boot', 'html', 'css', 'javascript', 'sql', 'postgresql', 'rest api'],
+            answer: "**Ashvin's Web & Full-Stack Development Expertise:**\n\n- **FastAPI (94% • Mastery):** High-throughput asynchronous Python microservices, REST APIs, and ML model serving.\n- **HTML · CSS · JavaScript (89% • Advanced):** Modern responsive web interfaces, ES6+, animations, and glassmorphic UI design.\n- **SQL & Databases (82% • Advanced):** Relational schema design, PostgreSQL, SQLite, Supabase, and ChromaDB vector store.\n- **React & Next.js (70% • Intermediate):** Modern component-based web applications and server-side rendering.\n- **Spring Boot (64% • Novice):** Enterprise Java microservices, scheduling, and RabbitMQ message broker pipelines at **Mastermine Technologies**.\n- **Desktop:** Cross-platform desktop apps built with Electron (**Health-Mind-AI**).",
+            followUps: ["Tell me about Health-Mind-AI", "What tools does he use?", "Show me his projects"]
+        },
+        {
+            topic: 'game development',
+            keywords: ['game dev skills', 'game dev skill', 'game skills', 'game skill', 'game development skills', 'game', 'games', 'game development', 'game dev', 'game developer', 'unity', 'unreal', 'godot', 'c#', 'gameplay', 'game engine', 'shader', 'shaders', 'pathfinding', 'behavior tree', 'hlsl', '3d math'],
+            answer: "**Ashvin's Game Development & Game AI Expertise:**\n\n- **Game AI (82% • Advanced):** Autonomous decision-making, NavMesh pathfinding, A* search, hierarchical Behavior Trees, Finite State Machines (FSMs), and NPC perception systems.\n- **Unity & C# (60% • Novice):** Component-based architecture, physics simulation, collision detection, and gameplay scripting.\n- **3D Math & Shaders (58% • Novice):** 3D vector transformations, quaternion rotations, custom HLSL surface shaders, and Unity Shader Graph.\n- **Unreal Engine & C++ (40% • Novice):** Gameplay framework, Blueprints, C++ integration, and real-time rendering pipelines.",
+            followUps: ["What are his other skills?", "Tell me about his robotics background", "Show me his projects"]
         },
         {
             topic: 'experience',
@@ -1458,7 +1556,7 @@ function buildKnowledgeBase() {
         },
         {
             topic: 'PageRank',
-            keywords: ['pagerank', 'page rank', 'google algorithm', 'networkx', 'graph algorithm', 'ranking algorithm', 'node authority'],
+            keywords: ['pagerank', 'page rank', 'google algorithm', 'graph algorithm', 'ranking algorithm', 'node authority'],
             answer: "**Simple Google PageRank Algorithm** (Jan 2025)\n\nA Python implementation of the classic PageRank algorithm using NetworkX, with interactive visualization.\n\n**Key Highlights:**\n- PageRank computation with configurable damping and convergence criteria\n- Graph visualization using Matplotlib with node sizes proportional to rank\n- Demonstrates iterative convergence and graph-based ranking\n\n[GitHub](https://github.com/ashvinmanojk289/Simple-Google-PageRank-Algorithm)",
             followUps: ["Tell me about his graph learning research", "What are GNNs?", "Show me all his projects"]
         },
@@ -1482,7 +1580,7 @@ function buildKnowledgeBase() {
         },
         {
             topic: 'Mastermine',
-            keywords: ['mastermine', 'mastermine technologies', 'software developer', 'spring', 'springboot', 'react', 'rabbitmq', 'multi-agent', 'llm assistant', 'photo management'],
+            keywords: ['mastermine', 'mastermine technologies', 'software developer', 'spring', 'springboot', 'multi-agent', 'llm assistant', 'photo management'],
             answer: "**Software Developer at Mastermine Technologies** (Aug 2025 - June 2026)\n\nEngineered backend services, frontend workflows, and desktop packaging for a cross-platform product stack.\n\n**Key Contributions:**\n- Implemented asynchronous photo-matching pipeline using Spring Scheduler, RabbitMQ, and Python workers\n- Developed a **multi-agent LLM analytics assistant** for automated insight generation and decision support\n- Implemented safe cascading deletion and database integrity controls\n- Improved application performance and UX for large-scale photo management workflows\n\n**Tech Stack:** Java Spring Boot, React.js, Electron, RabbitMQ, Python, Multi-Agent LLMs",
             followUps: ["Tell me about his teaching role", "What other work experience does he have?", "What LLM skills does he have?"]
         }
@@ -1493,8 +1591,8 @@ function buildGlossary() {
     return [
         {
             keywords: ['graph neural network', 'gnn', 'graph transformer', 'graph learning', 'gnns'],
-            answer: "**Graph Neural Networks (GNNs)** are deep learning models that operate on graph-structured data (nodes and edges). They learn representations by aggregating information from neighboring nodes.\n\n**Ashvin's GNN applications:**\n- Brain connectivity graphs for Alzheimer's classification (MAGMF-Net)\n- PageRank algorithm exploration\n- Graph Transformers with attention-guided fusion for multimodal medical data\n\nGNNs are one of his primary research specializations.",
-            followUps: ["Tell me about MAGMF-Net", "What are his research interests?", "Tell me about his M.Tech research"]
+            answer: "**Graph Neural Networks (GNNs)** are deep learning models that operate on graph-structured data (nodes and edges). They learn representations by aggregating information from neighboring nodes.\n\n**Ashvin's GNN applications:**\n- Brain connectivity graphs for Alzheimer's classification (MAGMF-Net, IndiaAI Fellowship)\n- PageRank algorithm exploration with NetworkX\n- Graph Transformers with attention-guided fusion for multimodal medical data\n\nConfidence: **83% (Advanced)** in Graph Learning.",
+            followUps: ["Tell me about MAGMF-Net", "What are his research interests?", "What is NetworkX?"]
         },
         {
             keywords: ['transformer', 'attention mechanism', 'self-attention', 'mbart', 'wav2vec', 'bert'],
@@ -1502,24 +1600,89 @@ function buildGlossary() {
             followUps: ["Tell me about the Audio Translator project", "What is MAGMF-Net?", "Tell me about the Weed Detection Robot"]
         },
         {
-            keywords: ['rag', 'retrieval augmented generation', 'vector database', 'chromadb', 'faiss', 'langchain', 'document retrieval'],
-            answer: "**Retrieval-Augmented Generation (RAG)** combines LLMs with a vector database to answer questions using specific knowledge sources without hallucination.\n\n**Ashvin's RAG applications:**\n- **PDF Query Application** - FAISS + LangChain + Google Gemini Pro for document Q&A\n- **Health-Mind-AI** - Vector RAG for local, secure health knowledge\n- **ChromaDB** used as vector store in the health platform",
-            followUps: ["Tell me about the PDF Query App", "Tell me about Health-Mind-AI", "What LLM tools does he use?"]
+            keywords: ['rag', 'retrieval augmented generation', 'vector database', 'chromadb', 'faiss', 'vector rag', 'document retrieval'],
+            answer: "**Retrieval-Augmented Generation (RAG)** combines LLMs with a vector database to answer questions using specific knowledge sources without hallucination.\n\n**Ashvin's RAG applications:**\n- **PDF Query Application** - FAISS + LangChain + Google Gemini Pro for document Q&A\n- **Health-Mind-AI** - Vector RAG for local, secure health knowledge\n- **ChromaDB** used as vector store in the health platform\n\nConfidence: **75% (Vector RAG)**, **78% (ChromaDB)**.",
+            followUps: ["Tell me about the PDF Query App", "Tell me about Health-Mind-AI", "Tell me about LangChain"]
         },
         {
             keywords: ['explainable ai', 'xai', 'grad-cam', 'interpretability', 'interpretable', 'explainability'],
-            answer: "**Explainable AI (XAI)** makes model predictions transparent and interpretable - critical for medical and high-stakes applications.\n\n**Ashvin's XAI work:**\n- **XAI-JackNet** - Grad-CAM based interpretability for jackfruit maturity classification (91.62% accuracy)\n- **Health-Mind-AI** - XAI layer ensures diagnostic transparency for doctors\n- **MAGMF-Net** - Brain connectivity analysis for explainable neurological disease modeling",
-            followUps: ["Tell me about XAI-JackNet", "Tell me about MAGMF-Net", "What is Grad-CAM?"]
+            answer: "**Explainable AI (XAI)** makes model predictions transparent and interpretable - critical for medical and high-stakes applications.\n\n**Ashvin's XAI work:**\n- **XAI-JackNet** - Grad-CAM based interpretability for jackfruit maturity classification (91.62% accuracy)\n- **Health-Mind-AI** - XAI layer ensures diagnostic transparency for doctors\n- **MAGMF-Net** - Brain connectivity analysis for explainable neurological disease modeling\n\nConfidence: **87% (Explainable AI)**, **80% (Grad-CAM)**.",
+            followUps: ["Tell me about XAI-JackNet", "Tell me about MAGMF-Net", "What is Computer Vision?"]
         },
         {
-            keywords: ['ros', 'robot operating system', 'robotics', 'autonomous robot', 'navigation', 'actuator', 'sensor'],
-            answer: "**ROS (Robot Operating System)** is a flexible framework for writing robot software. Ashvin used it in his **Weed Detection Robot** project:\n\n- ROS perception nodes for real-time weed detection\n- Navigation and actuator control nodes\n- Herbicide sprayer actuation integration\n- Edge deployment on Raspberry Pi\n\nHe also holds a B.Tech (Hons) in Robotics and Automation and completed internships at Sinro Robotics and SMEC Automation.",
-            followUps: ["Tell me about the Weed Detection Robot", "What is his robotics background?", "Tell me about his B.Tech degree"]
+            keywords: ['ros', 'robot operating system', 'autonomous robot', 'navigation', 'actuator', 'sensor'],
+            answer: "**ROS (Robot Operating System)** is a flexible framework for writing robot software (72% confidence • Intermediate):\n\n- ROS perception nodes for real-time weed detection\n- Navigation and actuator control nodes\n- Herbicide sprayer actuation integration\n- Edge deployment on Raspberry Pi in the **Weed Detection Robot** project\n\nAshvin also holds a B.Tech (Hons) in Robotics and Automation.",
+            followUps: ["Tell me about the Weed Detection Robot", "What are his robotics skills?", "Tell me about Edge AI"]
         },
         {
             keywords: ['llm', 'large language model', 'gpt', 'gemini', 'chatgpt', 'fine-tuning', 'generative ai'],
             answer: "**Large Language Models (LLMs)** are Ashvin's active area of expertise:\n\n- Built a **multi-agent LLM analytics assistant** at Mastermine Technologies\n- Used **Google Gemini Pro** in the PDF Query Application (LangChain integration)\n- LLMs power the AI health companion in **Health-Mind-AI**\n- Certified: Introduction to LLMs (NPTEL, IIT Madras)\n- Teaches LLM concepts as part of his courses at ASIET",
-            followUps: ["Tell me about his experience at Mastermine", "Tell me about the PDF Query App", "What certifications does he have?"]
+            followUps: ["Tell me about Mastermine Technologies", "Tell me about the PDF Query App", "Tell me about LangChain"]
+        },
+        {
+            keywords: ['game ai', 'game development', 'unity', 'unreal engine', 'pathfinding', 'behavior trees', 'behavior tree', 'game developer', 'a* search', 'navmesh'],
+            answer: "**Game AI & Game Development** (Game AI: **82% • Advanced**):\n\n- **Game AI:** NavMesh navigation, A* search algorithms, hierarchical Behavior Trees, Finite State Machines (FSMs), and sensory decision-making for autonomous NPCs.\n- **Unity & C# (60% • Novice):** Gameplay systems, physics interactions, and custom component architectures.\n- **Unreal Engine & C++ (40% • Novice):** High-fidelity rendering, Blueprint integration, and optimized performance.\n- **3D Mathematics & Shaders (58% • Novice):** Vector transformations, quaternions, and custom HLSL surface shaders.",
+            followUps: ["What are Ashvin's technical skills?", "Tell me about his robotics background", "Show me his projects"]
+        },
+        {
+            keywords: ['git', 'github', 'version control', 'git cli', 'branching'],
+            answer: "**Git** is Ashvin's primary version control system (**85% confidence • Advanced**):\n\n- Production source control, semantic branching, conflict resolution, and PR review workflows.\n- All research and engineering repositories maintained on GitHub ([@ashvinmanojk289](https://github.com/ashvinmanojk289)).\n- Teaches Git and collaborative coding best practices to undergraduate engineering students.",
+            followUps: ["What tools does he use?", "Tell me about Supabase", "Tell me about RabbitMQ"]
+        },
+        {
+            keywords: ['supabase', 'baas', 'postgresql backend', 'row level security', 'rls'],
+            answer: "**Supabase** is an open-source Backend-as-a-Service built on PostgreSQL (**80% confidence • Advanced**):\n\n- Used as the primary backend database and authentication system in **Health-Mind-AI**.\n- Leveraged for Row Level Security (RLS), real-time database subscriptions, and vector similarity search for clinical data.",
+            followUps: ["Tell me about Health-Mind-AI", "What tools does he use?", "What are his web dev skills?"]
+        },
+        {
+            keywords: ['rabbitmq', 'message broker', 'amqp', 'task queue', 'message queue'],
+            answer: "**RabbitMQ** is a distributed message broker (**73% confidence • Intermediate**):\n\n- Utilized in production at **Mastermine Technologies**.\n- Engineered asynchronous photo-matching queues that decoupled the Java Spring Boot backend from heavy background Python processing workers.\n- Ensured high throughput, fault tolerance, and message durability under heavy payloads.",
+            followUps: ["Tell me about Mastermine Technologies", "What tools does he use?", "What are his backend skills?"]
+        },
+        {
+            keywords: ['langchain', 'lang chain', 'llm framework', 'prompt chains'],
+            answer: "**LangChain** is an orchestration framework for developing applications powered by LLMs (**64% confidence • Novice**):\n\n- Utilized in Ashvin's **PDF Query Application** to orchestrate retrieval chains with FAISS vector store and Google Gemini Pro.\n- Implements prompt templates, document chunking, embeddings extraction, and conversational memory.",
+            followUps: ["Tell me about the PDF Query App", "What is RAG?", "What are his NLP projects?"]
+        },
+        {
+            keywords: ['computer vision', 'cv', 'object detection', 'deep features', 'image classification', 'vision model'],
+            answer: "**Computer Vision** is one of Ashvin's core mastery domains (**93% confidence • Mastery**):\n\n- **XAI-JackNet:** Multi-class maturity classification using ResNet, EfficientNet, Swin, and ConvNeXt with 91.62% accuracy.\n- **Weed Detection Robot:** Precision agricultural vision with hybrid transformers (IEEE published).\n- **Health-Mind-AI:** Multi-specialty medical imaging diagnostics across dermatology, dental, retinal, and X-ray modalities.",
+            followUps: ["Tell me about XAI-JackNet", "Tell me about the Weed Detection Robot", "What is Explainable AI?"]
+        },
+        {
+            keywords: ['edge ai', 'embedded ai', 'raspberry pi', 'jetson', 'tinyml', 'tiny ml'],
+            answer: "**Edge AI** involves deploying lightweight deep learning models directly on edge devices (**68% confidence • Intermediate**):\n\n- Deployed real-time transformer and CNN vision models onto embedded hardware (Raspberry Pi) for the **Weed Detection Robot**.\n- Optimizes model latency, memory footprint, and low-power inference for autonomous agricultural robotics.",
+            followUps: ["Tell me about the Weed Detection Robot", "What are his robotics skills?", "Show me his projects"]
+        },
+        {
+            keywords: ['networkx', 'graph analysis', 'graph algorithms', 'pagerank algorithm'],
+            answer: "**NetworkX** is a Python library for studying the structure, dynamics, and functions of complex networks (**72% confidence • Intermediate**):\n\n- Used in Ashvin's **Simple Google PageRank Algorithm** implementation for graph generation, damping iteration, and node authority visualization.\n- Complements his research in Graph Neural Networks (GNNs) and topological brain network analysis in **MAGMF-Net**.",
+            followUps: ["Tell me about the PageRank project", "Tell me about MAGMF-Net", "What are GNNs?"]
+        },
+        {
+            keywords: ['python', 'python3', 'python programming'],
+            answer: "**Python** is Ashvin's primary AI/ML and scientific programming language (**96% confidence • Mastery**):\n\n- Used daily for deep learning architecture development (**PyTorch**), classical ML (**Scikit-Learn**), asynchronous backend APIs (**FastAPI**), and graph intelligence (**NetworkX**).\n- Core language for his IndiaAI Fellowship research project (**MAGMF-Net**) and agricultural AI (**XAI-JackNet**).\n- Certified in *Programming, Data Structures and Algorithms Using Python* (NPTEL, IIT Madras).",
+            followUps: ["What are his Core AI skills?", "Tell me about MAGMF-Net", "Tell me about PyTorch"]
+        },
+        {
+            keywords: ['c++', 'c & c++', 'cpp', 'c language'],
+            answer: "**C & C++** is Ashvin's highest proficiency systems language (**97% confidence • Mastery**):\n\n- Applied in high-performance embedded systems, robotics microcontrollers, and hardware-software co-design.\n- Used for real-time control algorithms, Arduino robotics firmware (**Quadrobot**), and Unreal Engine gameplay architectures.\n- B.Tech Honours background in Robotics and Automation.",
+            followUps: ["What are his robotics skills?", "Tell me about the Quadrobot", "Tell me about Game AI"]
+        },
+        {
+            keywords: ['fastapi', 'fast api'],
+            answer: "**FastAPI** is Ashvin's go-to Python web framework for high-throughput APIs (**94% confidence • Mastery**):\n\n- Powers the backend microservices and real-time ML diagnostic inference in **Health-Mind-AI**.\n- Implements asynchronous endpoints, Pydantic data schemas, automated OpenAPI documentation, and fast JSON serialization.",
+            followUps: ["Tell me about Health-Mind-AI", "What are his web dev skills?", "What tools does he use?"]
+        },
+        {
+            keywords: ['pytorch', 'torch'],
+            answer: "**PyTorch** is Ashvin's primary deep learning framework (**86% confidence • Advanced**):\n\n- Implemented multimodal attention networks, Graph Neural Networks (GNNs), and Graph Transformers in **MAGMF-Net**.\n- Built explainable computer vision models (ResNet, EfficientNet, Swin, ConvNeXt) in **XAI-JackNet**.\n- Utilizes GPU acceleration (CUDA), custom loss functions, and reproducible PyTorch workflows.",
+            followUps: ["Tell me about MAGMF-Net", "Tell me about XAI-JackNet", "What is Explainable AI?"]
+        },
+        {
+            keywords: ['scikit-learn', 'scikit learn', 'sklearn'],
+            answer: "**Scikit-Learn** is Ashvin's classical machine learning library (**85% confidence • Advanced**):\n\n- Applied in feature engineering, cross-validation, hyperparameter tuning, and ensemble modeling.\n- Built financial anomaly and fraud detection models using Random Forest in his **Fraudulent Transaction Detection** pipeline.",
+            followUps: ["Tell me about Fraudulent Transaction Detection", "What are his Core AI skills?", "Show me his projects"]
         }
     ];
 }
@@ -1597,7 +1760,7 @@ function initLenis() {
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         smooth: true,
     });
-    
+
     // Store globally so panels can pause/resume scrolling
     window.globalLenis = lenis;
 
