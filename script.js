@@ -15,6 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initAvatarInteraction();
     initPeriodicStack();
     initProjectFilter();
+    initBentoGlow();
     initMoreCertsToggle();
     initPortfolioAssistant();
     initAIBg();
@@ -22,6 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
     fetchGitHubStats();
     initExperienceExpandables();
     initTeachingPortfolioAccordions();
+    initCircuitTimelines();
     disableRightClickAndSelection();
 });
 
@@ -49,12 +51,29 @@ function initLoadingSpinner() {
 }
 
 /* ─────────────────────────────────────────
-   SMOOTH SCROLL NAVIGATION
+   SMOOTH SCROLL NAVIGATION & SLIDING ACTIVE PILL
 ───────────────────────────────────────── */
+function updateNavActivePill(targetLink) {
+    const pill = document.getElementById('navActivePill');
+    if (!pill) return;
+
+    const active = targetLink || document.querySelector('.nav-link.active') || document.querySelector('.nav-link');
+    if (active && active.offsetParent) {
+        pill.style.transform = `translateX(${active.offsetLeft}px)`;
+        pill.style.width = `${active.offsetWidth}px`;
+        pill.style.opacity = '1';
+    } else {
+        pill.style.opacity = '0';
+    }
+}
+
 function initScrollNavigation() {
     const navLinks = document.querySelectorAll('[data-nav-link]');
     const navbarEl = document.getElementById('navbar');
-    const navbarH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--navbar-h') || '70', 10);
+    const getNavbarOffset = () => {
+        // Floating HUD dock: top (16px) + height (58px) + buffer (20px) = 94px
+        return window.innerWidth < 768 ? 74 : 94;
+    };
 
     navLinks.forEach(link => {
         link.addEventListener('click', (e) => {
@@ -76,15 +95,46 @@ function initScrollNavigation() {
                 document.body.classList.remove('menu-open');
             }
 
-            const offset = target.getBoundingClientRect().top + window.scrollY - navbarH;
+            const offset = target.getBoundingClientRect().top + window.scrollY - getNavbarOffset();
             window.scrollTo({ top: offset, behavior: 'smooth' });
+
+            navLinks.forEach(l => l.classList.remove('active'));
+            link.classList.add('active');
+            updateNavActivePill(link);
+        });
+
+        // Hover slide preview
+        link.addEventListener('mouseenter', () => {
+            if (window.innerWidth > 991) updateNavActivePill(link);
         });
     });
 
-    // Navbar scroll state
+    const navList = document.querySelector('.nav-list');
+    if (navList) {
+        navList.addEventListener('mouseleave', () => {
+            if (window.innerWidth > 991) updateNavActivePill();
+        });
+    }
+
+    // Dynamically inject top scroll-progress laser bar
+    let laserBar = document.querySelector('.scroll-laser-bar');
+    if (!laserBar) {
+        laserBar = document.createElement('div');
+        laserBar.className = 'scroll-laser-bar';
+        laserBar.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(laserBar);
+    }
+
+    // Navbar scroll state & scroll progress
     const updateNavbar = () => {
         if (navbarEl) {
             navbarEl.classList.toggle('scrolled', window.scrollY > 20);
+            navbarEl.classList.toggle('is-scrolled', window.scrollY > 40);
+        }
+        if (laserBar) {
+            const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = totalHeight > 0 ? Math.min(Math.max(window.scrollY / totalHeight, 0), 1) : 0;
+            laserBar.style.setProperty('--scroll-progress', progress.toFixed(4));
         }
     };
 
@@ -97,7 +147,12 @@ function initScrollNavigation() {
         });
     }, { passive: true });
 
+    window.addEventListener('resize', () => {
+        updateNavActivePill();
+    }, { passive: true });
+
     updateNavbar();
+    requestAnimationFrame(() => updateNavActivePill());
 }
 
 /* ─────────────────────────────────────────
@@ -114,6 +169,9 @@ function initMobileMenu() {
         hamburger.classList.toggle('open', !isOpen);
         hamburger.setAttribute('aria-expanded', String(!isOpen));
         document.body.classList.toggle('menu-open', !isOpen);
+        if (!isOpen) {
+            requestAnimationFrame(() => updateNavActivePill());
+        }
     });
 
     // Close on outside click
@@ -138,7 +196,7 @@ function initMobileMenu() {
 }
 
 /* ─────────────────────────────────────────
-   SCROLL SPY — highlight active nav link
+   SCROLL SPY — highlight active nav link & slide pill
 ───────────────────────────────────────── */
 function initScrollSpy() {
     const navLinks = document.querySelectorAll('[data-nav-link]');
@@ -154,13 +212,17 @@ function initScrollSpy() {
 
     if (!sections.length) return;
 
-    const navbarH = 80;
+    const navbarH = 94;
 
     const setActive = (id) => {
+        let activeLink = null;
         navLinks.forEach(link => {
             const linkTarget = link.getAttribute('href')?.slice(1);
-            link.classList.toggle('active', linkTarget === id);
+            const isMatch = linkTarget === id;
+            link.classList.toggle('active', isMatch);
+            if (isMatch) activeLink = link;
         });
+        updateNavActivePill(activeLink);
     };
 
     let spyFrame = 0;
@@ -231,64 +293,68 @@ function initRevealOnScroll() {
 }
 
 /* ─────────────────────────────────────────
-   AVATAR INTERACTION (mouse tilt / parallax)
+   AVATAR / HERO 3D MULTI-PLANE PARALLAX INTERACTION
 ───────────────────────────────────────── */
 function initAvatarInteraction() {
-    const scene = document.querySelector('.avatar-scene');
-    if (!scene) return;
+    const heroVisual = document.querySelector('.cyber-hero-visual');
+    if (!heroVisual) return;
 
     // Only activate for fine pointer devices that support hover
     if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
 
-    const frame = scene.querySelector('.avatar-frame');
-    const ring = scene.querySelector('.avatar-ring');
-    const glow = scene.querySelector('.avatar-glow');
-    if (!frame) return;
+    const portraitFrame = heroVisual.querySelector('.cutout-wrapper, .portrait-ring-frame');
+    const glowCore = heroVisual.querySelector('.glow-core');
 
     let rafId = null;
 
     const reset = () => {
-        frame.style.transform = '';
-        if (ring) ring.style.transform = '';
-        if (glow) { glow.style.transform = ''; glow.style.opacity = ''; }
-        scene.classList.remove('is-hover');
+        if (portraitFrame) {
+            portraitFrame.style.transition = 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)';
+            portraitFrame.style.transform = '';
+            setTimeout(() => { if (portraitFrame) portraitFrame.style.transition = ''; }, 500);
+        }
+        if (glowCore) {
+            glowCore.style.transition = 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)';
+            glowCore.style.transform = '';
+            setTimeout(() => { if (glowCore) glowCore.style.transition = ''; }, 500);
+        }
+        heroVisual.style.setProperty('--chip-px', '0px');
+        heroVisual.style.setProperty('--chip-py', '0px');
     };
 
     const onMove = (e) => {
         if (rafId) cancelAnimationFrame(rafId);
         rafId = requestAnimationFrame(() => {
-            const rect = scene.getBoundingClientRect();
+            const rect = heroVisual.getBoundingClientRect();
             const cx = rect.left + rect.width / 2;
             const cy = rect.top + rect.height / 2;
-            const dx = (e.clientX - cx) / (rect.width / 2); // -1..1
-            const dy = (e.clientY - cy) / (rect.height / 2); // -1..1
+            const dx = Math.max(-1, Math.min(1, (e.clientX - cx) / (rect.width / 2)));
+            const dy = Math.max(-1, Math.min(1, (e.clientY - cy) / (rect.height / 2)));
 
-            const rotateY = Math.max(-12, Math.min(12, dx * 12));
-            const rotateX = Math.max(-10, Math.min(10, -dy * 10));
-            const translateX = Math.max(-6, Math.min(6, dx * 6));
-            const translateY = Math.max(-6, Math.min(6, dy * 6));
-
-            frame.style.transform = `translate3d(${translateX}px, ${translateY}px, 16px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-            if (ring) ring.style.transform = `rotate(${dx * 8}deg) translateZ(0)`;
-            if (glow) { glow.style.transform = `translate3d(${translateX / 2}px, ${translateY / 2}px, 0)`; glow.style.opacity = 0.95; }
-            scene.classList.add('is-hover');
+            if (portraitFrame) {
+                portraitFrame.style.transform = `perspective(900px) rotateX(${-dy * 9}deg) rotateY(${dx * 11}deg) translate3d(${dx * 6}px, ${dy * 6}px, 12px)`;
+            }
+            if (glowCore) {
+                glowCore.style.transform = `translate3d(${-dx * 14}px, ${-dy * 14}px, 0) scale(1.06)`;
+            }
+            heroVisual.style.setProperty('--chip-px', `${(dx * 12).toFixed(2)}px`);
+            heroVisual.style.setProperty('--chip-py', `${(dy * 9).toFixed(2)}px`);
         });
     };
 
-    const onEnter = (e) => {
-        scene.addEventListener('mousemove', onMove, { passive: true });
+    const onEnter = () => {
+        heroVisual.addEventListener('mousemove', onMove, { passive: true });
     };
 
     const onLeave = () => {
-        scene.removeEventListener('mousemove', onMove);
+        heroVisual.removeEventListener('mousemove', onMove);
         if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
         reset();
     };
 
-    scene.addEventListener('mouseenter', onEnter);
-    scene.addEventListener('mouseleave', onLeave);
+    heroVisual.addEventListener('mouseenter', onEnter);
+    heroVisual.addEventListener('mouseleave', onLeave);
 
-    // Safety: remove listeners when page visibility changes
     document.addEventListener('visibilitychange', () => {
         if (document.hidden) onLeave();
     });
@@ -302,7 +368,7 @@ function initTypingEffect() {
     if (!target) return;
 
     const words = [
-        'Asst.  Professor',
+        'Asst. Professor',
         'Robotics Engineer',
         'AI/ML Researcher',
         'Game Developer'
@@ -313,7 +379,8 @@ function initTypingEffect() {
 
     function type() {
         const currentWord = words[wordIndex];
-        target.textContent = currentWord.substring(0, charIndex);
+        const text = currentWord.substring(0, charIndex);
+        target.textContent = text || '\u200B';
 
         let typeSpeed = 100;
         if (!isDeleting && charIndex < currentWord.length) {
@@ -359,7 +426,12 @@ function animateCount(el, target) {
         const progress = Math.min((now - start) / duration, 1);
         const eased = 1 - Math.pow(1 - progress, 3);
         el.textContent = String(Math.round(target * eased));
-        if (progress < 1) requestAnimationFrame(update);
+        if (progress < 1) {
+            requestAnimationFrame(update);
+        } else {
+            const card = el.closest('.stat-card, .stat-item');
+            if (card) card.classList.add('stat-complete');
+        }
     };
     requestAnimationFrame(update);
 }
@@ -405,239 +477,99 @@ function initStatCounters() {
 function initPeriodicStack() {
     const filterBtns = document.querySelectorAll('.stack-filter-bar .stack-filter-btn');
     const tiles = document.querySelectorAll('.periodic-grid .periodic-tile');
-    const inspector = document.getElementById('periodicInspector');
-    if (!tiles.length || !inspector) return;
+    if (!tiles.length) return;
 
     const periodicStackData = {
-        '3d': {
-            num: '01', symbol: '3d', name: '3D Math & Shaders', cat: 'game-dev', catName: 'Game Development',
-            confidence: 58, tier: 'Novice • Vectors, Quaternions & HLSL',
-            desc: 'Vector algebra, matrix transformations, quaternion rotations, rigid body kinematics, collision detection, and custom HLSL/Shader Graph surface shaders.',
-            projects: ['Procedural Animation', 'Custom Surface Shaders', 'Physics Engines']
-        },
-        'ar': {
-            num: '02', symbol: 'Ar', name: 'Arduino & Firmware', cat: 'systems-robotics', catName: 'Robotics & Systems',
-            confidence: 93, tier: 'Expert Level • Microcontroller Firmware & Actuators',
-            desc: 'Microcontroller programming, servo locomotion, sensor interfacing (IMU, ultrasonic, OLED), and real-time embedded control.',
-            projects: ['Quadrobot 4-Legged Bot', 'Sinro Robotics Line-Follower']
-        },
-        'cp': {
-            num: '03', symbol: 'Cp', name: 'C & C++', cat: 'systems-robotics', catName: 'Robotics & Systems',
-            confidence: 97, tier: 'Mastery • Systems Programming & High-Performance Computing',
-            desc: 'Low-level memory management, pointers, object-oriented architecture, STL algorithms, hardware interfacing, and real-time execution for robotics and game engines.',
-            projects: ['ROS Navigation Nodes', 'Arduino Embedded Firmware', 'Unreal Engine Core']
-        },
-        'cd': {
-            num: '04', symbol: 'Cd', name: 'ChromaDB / FAISS', cat: 'nlp-llm', catName: 'NLP & LLMs',
-            confidence: 78, tier: 'Proficient • High-Dimensional Vector Search',
-            desc: 'Vector databases and indexing algorithms for low-latency similarity search over high-dimensional vector spaces.',
-            projects: ['RAG Document Search', 'Conversational Engine']
-        },
-        'cv': {
-            num: '05', symbol: 'Cv', name: 'Computer Vision', cat: 'core-ai', catName: 'Core AI & ML',
-            confidence: 93, tier: 'Expert Level • Deep Feature Extraction & Detection',
-            desc: 'Deep convolutional backbones, object detection, image classification, and transfer learning workflows.',
-            projects: ['XAI-JackNet', 'Precision Weed Detection']
-        },
-        'ed': {
-            num: '06', symbol: 'Ed', name: 'Edge AI', cat: 'systems-robotics', catName: 'Robotics & Systems',
-            confidence: 68, tier: 'Novice • Edge Computing & Co-Design',
-            desc: 'Deploying neural networks on edge processors (Raspberry Pi), hardware-software co-design, and real-time inferencing.',
-            projects: ['Weed Detection Edge Vision', 'Sunlux Embedded Systems']
-        },
-        'xa': {
-            num: '07', symbol: 'Xa', name: 'Explainable AI', cat: 'core-ai', catName: 'Core AI & ML',
-            confidence: 87, tier: 'Specialist • Model Interpretability & Attribution',
-            desc: 'Interpretability methods including Grad-CAM, integrated gradients, and attention map attribution.',
-            projects: ['XAI-JackNet', 'MAGMF-Net Neuroimaging']
-        },
-        'fa': {
-            num: '08', symbol: 'Fa', name: 'FastAPI', cat: 'web-dev', catName: 'Web Development',
-            confidence: 94, tier: 'Specialist • High-Throughput Async Backend',
-            desc: 'High-performance asynchronous Python REST APIs for machine learning model serving, async workers, and microservices.',
-            projects: ['Health-Mind-AI Backend', 'ML Inference Endpoints']
-        },
-        'ga': {
-            num: '09', symbol: 'Ga', name: 'Game AI', cat: 'game-dev', catName: 'Game Development',
-            confidence: 82, tier: 'Advanced • Autonomous Agents & Decision Making',
-            desc: 'Autonomous NPC intelligence utilizing NavMesh navigation, A* pathfinding, hierarchical Behavior Trees, Finite State Machines (FSM), and sensory perception.',
-            projects: ['Intelligent Agent Navigation', 'Enemy AI Behavior Trees']
-        },
-        'gt': {
-            num: '10', symbol: 'Gt', name: 'Git', cat: 'tool', catName: 'Tool',
-            confidence: 85, tier: 'Advanced • Version Control & Collaborative GitOps',
-            desc: 'Distributed version control, branching strategies, Git flow, interactive rebasing, merge conflict resolution, CI/CD commit hooks, and collaborative GitOps.',
-            projects: ['GitHub Actions CI/CD', 'Open Source Workflows', 'Versioned Model Pipelines']
-        },
-        'gc': {
-            num: '11', symbol: 'Gc', name: 'Grad-CAM', cat: 'core-ai', catName: 'Core AI & ML',
-            confidence: 80, tier: 'Proficient • Visual Saliency & Verification',
-            desc: 'Visual explanation algorithms generating class-discriminative saliency heatmaps for deep networks.',
-            projects: ['XAI-JackNet V3 Interpretability']
-        },
-        'gl': {
-            num: '12', symbol: 'Gl', name: 'Graph Learning', cat: 'core-ai', catName: 'Core AI & ML',
-            confidence: 83, tier: 'Advanced • Topological Deep Learning',
-            desc: 'Graph representation learning spanning GCN, GAT, GraphSAGE, and Graph Transformers with relational self-attention for topological data.',
-            projects: ['MAGMF-Net Brain Graphs', 'Relational Connectivity Modeling']
-        },
-        'hc': {
-            num: '13', symbol: 'Hc', name: 'HTML · CSS · JS', cat: 'web-dev', catName: 'Web Development',
-            confidence: 89, tier: 'Advanced • Semantic Web, CSS Architecture & Modern ES6+',
-            desc: 'Foundational web technologies, semantic HTML5 markup, responsive CSS3 (Flexbox/Grid, CSS custom properties, micro-animations), and modern ES6+ JavaScript.',
-            projects: ['Health-Mind-AI Web', 'Mastermine Platform', 'Personal Portfolio']
-        },
-        'lc': {
-            num: '14', symbol: 'Lc', name: 'LangChain', cat: 'nlp-llm', catName: 'NLP & LLMs',
-            confidence: 64, tier: 'Novice • LLM Orchestration & Agent Tooling',
-            desc: 'Framework for developing context-aware reasoning applications powered by LLMs, prompt chaining, document loaders, vector retrievers, and agent tool calling.',
-            projects: ['AI Portfolio Assistant', 'RAG Retrieval Chains', 'Multi-Step Agent Pipelines']
-        },
-        'nx': {
-            num: '15', symbol: 'Nx', name: 'NetworkX', cat: 'core-ai', catName: 'Core AI & ML',
-            confidence: 72, tier: 'Proficient • Graph Theory & Topology Analysis',
-            desc: 'Graph theory algorithm implementation, network topology metrics, and structural connectivity analysis.',
-            projects: ['PageRank Algorithm', 'Neuroimaging Topologies']
-        },
-        'nl': {
-            num: '16', symbol: 'Nl', name: 'NLP', cat: 'nlp-llm', catName: 'NLP & LLMs',
-            confidence: 82, tier: 'Advanced • Natural Language & Speech Processing',
-            desc: 'Natural Language Processing pipelines, tokenization, sequence-to-sequence modeling, multilingual translation, and speech AI integration.',
-            projects: ['Multilingual News Audio Translator', 'DocuQuery AI Studio']
-        },
-        'py': {
-            num: '17', symbol: 'Py', name: 'Python', cat: 'core-ai', catName: 'Core AI & ML',
-            confidence: 96, tier: 'Mastery • Core Research & Engineering Language',
-            desc: 'Core language powering reproducible research, algorithmic graph pipelines, and backend AI services.',
-            projects: ['Health-Mind-AI', 'Mastermine Assistant', 'Research Tooling']
-        },
-        'pt': {
-            num: '18', symbol: 'Pt', name: 'PyTorch', cat: 'core-ai', catName: 'Core AI & ML',
-            confidence: 86, tier: 'Advanced • Production & Research Proven',
-            desc: 'Primary deep learning framework for training GNNs, multimodal fusion networks, and medical vision backbones.',
-            projects: ['MAGMF-Net', 'XAI-JackNet', 'Weed Detection Robot']
-        },
-        'rm': {
-            num: '19', symbol: 'Rm', name: 'RabbitMQ', cat: 'tool', catName: 'Tool',
-            confidence: 73, tier: 'Proficient • Asynchronous Messaging & Task Queues',
-            desc: 'Robust message broker implementing AMQP protocols, task distribution queues, publish/subscribe patterns, and decoupled microservice communication.',
-            projects: ['Mastermine Technologies Platform', 'Distributed Task Workers']
-        },
-        'rc': {
-            num: '20', symbol: 'Rc', name: 'React & Next.js', cat: 'web-dev', catName: 'Web Development',
-            confidence: 70, tier: 'Proficient • Modern Component Architecture',
-            desc: 'Modern reactive frontends, SSR architectures, component-driven UIs, and interactive dashboard systems.',
-            projects: ['Health-Mind-AI Web & Desktop', 'Interactive Tools']
-        },
-        'ro': {
-            num: '21', symbol: 'Ro', name: 'ROS', cat: 'systems-robotics', catName: 'Robotics & Systems',
-            confidence: 72, tier: 'Proficient • Autonomous Robotics Middleware',
-            desc: 'Robot Operating System nodes for perception, actuator control, and autonomous mobile robot pipelines.',
-            projects: ['Weed Detection Robot', 'Autonomous Navigation']
-        },
-        'sk': {
-            num: '22', symbol: 'Sk', name: 'Scikit-Learn', cat: 'core-ai', catName: 'Core AI & ML',
-            confidence: 85, tier: 'Advanced • Statistical ML & Baseline Evaluation',
-            desc: 'Classical machine learning toolkit for feature extraction, baselines, cross-validation, and metrics.',
-            projects: ['Fraudulent Transaction Detection', 'Benchmark Baselines']
-        },
-        'sb': {
-            num: '23', symbol: 'Sb', name: 'Spring Boot', cat: 'web-dev', catName: 'Web Development',
-            confidence: 64, tier: 'Novice • Enterprise Microservices & Queues',
-            desc: 'Enterprise Java backend services with RabbitMQ async message queues, RESTful controllers, and microservices.',
-            projects: ['Mastermine Technologies Platform']
-        },
-        'db': {
-            num: '24', symbol: 'Db', name: 'SQL & PostgreSQL', cat: 'web-dev', catName: 'Web Development',
-            confidence: 82, tier: 'Advanced • Relational Data & Schema Modeling',
-            desc: 'Relational database architecture, PostgreSQL, Supabase integration, indexing, complex analytical queries, and schema migration.',
-            projects: ['Health-Mind-AI DB', 'Mastermine Analytics']
-        },
-        'su': {
-            num: '25', symbol: 'Su', name: 'Supabase', cat: 'tool', catName: 'Tool',
-            confidence: 80, tier: 'Proficient • Cloud Database & BaaS Architecture',
-            desc: 'Open-source Firebase alternative leveraging hosted PostgreSQL, real-time database subscriptions, Row-Level Security (RLS), and secure cloud storage.',
-            projects: ['Health-Mind-AI Cloud DB', 'Realtime Sync Pipelines', 'Auth & Storage']
-        },
-        'un': {
-            num: '26', symbol: 'Un', name: 'Unity & C#', cat: 'game-dev', catName: 'Game Development',
-            confidence: 60, tier: 'Novice • Gameplay Architecture & Systems',
-            desc: 'Component-based architecture, physics simulation, custom character controllers, Coroutines, and interactive UI systems in Unity with C#.',
-            projects: ['3D Gameplay Prototypes', 'Physics Simulators', 'Interactive Mechanics']
-        },
-        'ue': {
-            num: '27', symbol: 'Ue', name: 'Unreal Engine', cat: 'game-dev', catName: 'Game Development',
-            confidence: 40, tier: 'Novice • High-Fidelity Graphics & Blueprints',
-            desc: 'Unreal Engine 5 development utilizing C++ gameplay classes, visual Blueprint scripting, Niagara VFX, and Lumen lighting systems.',
-            projects: ['Real-time Environments', 'Visual Scripting Systems']
-        },
-        'rg': {
-            num: '28', symbol: 'Rg', name: 'Vector RAG', cat: 'nlp-llm', catName: 'NLP & LLMs',
-            confidence: 75, tier: 'Proficient • Retrieval-Augmented Generation',
-            desc: 'Retrieval-Augmented Generation architectures with dense embeddings, semantic reranking, and citation synthesis.',
-            projects: ['Health-Mind-AI Knowledge Core', 'AI Portfolio Assistant']
-        }
+        '3d': { confidence: 58 },
+        'ar': { confidence: 93 },
+        'cp': { confidence: 97 },
+        'cd': { confidence: 78 },
+        'cv': { confidence: 93 },
+        'ed': { confidence: 68 },
+        'xa': { confidence: 87 },
+        'fa': { confidence: 94 },
+        'ga': { confidence: 82 },
+        'gt': { confidence: 85 },
+        'gc': { confidence: 80 },
+        'gl': { confidence: 83 },
+        'hc': { confidence: 89 },
+        'lc': { confidence: 64 },
+        'nx': { confidence: 72 },
+        'nl': { confidence: 82 },
+        'py': { confidence: 96 },
+        'pt': { confidence: 86 },
+        'rm': { confidence: 73 },
+        'rc': { confidence: 70 },
+        'ro': { confidence: 72 },
+        'sk': { confidence: 85 },
+        'sb': { confidence: 64 },
+        'db': { confidence: 82 },
+        'su': { confidence: 80 },
+        'un': { confidence: 60 },
+        'ue': { confidence: 40 },
+        'rg': { confidence: 75 }
     };
 
-    const inspSymbol = document.getElementById('inspSymbol');
-    const inspNum = document.getElementById('inspNum');
-    const inspCategory = document.getElementById('inspCategory');
-    const inspName = document.getElementById('inspName');
-    const inspDesc = document.getElementById('inspDesc');
-    const inspConfidenceVal = document.getElementById('inspConfidenceVal');
-    const inspConfidenceBar = document.getElementById('inspConfidenceBar');
-    const inspTier = document.getElementById('inspTier');
-    const inspProjects = document.getElementById('inspProjects');
-
-    let currentSelectedId = '3d';
-
-    function updateInspector(id) {
-        const data = periodicStackData[id];
-        if (!data) return;
-
-        if (inspSymbol) {
-            inspSymbol.textContent = data.symbol;
-            inspSymbol.className = 'inspector-symbol-badge';
-        }
-        if (inspNum) inspNum.textContent = 'Atomic No. ' + data.num;
-        if (inspCategory) {
-            inspCategory.textContent = data.catName;
-            inspCategory.className = 'inspector-category-pill';
-        }
-        if (inspName) inspName.textContent = data.name;
-        if (inspDesc) inspDesc.textContent = data.desc;
-        if (inspConfidenceVal) inspConfidenceVal.textContent = data.confidence + '%';
-        if (inspConfidenceBar) {
-            inspConfidenceBar.style.width = data.confidence + '%';
-            inspConfidenceBar.className = 'confidence-bar-fill';
-        }
-        if (inspTier) inspTier.textContent = data.tier;
-        if (inspProjects) {
-            inspProjects.textContent = data.projects.join(', ');
-        }
-    }
-
-    function selectTile(tile) {
-        tiles.forEach(t => t.classList.remove('selected'));
-        tile.classList.add('selected');
-        currentSelectedId = tile.dataset.id;
-        updateInspector(currentSelectedId);
-    }
-
+    // Set micro-meter CSS variables for all tiles
     tiles.forEach(tile => {
-        tile.addEventListener('click', () => {
-            selectTile(tile);
-        });
+        const id = tile.dataset.id;
+        const d = periodicStackData[id];
+        if (d) {
+            tile.style.setProperty('--tile-pct', d.confidence + '%');
+            tile.style.setProperty('--tile-conf', (d.confidence / 100).toFixed(2));
+        }
+    });
 
-        tile.addEventListener('mouseenter', () => {
-            updateInspector(tile.dataset.id);
+    // Diagonal wave reveal on grid entry
+    const grid = document.getElementById('periodicGrid');
+    if (grid && typeof IntersectionObserver === 'function') {
+        const gridObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    tiles.forEach((tile, index) => {
+                        const row = Math.floor(index / 7);
+                        const col = index % 7;
+                        tile.style.setProperty('--wave-delay', `${(row * 0.045 + col * 0.035).toFixed(3)}s`);
+                        tile.classList.add('tile-entered');
+                    });
+                    gridObserver.disconnect();
+                }
+            });
+        }, { threshold: 0.15 });
+        gridObserver.observe(grid);
+    } else {
+        tiles.forEach((tile, index) => {
+            const row = Math.floor(index / 7);
+            const col = index % 7;
+            tile.style.setProperty('--wave-delay', `${(row * 0.045 + col * 0.035).toFixed(3)}s`);
+            tile.classList.add('tile-entered');
         });
+    }
 
-        tile.addEventListener('mouseleave', () => {
-            updateInspector(currentSelectedId);
+    // 3D cursor-relative keycap tilt & click toggle selection
+    tiles.forEach(tile => {
+        if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+            tile.addEventListener('mousemove', (e) => {
+                const rect = tile.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const rx = ((y - rect.height / 2) / (rect.height / 2)) * -8;
+                const ry = ((x - rect.width / 2) / (rect.width / 2)) * 8;
+                tile.style.setProperty('--tile-rx', `${rx.toFixed(2)}deg`);
+                tile.style.setProperty('--tile-ry', `${ry.toFixed(2)}deg`);
+            });
+            tile.addEventListener('mouseleave', () => {
+                tile.style.setProperty('--tile-rx', '0deg');
+                tile.style.setProperty('--tile-ry', '0deg');
+            });
+        }
+
+        tile.addEventListener('click', function () {
+            this.classList.toggle('selected');
         });
     });
 
+    // Category Filter Bar Actions
     filterBtns.forEach(btn => {
         btn.addEventListener('click', function () {
             filterBtns.forEach(b => {
@@ -648,14 +580,16 @@ function initPeriodicStack() {
             this.setAttribute('aria-selected', 'true');
 
             const filterCat = this.dataset.stackFilter;
-            let firstVisibleTile = null;
 
             tiles.forEach(tile => {
                 const tileCat = tile.dataset.category;
                 if (filterCat === 'all' || tileCat === filterCat) {
                     tile.classList.remove('filtered-out');
                     tile.classList.add('visible');
-                    if (!firstVisibleTile) firstVisibleTile = tile;
+                    tile.classList.remove('tile-pulse');
+                    void tile.offsetWidth; // force reflow
+                    tile.classList.add('tile-pulse');
+                    setTimeout(() => tile.classList.remove('tile-pulse'), 600);
                 } else {
                     tile.classList.add('filtered-out');
                     tile.classList.remove('visible');
@@ -674,21 +608,8 @@ function initPeriodicStack() {
                     box.classList.add('filtered-out');
                 }
             });
-
-            // If current tile is hidden under filter, switch selection to first visible tile
-            const currentTile = document.querySelector(`.periodic-tile[data-id="${currentSelectedId}"]`);
-            if (!currentTile || currentTile.classList.contains('filtered-out')) {
-                if (firstVisibleTile) {
-                    selectTile(firstVisibleTile);
-                }
-            } else {
-                updateInspector(currentSelectedId);
-            }
         });
     });
-
-    // Initial load state
-    updateInspector('3d');
 }
 
 /* ─────────────────────────────────────────
@@ -698,6 +619,12 @@ function initProjectFilter() {
     const filterBtns = document.querySelectorAll('.filter-list .filter-btn');
     const projectItems = document.querySelectorAll('.project-grid .project-item-no-img');
     if (!filterBtns.length || !projectItems.length) return;
+
+    const projectsSection = document.getElementById('projects');
+    const tier1Header = document.querySelector('.project-tier-header:not(.tier-2-header)');
+    const tier1Grid = document.getElementById('featured-projects');
+    const tier2Header = document.querySelector('.project-tier-header.tier-2-header');
+    const tier2Grid = document.getElementById('compact-projects');
 
     filterBtns.forEach(btn => {
         btn.addEventListener('click', function () {
@@ -709,14 +636,104 @@ function initProjectFilter() {
             this.setAttribute('aria-pressed', 'true');
 
             const filterValue = this.dataset.filter;
+            if (projectsSection) {
+                projectsSection.classList.toggle('is-filtered', filterValue !== 'all');
+            }
+
+            let tier1Count = 0;
+            let tier2Count = 0;
+
+            const toExit = [];
+            const toEnter = [];
+
             projectItems.forEach(item => {
-                const itemCategories = (item.dataset.category || '').split(/\s+/);
-                if (filterValue === 'all' || itemCategories.includes(filterValue)) {
-                    item.style.display = 'flex';
-                    setTimeout(() => item.classList.remove('hidden'), 0);
+                const itemCategories = (item.dataset.category || '').toLowerCase().split(/\s+/).filter(Boolean);
+                const matches = filterValue === 'all' || itemCategories.includes(filterValue);
+                if (matches) {
+                    toEnter.push(item);
+                    if (tier1Grid && tier1Grid.contains(item)) tier1Count++;
+                    if (tier2Grid && tier2Grid.contains(item)) tier2Count++;
                 } else {
+                    toExit.push(item);
+                }
+            });
+
+            // Stage 1: Add .filter-exiting to non-matching cards
+            toExit.forEach(item => {
+                item.classList.remove('filter-entering');
+                item.classList.add('filter-exiting');
+            });
+
+            // Stage 2: After 200ms, hide exiting cards and spring in matching cards
+            setTimeout(() => {
+                toExit.forEach(item => {
                     item.classList.add('hidden');
-                    setTimeout(() => { item.style.display = 'none'; }, 300);
+                    item.classList.remove('filter-exiting');
+                    item.style.display = 'none';
+                });
+
+                toEnter.forEach((item, index) => {
+                    item.style.display = 'flex';
+                    item.classList.remove('hidden');
+                    item.classList.remove('filter-exiting');
+                    item.classList.remove('filter-entering');
+                    setTimeout(() => {
+                        item.classList.add('filter-entering');
+                    }, index * 50);
+                });
+
+                // Cleanly toggle Tier headers and grids so empty tier containers are hidden
+                if (tier1Header) {
+                    tier1Header.style.display = (filterValue === 'all' || tier1Count > 0) ? '' : 'none';
+                }
+                if (tier1Grid) {
+                    tier1Grid.style.display = (filterValue === 'all' || tier1Count > 0) ? 'grid' : 'none';
+                }
+
+                if (tier2Header) {
+                    tier2Header.style.display = (filterValue === 'all' || tier2Count > 0) ? '' : 'none';
+                }
+                if (tier2Grid) {
+                    tier2Grid.style.display = (filterValue === 'all' || tier2Count > 0) ? 'grid' : 'none';
+                }
+            }, 200);
+        });
+    });
+}
+
+/* ─────────────────────────────────────────
+   BENTO GRID MOUSE-PROXIMITY BORDER GLOW
+───────────────────────────────────────── */
+function initBentoGlow() {
+    const cards = document.querySelectorAll('.featured-projects-grid .project-item-no-img, .compact-projects-grid .project-item-no-img');
+    if (!cards.length) return;
+
+    cards.forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            card.style.setProperty('--mouse-x', `${x}px`);
+            card.style.setProperty('--mouse-y', `${y}px`);
+        });
+
+        card.addEventListener('mouseleave', () => {
+            card.style.setProperty('--mouse-x', '-500px');
+            card.style.setProperty('--mouse-y', '-500px');
+        });
+    });
+
+    const grids = document.querySelectorAll('.featured-projects-grid, .compact-projects-grid');
+    grids.forEach(grid => {
+        grid.addEventListener('mousemove', (e) => {
+            const gridCards = grid.querySelectorAll('.project-item-no-img');
+            gridCards.forEach(card => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                if (x >= -140 && x <= rect.width + 140 && y >= -140 && y <= rect.height + 140) {
+                    card.style.setProperty('--mouse-x', `${x}px`);
+                    card.style.setProperty('--mouse-y', `${y}px`);
                 }
             });
         });
@@ -876,7 +893,7 @@ function fetchGitHubStats() {
 }
 
 /* ─────────────────────────────────────────
-   AI CANVAS BACKGROUND
+   AI CANVAS BACKGROUND — ARCHITECTURAL COORDINATE GRID & NEURAL CONNECTOME
 ───────────────────────────────────────── */
 function initAIBg() {
     const canvas = document.getElementById('ai-bg');
@@ -884,185 +901,303 @@ function initAIBg() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let width, height, rafId, lastDraw = 0;
+    let width = 0, height = 0, dpr = 1, rafId = null;
+    let smoothMouse = { x: window.innerWidth * 0.5, y: window.innerHeight * 0.35 };
+    let targetMouse = { x: window.innerWidth * 0.5, y: window.innerHeight * 0.35 };
+    let mouseActive = false;
+
+    // Background Mode State: 'grid' (Architectural Coordinate Grid) or 'connectome' (Neural Connectome Mesh)
+    let fxMode = localStorage.getItem('portfolio_bg_fx') || 'grid';
+    let gridAlpha = fxMode === 'grid' ? 1 : 0;
+    let targetGridAlpha = fxMode === 'grid' ? 1 : 0;
+
+    // Interactive radar click waves
+    const radarWaves = [];
+
+    // Neural Connectome Nodes
     const isMobile = window.innerWidth < 768;
-    const FRAME_INTERVAL = isMobile ? (1000 / 30) : (1000 / 60); // 30fps mobile, 60fps desktop for optimal performance
+    const CONNECTOME_NODE_COUNT = isMobile ? 36 : 64;
+    const connectomeNodes = [];
 
-    const fontSize = isMobile ? 12 : 16;
-    let columns = [];
-    let mousePos = { x: -9999, y: -9999 };
-    let mouseMoveTimeout;
-
-    // Matrix symbols (strictly binary 0 and 1)
-    const chars = ['0', '1'];
-
-    // Glitch ripples from click triggers
-    const glitches = [];
-
-    function resize() {
-        width = window.innerWidth;
-        height = window.innerHeight;
-        canvas.width = width;
-        canvas.height = height;
-
-        // Reduce density of columns to dramatically lower draw calls
-        const colSpacing = fontSize * (isMobile ? 2.8 : 1.8);
-        const numCols = Math.min(isMobile ? 25 : 60, Math.ceil(width / colSpacing));
-        const oldCols = [...columns];
-        columns = [];
-
-        for (let i = 0; i < numCols; i++) {
-            if (oldCols[i]) {
-                columns.push(oldCols[i]);
-            } else {
-                const col = {
-                    x: i * colSpacing,
-                    y: Math.random() * -height - 100,
-                    speed: 1.8 + Math.random() * 2.8,
-                    chars: []
-                };
-
-                // Shorter trail lengths for significantly better performance
-                const length = isMobile ? (6 + Math.floor(Math.random() * 8)) : (8 + Math.floor(Math.random() * 12));
-                for (let j = 0; j < length; j++) {
-                    col.chars.push({
-                        val: chars[Math.floor(Math.random() * chars.length)]
-                    });
-                }
-                columns.push(col);
-            }
+    function initConnectomeNodes() {
+        connectomeNodes.length = 0;
+        for (let i = 0; i < CONNECTOME_NODE_COUNT; i++) {
+            connectomeNodes.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                vx: (Math.random() - 0.5) * 0.35,
+                vy: (Math.random() - 0.5) * 0.35,
+                radius: 1.4 + Math.random() * 1.4
+            });
         }
     }
 
-    function draw() {
-        const now = Date.now();
-        if (now - lastDraw < FRAME_INTERVAL) { rafId = requestAnimationFrame(draw); return; }
-        lastDraw = now;
+    function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        // Clear canvas with opacity for trailing fade effect
-        ctx.fillStyle = 'rgba(10, 10, 13, 0.22)';
+        if (!connectomeNodes.length) {
+            initConnectomeNodes();
+        }
+    }
+
+    // Track cursor with smooth lerping
+    window.addEventListener('mousemove', (e) => {
+        targetMouse.x = e.clientX;
+        targetMouse.y = e.clientY;
+        mouseActive = true;
+    }, { passive: true });
+
+    window.addEventListener('touchmove', (e) => {
+        if (e.touches && e.touches[0]) {
+            targetMouse.x = e.touches[0].clientX;
+            targetMouse.y = e.touches[0].clientY;
+            mouseActive = true;
+        }
+    }, { passive: true });
+
+    // Click produces an architectural radar wave
+    window.addEventListener('click', (e) => {
+        const assistantPanel = document.getElementById('assistantPanel');
+        if (assistantPanel && assistantPanel.contains(e.target)) return;
+        if (e.target.closest && (e.target.closest('button') || e.target.closest('a'))) return;
+
+        radarWaves.push({
+            x: e.clientX,
+            y: e.clientY,
+            radius: 8,
+            maxRadius: Math.min(width, height) * 0.45,
+            speed: 5.5,
+            alpha: 1.0
+        });
+    }, { passive: true });
+
+    function draw() {
+        // Smooth mouse lerp
+        smoothMouse.x += (targetMouse.x - smoothMouse.x) * 0.08;
+        smoothMouse.y += (targetMouse.y - smoothMouse.y) * 0.08;
+
+        // Clear canvas
+        ctx.clearRect(0, 0, width, height);
+
+        // ══════════════════════════════════════════════════════════
+        // 1. ARCHITECTURAL 2D COORDINATE GRID (LAYER 1: SUBTLE TECHNICAL FOUNDATION)
+        // ══════════════════════════════════════════════════════════
+        // Smooth mouse-tracking spotlight glow
+        const spotGrad = ctx.createRadialGradient(smoothMouse.x, smoothMouse.y, 0, smoothMouse.x, smoothMouse.y, 380);
+        spotGrad.addColorStop(0, 'rgba(249, 115, 22, 0.05)');
+        spotGrad.addColorStop(1, 'transparent');
+        ctx.fillStyle = spotGrad;
         ctx.fillRect(0, 0, width, height);
 
-        ctx.font = `600 ${fontSize}px monospace`;
-        ctx.textAlign = 'center';
+        const gridSpacing = 28;
+        const majorGridSpacing = 140;
 
-        // 1. Process click glitches
-        const glitchCount = glitches.length;
-        for (let gIndex = glitchCount - 1; gIndex >= 0; gIndex--) {
-            const gl = glitches[gIndex];
-            gl.radius += gl.speed;
-            gl.alpha *= 0.94;
-            if (gl.alpha < 0.02) {
-                glitches.splice(gIndex, 1);
+        // Micro-grid lines (28px hair-lines)
+        ctx.beginPath();
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.022)';
+        ctx.lineWidth = 1;
+
+        for (let x = 0; x <= width; x += gridSpacing) {
+            if (x % majorGridSpacing === 0) continue;
+            ctx.moveTo(x + 0.5, 0);
+            ctx.lineTo(x + 0.5, height);
+        }
+        for (let y = 0; y <= height; y += gridSpacing) {
+            if (y % majorGridSpacing === 0) continue;
+            ctx.moveTo(0, y + 0.5);
+            ctx.lineTo(width, y + 0.5);
+        }
+        ctx.stroke();
+
+        // Major architectural grid lines (140px intervals)
+        ctx.beginPath();
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.045)';
+        ctx.lineWidth = 1;
+        for (let x = 0; x <= width; x += majorGridSpacing) {
+            ctx.moveTo(x + 0.5, 0);
+            ctx.lineTo(x + 0.5, height);
+        }
+        for (let y = 0; y <= height; y += majorGridSpacing) {
+            ctx.moveTo(0, y + 0.5);
+            ctx.lineTo(width, y + 0.5);
+        }
+        ctx.stroke();
+
+        // Crosshair Intersections at major grid intersections
+        const crossArm = 4;
+        for (let x = 0; x <= width; x += majorGridSpacing) {
+            for (let y = 0; y <= height; y += majorGridSpacing) {
+                const dx = x - smoothMouse.x;
+                const dy = y - smoothMouse.y;
+                const dist = Math.hypot(dx, dy);
+
+                ctx.beginPath();
+                if (dist < 320) {
+                    const spotIntensity = (1.0 - dist / 320);
+                    ctx.strokeStyle = `rgba(249, 115, 22, ${0.12 + spotIntensity * 0.45})`;
+                    ctx.lineWidth = 1.2;
+                } else {
+                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.07)';
+                    ctx.lineWidth = 1;
+                }
+
+                ctx.moveTo(x - crossArm + 0.5, y + 0.5);
+                ctx.lineTo(x + crossArm + 0.5, y + 0.5);
+                ctx.moveTo(x + 0.5, y - crossArm + 0.5);
+                ctx.lineTo(x + 0.5, y + crossArm + 0.5);
+                ctx.stroke();
             }
         }
 
-        // 2. Draw falling columns
-        const colCount = columns.length;
-        for (let c = 0; c < colCount; c++) {
-            const col = columns[c];
-            const distToMouse = Math.abs(col.x - mousePos.x);
-            const isNearMouse = mousePos.x > -9000 && distToMouse < 90;
-            const mouseFactor = isNearMouse ? (1 - distToMouse / 90) : 0;
+        // ══════════════════════════════════════════════════════════
+        // 2. NEURAL CONNECTOME MESH (LAYER 2: FLOATING DYNAMIC GRAPH)
+        // ══════════════════════════════════════════════════════════
+        const maxConnDist = 135;
 
-            const speed = col.speed * (1.0 + mouseFactor * 1.6);
-            col.y += speed;
+        // Update & draw nodes
+        for (let i = 0; i < connectomeNodes.length; i++) {
+            const n = connectomeNodes[i];
+            n.x += n.vx;
+            n.y += n.vy;
 
-            // Reset column when it goes off screen
-            if (col.y > height + 150) {
-                col.y = Math.random() * -180;
-                col.speed = 1.8 + Math.random() * 2.8;
+            // Bounce or wrap gracefully
+            if (n.x < -20) n.x = width + 20;
+            else if (n.x > width + 20) n.x = -20;
+            if (n.y < -20) n.y = height + 20;
+            else if (n.y > height + 20) n.y = -20;
+
+            // Cursor influence
+            const mdx = smoothMouse.x - n.x;
+            const mdy = smoothMouse.y - n.y;
+            const mDist = Math.hypot(mdx, mdy);
+            if (mDist < 160 && mDist > 0) {
+                const pushFactor = (1.0 - mDist / 160) * 0.35;
+                n.x -= (mdx / mDist) * pushFactor;
+                n.y -= (mdy / mDist) * pushFactor;
             }
+        }
 
-            // Sporadically change column characters for active flickering
-            const charCount = col.chars.length;
-            for (let i = 0; i < charCount; i++) {
-                if (Math.random() < 0.04) {
-                    col.chars[i].val = chars[Math.floor(Math.random() * chars.length)];
-                }
-            }
+        // Draw synaptic hairlines
+        for (let i = 0; i < connectomeNodes.length; i++) {
+            const n1 = connectomeNodes[i];
+            for (let j = i + 1; j < connectomeNodes.length; j++) {
+                const n2 = connectomeNodes[j];
+                const dx = n1.x - n2.x;
+                const dy = n1.y - n2.y;
+                const dist = Math.hypot(dx, dy);
 
-            for (let i = 0; i < charCount; i++) {
-                const charY = col.y - (i * fontSize * 1.15);
-                if (charY < -20 || charY > height + 20) continue;
+                if (dist < maxConnDist) {
+                    const edgeAlpha = (1.0 - dist / maxConnDist) * 0.22;
+                    const midX = (n1.x + n2.x) * 0.5;
+                    const midY = (n1.y + n2.y) * 0.5;
+                    const distToMouse = Math.hypot(midX - smoothMouse.x, midY - smoothMouse.y);
 
-                // Base opacity based on how far back from the head the character is
-                let opacity = (1.0 - (i / charCount)) * 0.45;
+                    ctx.beginPath();
+                    ctx.moveTo(n1.x, n1.y);
+                    ctx.lineTo(n2.x, n2.y);
+                    ctx.lineWidth = 1;
 
-                // Amplify opacity if near mouse hover
-                opacity += mouseFactor * 0.45;
-
-                // Amplify/Glitch opacity if inside click glitch ripple
-                if (glitches.length > 0) {
-                    for (let g = 0; g < glitches.length; g++) {
-                        const gl = glitches[g];
-                        const dx = col.x - gl.x;
-                        const dy = charY - gl.y;
-                        const dist = Math.hypot(dx, dy);
-                        const diff = Math.abs(dist - gl.radius);
-                        if (diff < 60) {
-                            opacity += (1.0 - diff / 60) * gl.alpha * 0.75;
-                            if (Math.random() < 0.25) {
-                                col.chars[i].val = Math.random() > 0.5 ? '1' : '0';
-                            }
-                        }
+                    if (distToMouse < 220) {
+                        const boost = (1.0 - distToMouse / 220);
+                        ctx.strokeStyle = `rgba(249, 115, 22, ${edgeAlpha + boost * 0.42})`;
+                    } else {
+                        ctx.strokeStyle = `rgba(148, 163, 184, ${edgeAlpha})`;
                     }
+                    ctx.stroke();
                 }
-
-                opacity = Math.max(0.04, Math.min(1.0, opacity));
-
-                // Pre-calculated color interpolation steps to save layout/math updates in loop
-                let charColor;
-                if (i === 0) {
-                    charColor = `rgba(255, 94, 54, ${opacity})`; // Orange head
-                } else if (i === 1) {
-                    charColor = `rgba(216, 93, 118, ${opacity})`; // Orange-violet transition
-                } else if (i === 2) {
-                    charColor = `rgba(177, 93, 182, ${opacity})`; // Violet-orange transition
-                } else {
-                    charColor = `rgba(139, 92, 246, ${opacity * 0.52})`; // Violet trail
-                }
-
-                ctx.fillStyle = charColor;
-                ctx.fillText(col.chars[i].val, col.x, charY);
             }
+        }
+
+        // Draw synaptic nodes
+        for (let i = 0; i < connectomeNodes.length; i++) {
+            const n = connectomeNodes[i];
+            const distToMouse = Math.hypot(n.x - smoothMouse.x, n.y - smoothMouse.y);
+            const isNear = distToMouse < 200;
+
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, isNear ? n.radius * 1.3 : n.radius, 0, Math.PI * 2);
+            if (isNear) {
+                ctx.fillStyle = 'rgba(249, 115, 22, 0.88)';
+                ctx.shadowColor = '#F97316';
+                ctx.shadowBlur = 8;
+            } else {
+                ctx.fillStyle = 'rgba(248, 250, 252, 0.38)';
+                ctx.shadowBlur = 0;
+            }
+            ctx.fill();
+            ctx.shadowBlur = 0;
+        }
+
+        // ══════════════════════════════════════════════════════════
+        // 3. SMOOTH CURSOR-TRACKING RADIAL SPOTLIGHT (650px radius, rgba(249, 115, 22, 0.07))
+        // ══════════════════════════════════════════════════════════
+        if (mouseActive || smoothMouse.x > 0) {
+            const spotlight = ctx.createRadialGradient(smoothMouse.x, smoothMouse.y, 0, smoothMouse.x, smoothMouse.y, 650);
+            spotlight.addColorStop(0, 'rgba(249, 115, 22, 0.07)');
+            spotlight.addColorStop(0.35, 'rgba(249, 115, 22, 0.035)');
+            spotlight.addColorStop(0.7, 'rgba(249, 115, 22, 0.01)');
+            spotlight.addColorStop(1, 'rgba(249, 115, 22, 0)');
+
+            ctx.fillStyle = spotlight;
+            ctx.fillRect(0, 0, width, height);
+        }
+
+        // ══════════════════════════════════════════════════════════
+        // 4. ARCHITECTURAL RADAR EXPANSION WAVES (ON CLICK)
+        // ══════════════════════════════════════════════════════════
+        for (let i = radarWaves.length - 1; i >= 0; i--) {
+            const wave = radarWaves[i];
+            wave.radius += wave.speed;
+            wave.alpha *= 0.96;
+
+            if (wave.alpha < 0.015 || wave.radius > wave.maxRadius) {
+                radarWaves.splice(i, 1);
+                continue;
+            }
+
+            ctx.beginPath();
+            ctx.arc(wave.x, wave.y, wave.radius, 0, Math.PI * 2);
+            ctx.strokeStyle = `rgba(249, 115, 22, ${wave.alpha * 0.35})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+
+            // Calibrated reticle ticks at cardinal points of wave
+            const tickLen = 6;
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(249, 115, 22, ${wave.alpha * 0.5})`;
+            ctx.moveTo(wave.x, wave.y - wave.radius - tickLen);
+            ctx.lineTo(wave.x, wave.y - wave.radius + tickLen);
+            ctx.moveTo(wave.x, wave.y + wave.radius - tickLen);
+            ctx.lineTo(wave.x, wave.y + wave.radius + tickLen);
+            ctx.moveTo(wave.x - wave.radius - tickLen, wave.y);
+            ctx.lineTo(wave.x - wave.radius + tickLen, wave.y);
+            ctx.moveTo(wave.x + wave.radius - tickLen, wave.y);
+            ctx.lineTo(wave.x + wave.radius + tickLen, wave.y);
+            ctx.stroke();
         }
 
         rafId = requestAnimationFrame(draw);
     }
 
-    // Trigger digital glitch ripple
-    window.addEventListener('click', (e) => {
-        const assistantPanel = document.getElementById('assistantPanel');
-        if (assistantPanel && assistantPanel.contains(e.target)) return;
-
-        glitches.push({
-            x: e.clientX,
-            y: e.clientY,
-            radius: 0,
-            speed: 13.0,
-            alpha: 1.0
-        });
-    }, { passive: true });
-
     resize();
     rafId = requestAnimationFrame(draw);
 
     document.addEventListener('visibilitychange', () => {
-        if (document.hidden) { if (rafId) { cancelAnimationFrame(rafId); rafId = null; } }
-        else if (!rafId) { rafId = requestAnimationFrame(draw); }
+        if (document.hidden) {
+            if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        } else if (!rafId) {
+            rafId = requestAnimationFrame(draw);
+        }
     });
 
     window.addEventListener('resize', resize, { passive: true });
-
-    window.addEventListener('mousemove', (e) => {
-        if (mouseMoveTimeout) return;
-        mouseMoveTimeout = setTimeout(() => {
-            mousePos.x = e.clientX;
-            mousePos.y = e.clientY;
-            mouseMoveTimeout = null;
-        }, 16);
-    }, { passive: true });
 }
 
 /* -----------------------------------------------------------------------------------------------------------------------
@@ -1074,6 +1209,7 @@ function initPortfolioAssistant() {
     const fabs = [fabPrimary, fabMobile].filter(Boolean);
     const panel = document.getElementById('assistantPanel');
     const closeBtn = document.getElementById('assistantCloseBtn');
+    const resetBtn = document.getElementById('assistantResetBtn');
     const backdrop = document.getElementById('assistantBackdrop');
     const form = document.getElementById('assistantForm');
     const input = document.getElementById('assistantInput');
@@ -1082,6 +1218,9 @@ function initPortfolioAssistant() {
     const promptBtns = document.querySelectorAll('.assistant-prompt');
 
     if (!fabs.length || !panel) return;
+
+    // Cache initial intro welcome message for reset functionality
+    const initialIntroHtml = messages ? messages.innerHTML : '';
 
     // Conversation history for context-aware replies
     const conversationHistory = [];
@@ -1109,6 +1248,23 @@ function initPortfolioAssistant() {
         if (window.globalLenis) window.globalLenis.start();
     };
 
+    function scrollToSection(sectionId, closeOnMobile = true) {
+        const target = document.getElementById(sectionId);
+        if (!target) return;
+        if (closeOnMobile && window.innerWidth <= 768) {
+            closePanel();
+        }
+        setTimeout(() => {
+            const navOffset = window.innerWidth < 768 ? 74 : 94;
+            const top = target.getBoundingClientRect().top + window.scrollY - navOffset;
+            if (window.globalLenis) {
+                window.globalLenis.scrollTo(top);
+            } else {
+                window.scrollTo({ top, behavior: 'smooth' });
+            }
+        }, (closeOnMobile && window.innerWidth <= 768) ? 320 : 50);
+    }
+
     fabs.forEach(f => f.addEventListener('click', () => {
         const isOpen = panel.getAttribute('aria-hidden') === 'false';
         isOpen ? closePanel() : openPanel();
@@ -1127,6 +1283,40 @@ function initPortfolioAssistant() {
 
     closeBtn && closeBtn.addEventListener('click', closePanel);
     backdrop && backdrop.addEventListener('click', closePanel);
+
+    // Reset button: clear conversation history, restore initial welcome message, and reopen topics
+    if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+            conversationHistory.length = 0;
+            messageQueue.length = 0;
+            isProcessing = false;
+            if (typing) typing.setAttribute('hidden', '');
+            if (messages) {
+                messages.innerHTML = initialIntroHtml;
+            }
+            if (input) {
+                input.value = '';
+                input.dispatchEvent(new Event('input'));
+            }
+            if (promptsToggle) {
+                promptsToggle.setAttribute('aria-expanded', 'true');
+            }
+        });
+    }
+
+    // Delegated click handler on messages for internal section links (#about, #projects, etc.)
+    if (messages) {
+        messages.addEventListener('click', (e) => {
+            const anchor = e.target.closest('a');
+            if (anchor) {
+                const href = anchor.getAttribute('href');
+                if (href && href.startsWith('#')) {
+                    e.preventDefault();
+                    scrollToSection(href.slice(1));
+                }
+            }
+        });
+    }
 
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && panel.getAttribute('aria-hidden') === 'false') closePanel();
@@ -1163,6 +1353,11 @@ function initPortfolioAssistant() {
         if (input) {
             input.value = '';
             input.dispatchEvent(new Event('input'));
+        }
+
+        // Auto-collapse suggested topics to maximize chat space
+        if (promptsToggle && promptsToggle.getAttribute('aria-expanded') === 'true') {
+            promptsToggle.setAttribute('aria-expanded', 'false');
         }
 
         messageQueue.push(text);
@@ -1215,13 +1410,15 @@ function initPortfolioAssistant() {
         const body = document.createElement('div');
         body.className = 'assistant-message-body';
 
-        const p = document.createElement('p');
+        // Render marked HTML inside a block-level container for valid semantic layout
+        const contentDiv = document.createElement('div');
+        contentDiv.className = 'assistant-markdown-content';
         if (typeof marked !== 'undefined') {
-            p.innerHTML = marked.parse(text);
+            contentDiv.innerHTML = marked.parse(text);
         } else {
-            p.textContent = text;
+            contentDiv.textContent = text;
         }
-        body.appendChild(p);
+        body.appendChild(contentDiv);
 
         // Add follow-up suggestion chips after bot messages
         if (role === 'bot' && followUps.length > 0) {
@@ -1236,6 +1433,16 @@ function initPortfolioAssistant() {
                     submitMessage(fu);
                     chipsWrap.style.opacity = '0';
                     setTimeout(function () { chipsWrap.remove(); }, 300);
+
+                    // Check if follow-up action references an in-page section
+                    const lower = fu.toLowerCase();
+                    if (lower.includes('contact')) scrollToSection('contact', false);
+                    else if (lower.includes('project')) scrollToSection('projects', false);
+                    else if (lower.includes('experience')) scrollToSection('experience', false);
+                    else if (lower.includes('skill') || lower.includes('stack')) scrollToSection('my-stack', false);
+                    else if (lower.includes('publication') || lower.includes('ieee') || lower.includes('cert')) scrollToSection('certifications', false);
+                    else if (lower.includes('education')) scrollToSection('education', false);
+                    else if (lower.includes('about')) scrollToSection('about', false);
                 });
                 chipsWrap.appendChild(chip);
             });
@@ -1695,23 +1902,46 @@ function initExperienceExpandables() {
     expandBtns.forEach(btn => {
         btn.addEventListener('click', () => {
             const panel = btn.nextElementSibling;
+            if (!panel) return;
             const isExpanded = btn.getAttribute('aria-expanded') === 'true';
             const shouldExpand = !isExpanded;
 
-            // Toggle current
-            btn.setAttribute('aria-expanded', shouldExpand);
-            panel.classList.toggle('expanded', shouldExpand);
-
-            if (shouldExpand) {
-                panel.style.maxHeight = `${panel.scrollHeight + 24}px`;
-            } else {
-                panel.style.maxHeight = '0px';
-            }
-
-            // Update button text
+            btn.setAttribute('aria-expanded', String(shouldExpand));
             const span = btn.querySelector('span');
             if (span) {
-                span.textContent = isExpanded ? 'Show Details' : 'Hide Details';
+                span.textContent = shouldExpand ? 'Hide Details' : 'Show Details';
+            }
+
+            if (shouldExpand) {
+                panel.classList.add('expanded');
+                panel.style.overflow = 'hidden';
+                panel.style.maxHeight = 'none';
+                const targetH = panel.scrollHeight;
+                panel.style.maxHeight = '0px';
+                panel.offsetHeight; // Force reflow
+                panel.style.maxHeight = `${targetH + 40}px`;
+
+                const onExpandEnd = (e) => {
+                    if (e.target !== panel) return;
+                    panel.removeEventListener('transitionend', onExpandEnd);
+                    if (panel.classList.contains('expanded')) {
+                        panel.style.maxHeight = 'none';
+                        panel.style.overflow = 'visible';
+                    }
+                };
+                panel.addEventListener('transitionend', onExpandEnd);
+                setTimeout(() => {
+                    if (panel.classList.contains('expanded') && panel.style.maxHeight !== 'none') {
+                        panel.style.maxHeight = 'none';
+                        panel.style.overflow = 'visible';
+                    }
+                }, 450);
+            } else {
+                panel.classList.remove('expanded');
+                panel.style.overflow = 'hidden';
+                panel.style.maxHeight = `${panel.scrollHeight}px`;
+                panel.offsetHeight; // Force reflow
+                panel.style.maxHeight = '0px';
             }
         });
     });
@@ -1721,16 +1951,164 @@ function initExperienceExpandables() {
    TEACHING PORTFOLIO ACCORDIONS
 ───────────────────────────────────────── */
 function initTeachingPortfolioAccordions() {
+    const viewMoreBtns = document.querySelectorAll('.semester-view-more-btn');
+    viewMoreBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const card = btn.closest('.teaching-semester-card');
+            const collapse = card ? card.querySelector('.semester-courses-collapse') : null;
+            if (!collapse) return;
+
+            const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+            const shouldExpand = !isExpanded;
+
+            btn.setAttribute('aria-expanded', String(shouldExpand));
+            btn.classList.toggle('expanded', shouldExpand);
+            const span = btn.querySelector('span');
+            if (span) {
+                span.textContent = shouldExpand ? 'View Less' : 'View More';
+            }
+
+            // Ensure parent panel does not clip during course animation
+            const parentPanel = btn.closest('.exp-details-panel');
+            if (parentPanel) {
+                parentPanel.style.maxHeight = 'none';
+                parentPanel.style.overflow = 'visible';
+            }
+
+            if (shouldExpand) {
+                collapse.classList.add('open');
+                collapse.style.overflow = 'hidden';
+                collapse.style.maxHeight = 'none';
+                const targetH = collapse.scrollHeight;
+                collapse.style.maxHeight = '0px';
+                collapse.offsetHeight; // Force reflow
+                collapse.style.maxHeight = `${targetH + 30}px`;
+
+                const onCollapseEnd = (e) => {
+                    if (e.target !== collapse) return;
+                    collapse.removeEventListener('transitionend', onCollapseEnd);
+                    if (collapse.classList.contains('open')) {
+                        collapse.style.maxHeight = 'none';
+                        collapse.style.overflow = 'visible';
+                    }
+                };
+                collapse.addEventListener('transitionend', onCollapseEnd);
+                setTimeout(() => {
+                    if (collapse.classList.contains('open') && collapse.style.maxHeight !== 'none') {
+                        collapse.style.maxHeight = 'none';
+                        collapse.style.overflow = 'visible';
+                    }
+                }, 400);
+            } else {
+                collapse.classList.remove('open');
+                collapse.style.overflow = 'hidden';
+                collapse.style.maxHeight = `${collapse.scrollHeight}px`;
+                collapse.offsetHeight; // Force reflow
+                collapse.style.maxHeight = '0px';
+            }
+        });
+    });
+
     const triggers = document.querySelectorAll('.teaching-accordion-trigger');
     triggers.forEach(trigger => {
         trigger.addEventListener('click', () => {
             const content = trigger.nextElementSibling;
+            if (!content) return;
             const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+            const shouldExpand = !isExpanded;
 
-            trigger.setAttribute('aria-expanded', !isExpanded);
-            content.classList.toggle('open', !isExpanded);
+            trigger.setAttribute('aria-expanded', String(shouldExpand));
+            content.classList.toggle('open', shouldExpand);
+
+            const parentPanel = trigger.closest('.exp-details-panel');
+            if (parentPanel) {
+                parentPanel.style.maxHeight = 'none';
+                parentPanel.style.overflow = 'visible';
+            }
+
+            if (shouldExpand) {
+                content.style.maxHeight = `${content.scrollHeight + 30}px`;
+            } else {
+                content.style.maxHeight = '0px';
+            }
         });
     });
+}
+
+/* ─────────────────────────────────────────
+   CIRCUIT TIMELINES SCROLL PROGRESS BEAM
+───────────────────────────────────────── */
+function initCircuitTimelines() {
+    const expSection = document.getElementById('experience');
+    const eduSection = document.getElementById('education');
+    if (!expSection && !eduSection) return;
+
+    let ticking = false;
+
+    const onScroll = () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+            const winH = window.innerHeight;
+            const triggerLine = winH * 0.68;
+
+            if (expSection) {
+                const rect = expSection.getBoundingClientRect();
+                const totalH = rect.height;
+                const progress = Math.min(Math.max((triggerLine - rect.top) / totalH, 0), 1);
+                const percent = Math.round(progress * 100);
+                const fillEl = document.getElementById('expCircuitFill');
+                const countEl = document.getElementById('exp-telemetry-val');
+                if (fillEl) fillEl.style.width = `${percent}%`;
+                if (countEl) {
+                    const step = Math.min(Math.floor(progress * 6) + 1, 6);
+                    countEl.textContent = `0${step} / 06`;
+                }
+                expSection.style.setProperty('--circuit-fill', `${percent}%`);
+
+                const expTimeline = expSection.querySelector('.exp-timeline');
+                if (expTimeline) {
+                    expTimeline.style.setProperty('--timeline-progress', `${percent}%`);
+                }
+                const expItems = expSection.querySelectorAll('.exp-item');
+                expItems.forEach(item => {
+                    const itemTop = item.getBoundingClientRect().top;
+                    item.classList.toggle('node-lit', itemTop <= triggerLine);
+                });
+            }
+
+            if (eduSection) {
+                const rect = eduSection.getBoundingClientRect();
+                const totalH = rect.height;
+                const progress = Math.min(Math.max((triggerLine - rect.top) / totalH, 0), 1);
+                const percent = Math.round(progress * 100);
+                const fillEl = document.getElementById('eduCircuitFill');
+                const countEl = document.getElementById('edu-telemetry-val');
+                if (fillEl) fillEl.style.width = `${percent}%`;
+                if (countEl) {
+                    const step = Math.min(Math.floor(progress * 4) + 1, 4);
+                    countEl.textContent = `0${step} / 04`;
+                }
+                eduSection.style.setProperty('--circuit-fill', `${percent}%`);
+
+                const eduTimeline = eduSection.querySelector('.edu-timeline');
+                if (eduTimeline) {
+                    eduTimeline.style.setProperty('--timeline-progress', `${percent}%`);
+                }
+                const eduItems = eduSection.querySelectorAll('.edu-item');
+                eduItems.forEach(item => {
+                    const itemTop = item.getBoundingClientRect().top;
+                    item.classList.toggle('node-lit', itemTop <= triggerLine);
+                });
+            }
+
+            ticking = false;
+        });
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
 }
 
 /* ─────────────────────────────────────────
@@ -1742,12 +2120,14 @@ function disableRightClickAndSelection() {
         e.preventDefault();
     }, false);
 
-    // Disable selectstart event to prevent text highlighting via drag
     document.addEventListener('selectstart', (e) => {
-        if (!e.target.closest('input, textarea, [contenteditable]')) {
-            e.preventDefault();
-        }
-    }, false);
+        if (e.target.closest('input, textarea, [contenteditable="true"], .pub-doi, .contact-section, .assistant-panel')) return;
+        e.preventDefault();
+    });
+    document.addEventListener('copy', (e) => {
+        if (e.target.closest('input, textarea, [contenteditable="true"], .pub-doi, .contact-section, .assistant-panel')) return;
+        e.preventDefault();
+    });
 }
 
 /* ─────────────────────────────────────────
@@ -1776,7 +2156,7 @@ function initLenis() {
    ───────────────────────────────────────── */
 function initMouseSpotlight() {
     document.addEventListener('mousemove', (e) => {
-        const cards = document.querySelectorAll('.project-item-no-img, .periodic-inspector-card, .about-highlight-card, .cert-card, .pub-feature, .course-card, .exp-body, .edu-body, .assistant-message-body');
+        const cards = document.querySelectorAll('.project-item-no-img, .about-highlight-card, .cert-card, .pub-feature, .course-card, .exp-body, .edu-body, .assistant-message-body');
         for (const card of cards) {
             const rect = card.getBoundingClientRect();
             const x = e.clientX - rect.left;
@@ -1793,6 +2173,8 @@ function initMouseSpotlight() {
 function initCurtainWipe() {
     const overlay = document.getElementById('curtainOverlay');
     if (!overlay) return;
+
+    window.addEventListener('pageshow', () => overlay.classList.remove('active'));
 
     // Remove active state on load to reveal page
     setTimeout(() => {
@@ -1813,20 +2195,3 @@ function initCurtainWipe() {
         });
     });
 }
-
-/* ─────────────────────────────────────────
-   PREVENT TEXT SELECTION & COPYING ON MOUSE CURSOR
-   ───────────────────────────────────────── */
-document.addEventListener('selectstart', function (e) {
-    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.isContentEditable)) {
-        return;
-    }
-    e.preventDefault();
-});
-
-document.addEventListener('copy', function (e) {
-    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.isContentEditable)) {
-        return;
-    }
-    e.preventDefault();
-});

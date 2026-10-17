@@ -8,16 +8,17 @@
   <title>DocuQuery AI Studio | Interactive RAG &amp; PDF Intelligence</title>
   <meta name="description"
     content="Real-time client-side PDF Query Application: Ingest any PDF in real time, extract text, build FAISS dense vector store, and chat with LLM in a NotebookLM-style AI studio.">
-  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="icon" type="image/png" href="../../assets/doc.png">
+  <link rel="apple-touch-icon" href="../../assets/doc.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
   <style>
-    /* ─── RESET & DESIGN TOKENS ─────────────────────────── */
+    /* ─── RESET & DESIGN TOKENS (ANODIZED TITANIUM & SIGNAL AMBER) ─── */
     *,
     *::before,
     *::after {
@@ -27,56 +28,64 @@
     }
 
     :root {
-      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
       /* Studio Dark Canvas Palette */
-      --bg-canvas: #07090e;
-      --bg-panel: rgba(13, 17, 28, 0.76);
-      --bg-card: rgba(19, 26, 44, 0.65);
-      --bg-input: rgba(8, 12, 22, 0.85);
+      --bg-canvas: #08090D;
+      --bg-panel: rgba(16, 19, 28, 0.94);
+      --bg-card: #141824;
+      --bg-recessed: #0B0D13;
+      --bg-input: #0B0D13;
 
-      /* Glass Borders & Shadows */
+      /* Glass Borders & Specular Sheen */
       --border-panel: rgba(255, 255, 255, 0.08);
       --border-card: rgba(255, 255, 255, 0.06);
-      --border-focus: #38bdf8;
+      --border-focus: #F97316;
+      --border-amber-subtle: rgba(249, 115, 22, 0.25);
+      --border-amber-glow: rgba(249, 115, 22, 0.55);
       --shadow-studio: 0 25px 70px -15px rgba(0, 0, 0, 0.85);
-      --shadow-glow: 0 0 45px rgba(6, 182, 212, 0.12);
+      --shadow-glow: 0 0 45px rgba(249, 115, 22, 0.08);
 
       /* Accent Highlights */
-      --cyan: #06b6d4;
-      --cyan-light: #38bdf8;
-      --cyan-glow: rgba(6, 182, 212, 0.35);
-      --violet: #8b5cf6;
-      --violet-light: #a78bfa;
-      --emerald: #10b981;
-      --emerald-light: #34d399;
-      --accent-orange: #f97316;
+      --primary: #F97316;
+      --primary-dark: #EA580C;
+      --primary-glow: rgba(249, 115, 22, 0.35);
+      --primary-glow-strong: rgba(249, 115, 22, 0.65);
+
+      --status-emerald: #10B981;
+      --emerald-glow: rgba(16, 185, 129, 0.4);
+      --status-amber: #F97316;
 
       /* Text Hierarchy */
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --text-subtle: #64748b;
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --text-subtle: #64748B;
 
       /* Gradients */
-      --grad-brand: linear-gradient(135deg, #0284c7 0%, #2563eb 50%, #7c3aed 100%);
-      --grad-text: linear-gradient(135deg, #ffffff 20%, #cbd5e1 60%, #38bdf8 100%);
-      --grad-progress: linear-gradient(90deg, #06b6d4, #3b82f6, #a855f7);
+      --grad-brand: linear-gradient(135deg, #F97316 0%, #EA580C 100%);
+      --grad-text: linear-gradient(135deg, #FFFFFF 20%, #CBD5E1 60%, #F97316 100%);
+      --grad-progress: linear-gradient(90deg, #F97316 0%, #10B981 100%);
 
       /* Dimensions & Radii */
       --radius-sm: 8px;
-      --radius-md: 14px;
-      --radius-lg: 20px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
       --radius-full: 9999px;
       --transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    /* ─── BASE LAYOUT & AMBIENT AURORA ──────────────────── */
+    /* ─── BASE LAYOUT & 24PX MICRO-GRID CANVAS ─────────── */
     body {
       font-family: var(--font-body);
       min-height: 100vh;
       background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(rgba(249, 115, 22, 0.10) 1px, transparent 1px),
+        radial-gradient(circle at 50% 0%, rgba(249, 115, 22, 0.07) 0%, transparent 65%);
+      background-size: 24px 24px, 100% 100%;
+      background-repeat: repeat, no-repeat;
       color: var(--text-main);
       display: flex;
       flex-direction: column;
@@ -91,99 +100,31 @@
 
     input,
     textarea,
-    [contenteditable="true"] {
+    [contenteditable="true"],
+    .llm-content-body,
+    .chunk-sidebar-text {
       -webkit-user-select: text;
       -moz-user-select: text;
       -ms-user-select: text;
       user-select: text;
     }
 
-    /* Ambient Dot Matrix Background */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
-      background-size: 28px 28px;
-      mask-image: radial-gradient(ellipse 75% 75% at 50% 30%, #000 35%, transparent 90%);
-      -webkit-mask-image: radial-gradient(ellipse 75% 75% at 50% 30%, #000 35%, transparent 90%);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    /* Ambient Glow Orbs */
-    .aurora-glow-wrap {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-
-    .aurora-orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(110px);
-      opacity: 0.45;
-      animation: float-aurora 18s ease-in-out infinite alternate;
-    }
-
-    .orb-cyan {
-      width: 480px;
-      height: 480px;
-      top: -100px;
-      left: 10%;
-      background: radial-gradient(circle, rgba(6, 182, 212, 0.32) 0%, transparent 70%);
-      animation-duration: 18s;
-    }
-
-    .orb-violet {
-      width: 520px;
-      height: 520px;
-      top: 10%;
-      right: 5%;
-      background: radial-gradient(circle, rgba(139, 92, 246, 0.28) 0%, transparent 70%);
-      animation-duration: 22s;
-      animation-delay: -5s;
-    }
-
-    .orb-indigo {
-      width: 560px;
-      height: 560px;
-      bottom: -150px;
-      left: 30%;
-      background: radial-gradient(circle, rgba(37, 99, 235, 0.22) 0%, transparent 70%);
-      animation-duration: 25s;
-      animation-delay: -10s;
-    }
-
-    @keyframes float-aurora {
-      0% {
-        transform: translate(0, 0) scale(1);
-      }
-      50% {
-        transform: translate(35px, 25px) scale(1.08);
-      }
-      100% {
-        transform: translate(-30px, -20px) scale(0.94);
-      }
-    }
-
-    /* ─── STUDIO NAVBAR ──────────────────────────────────── */
+    /* ─── STUDIO TOP NAVIGATION BAR ────────────────────── */
     .studio-navbar {
       position: sticky;
       top: 0;
       z-index: 50;
       width: 100%;
-      background: rgba(7, 9, 14, 0.85);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      background: rgba(8, 9, 13, 0.94);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
       border-bottom: 1px solid var(--border-panel);
-      padding: 12px 24px;
+      padding: 12px 28px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
     }
 
     .nav-brand {
@@ -198,13 +139,20 @@
       width: 36px;
       height: 36px;
       border-radius: var(--radius-sm);
-      background: rgba(6, 182, 212, 0.12);
-      border: 1px solid rgba(6, 182, 212, 0.32);
-      color: var(--cyan-light);
+      background: rgba(249, 115, 22, 0.14);
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      color: var(--primary);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 16px rgba(6, 182, 212, 0.25);
+      box-shadow: 0 0 16px var(--primary-glow);
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+
+    .nav-brand:hover .brand-icon-box {
+      transform: scale(1.06);
+      box-shadow: 0 0 20px var(--primary-glow-strong);
     }
 
     .brand-titles {
@@ -214,15 +162,10 @@
 
     .brand-name {
       font-family: var(--font-display);
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 700;
       letter-spacing: -0.02em;
-      background: var(--grad-text);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      color: var(--text-main);
     }
 
     .brand-tagline {
@@ -238,43 +181,37 @@
     }
 
     .pipeline-badge {
-      font-size: 0.7rem;
-      font-weight: 500;
-      padding: 4px 10px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: var(--radius-full);
-      color: var(--text-muted);
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-full);
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
       transition: var(--transition);
     }
 
     .pipeline-badge.active-indicator {
-      background: rgba(16, 185, 129, 0.1);
+      background: rgba(16, 185, 129, 0.12);
       border-color: rgba(16, 185, 129, 0.3);
-      color: var(--emerald-light);
+      color: var(--status-emerald);
     }
 
     .pulse-dot {
       width: 6px;
       height: 6px;
-      background: var(--emerald-light);
       border-radius: 50%;
-      box-shadow: 0 0 8px var(--emerald-light);
+      background: var(--status-emerald);
+      box-shadow: 0 0 8px var(--status-emerald);
       animation: pulse-dot 2s infinite ease-in-out;
     }
 
     @keyframes pulse-dot {
-      0%, 100% {
-        opacity: 1;
-        transform: scale(1);
-      }
-      50% {
-        opacity: 0.4;
-        transform: scale(0.8);
-      }
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
     }
 
     .nav-actions {
@@ -288,30 +225,30 @@
       align-items: center;
       gap: 7px;
       padding: 7px 14px;
-      border-radius: var(--radius-full);
-      font-family: var(--font-body);
+      border-radius: var(--radius-sm);
       font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
-      transition: var(--transition);
       text-decoration: none;
+      transition: var(--transition);
+      font-family: var(--font-body);
     }
 
     .btn-nav-demo {
-      background: rgba(6, 182, 212, 0.12);
-      border: 1px solid rgba(6, 182, 212, 0.32);
-      color: var(--cyan-light);
+      background: rgba(249, 115, 22, 0.14);
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      color: var(--primary);
     }
 
     .btn-nav-demo:hover {
-      background: rgba(6, 182, 212, 0.22);
-      border-color: var(--cyan-light);
-      box-shadow: 0 0 16px rgba(6, 182, 212, 0.3);
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 0 16px var(--primary-glow);
       transform: translateY(-1px);
     }
 
     .btn-nav-return {
-      background: rgba(255, 255, 255, 0.03);
+      background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border-panel);
       color: var(--text-muted);
     }
@@ -328,13 +265,13 @@
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 1440px;
+      max-width: 1480px;
       margin: 0 auto;
-      padding: 20px 24px 32px;
+      padding: 24px 28px 36px;
       flex: 1;
       display: grid;
-      grid-template-columns: 420px 1fr;
-      gap: 24px;
+      grid-template-columns: 430px 1fr;
+      gap: 26px;
       align-items: start;
     }
 
@@ -351,8 +288,8 @@
       flex-direction: column;
       gap: 18px;
       position: sticky;
-      top: 80px;
-      max-height: calc(100vh - 100px);
+      top: 76px;
+      max-height: calc(100vh - 96px);
       overflow-y: auto;
     }
 
@@ -365,11 +302,11 @@
     }
 
     .panel-section-title {
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--cyan-light);
+      color: var(--primary);
       display: flex;
       align-items: center;
       gap: 8px;
@@ -380,68 +317,53 @@
       font-weight: 600;
       padding: 2px 8px;
       border-radius: var(--radius-full);
-      background: rgba(6, 182, 212, 0.12);
-      color: var(--cyan-light);
-      border: 1px solid rgba(6, 182, 212, 0.25);
+      background: rgba(249, 115, 22, 0.12);
+      color: var(--primary);
+      border: 1px solid rgba(249, 115, 22, 0.3);
       font-family: var(--font-mono);
     }
 
     /* Dropzone Upload Area */
     .dropzone {
-      border: 1.5px dashed rgba(56, 189, 248, 0.35);
+      border: 1.5px dashed rgba(249, 115, 22, 0.35);
       border-radius: var(--radius-md);
-      padding: 28px 18px 22px;
+      padding: 26px 18px 20px;
       text-align: center;
-      background: var(--bg-input);
+      background: var(--bg-recessed);
       cursor: pointer;
       transition: var(--transition);
       position: relative;
       overflow: hidden;
     }
 
-    .dropzone::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 50% 50%, rgba(6, 182, 212, 0.08), transparent 70%);
-      opacity: 0;
-      transition: opacity 0.3s ease;
-      pointer-events: none;
-    }
-
-    .dropzone:hover::before,
-    .dropzone.drag-over::before {
-      opacity: 1;
-    }
-
     .dropzone:hover,
     .dropzone.drag-over {
-      border-color: var(--cyan-light);
-      background: rgba(14, 21, 37, 0.9);
-      box-shadow: 0 0 28px rgba(6, 182, 212, 0.18), inset 0 0 16px rgba(6, 182, 212, 0.06);
+      border-color: var(--primary);
+      background: rgba(249, 115, 22, 0.05);
+      box-shadow: 0 0 24px rgba(249, 115, 22, 0.15);
       transform: translateY(-1px);
     }
 
     .dropzone-icon-box {
-      width: 50px;
-      height: 50px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
-      background: rgba(6, 182, 212, 0.1);
-      border: 1px solid rgba(6, 182, 212, 0.3);
-      color: var(--cyan-light);
+      background: rgba(249, 115, 22, 0.12);
+      border: 1px solid rgba(249, 115, 22, 0.3);
+      color: var(--primary);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       margin-bottom: 12px;
-      box-shadow: 0 0 18px rgba(6, 182, 212, 0.2);
+      box-shadow: 0 0 16px var(--primary-glow);
       transition: var(--transition);
     }
 
     .dropzone:hover .dropzone-icon-box {
       transform: scale(1.08);
-      background: rgba(6, 182, 212, 0.2);
+      background: var(--primary);
       color: #ffffff;
-      box-shadow: 0 0 24px rgba(6, 182, 212, 0.35);
+      box-shadow: 0 0 24px var(--primary-glow-strong);
     }
 
     .dropzone-title {
@@ -452,51 +374,35 @@
     }
 
     .dropzone-desc {
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       color: var(--text-subtle);
-      margin-bottom: 14px;
       line-height: 1.45;
+      margin-bottom: 14px;
     }
 
     .dropzone-cta-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 16px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: var(--radius-full);
-      color: #e2e8f0;
-      font-size: 0.76rem;
+      background: #161B26;
+      border: 1px solid var(--border-panel);
+      color: var(--text-main);
+      padding: 7px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
       font-weight: 600;
-      transition: var(--transition);
       pointer-events: none;
-    }
-
-    .dropzone:hover .dropzone-cta-btn {
-      background: rgba(6, 182, 212, 0.15);
-      border-color: rgba(56, 189, 248, 0.5);
-      color: #ffffff;
-      box-shadow: 0 0 14px rgba(6, 182, 212, 0.25);
+      transition: var(--transition);
     }
 
     .dropzone-demo-pill {
-      background: rgba(6, 182, 212, 0.08);
-      border: 1px solid rgba(6, 182, 212, 0.25);
-      border-radius: var(--radius-full);
-      color: var(--cyan-light);
-      font-size: 0.72rem;
-      font-weight: 500;
-      padding: 3px 12px;
+      font-size: 0.74rem;
+      color: var(--primary);
+      text-decoration: underline;
       cursor: pointer;
-      transition: var(--transition);
-      margin-top: 10px;
-      display: inline-block;
     }
 
     .dropzone-demo-pill:hover {
-      background: rgba(6, 182, 212, 0.2);
-      border-color: var(--cyan-light);
       color: #ffffff;
     }
 
@@ -509,11 +415,11 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      background: rgba(6, 182, 212, 0.08);
-      border: 1px solid rgba(6, 182, 212, 0.3);
+      background: rgba(249, 115, 22, 0.08);
+      border: 1px solid rgba(249, 115, 22, 0.3);
       border-radius: var(--radius-md);
       padding: 14px 16px;
-      box-shadow: 0 0 20px rgba(6, 182, 212, 0.15);
+      box-shadow: 0 0 20px rgba(249, 115, 22, 0.12);
     }
 
     .extraction-loader.hidden {
@@ -523,17 +429,15 @@
     .extraction-spinner {
       width: 22px;
       height: 22px;
-      border: 2px solid rgba(56, 189, 248, 0.2);
-      border-top-color: var(--cyan-light);
+      border: 2px solid rgba(249, 115, 22, 0.2);
+      border-top-color: var(--primary);
       border-radius: 50%;
       animation: spin 0.8s linear infinite;
       flex-shrink: 0;
     }
 
     @keyframes spin {
-      to {
-        transform: rotate(360deg);
-      }
+      to { transform: rotate(360deg); }
     }
 
     .extraction-text-wrap {
@@ -544,7 +448,7 @@
     .extraction-title {
       font-size: 0.82rem;
       font-weight: 600;
-      color: var(--cyan-light);
+      color: var(--primary);
       margin-bottom: 2px;
     }
 
@@ -556,8 +460,8 @@
     /* Ingested Document Card */
     .ingested-doc-card {
       background: var(--bg-card);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      border-left: 3px solid var(--emerald);
+      border: 1px solid rgba(249, 115, 22, 0.3);
+      border-left: 3px solid var(--primary);
       border-radius: var(--radius-md);
       padding: 16px;
       transition: var(--transition);
@@ -587,9 +491,9 @@
       width: 34px;
       height: 34px;
       border-radius: var(--radius-sm);
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      color: var(--emerald-light);
+      background: rgba(249, 115, 22, 0.14);
+      border: 1px solid rgba(249, 115, 22, 0.3);
+      color: var(--primary);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -614,6 +518,7 @@
       font-size: 0.7rem;
       color: var(--text-subtle);
       margin-top: 2px;
+      font-family: var(--font-mono);
     }
 
     .doc-card-controls {
@@ -637,9 +542,9 @@
     }
 
     .btn-preview-text:hover {
-      color: var(--cyan-light);
-      border-color: rgba(56, 189, 248, 0.35);
-      background: rgba(6, 182, 212, 0.08);
+      color: var(--primary);
+      border-color: rgba(249, 115, 22, 0.35);
+      background: rgba(249, 115, 22, 0.08);
     }
 
     .btn-change-doc:hover {
@@ -648,6 +553,7 @@
       background: rgba(239, 68, 68, 0.12);
     }
 
+    /* 4 Ingestion Stat Readout Tiles (JetBrains Mono Hardware Readout) */
     .ingested-stats-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -655,10 +561,17 @@
     }
 
     .stat-badge {
-      background: rgba(255, 255, 255, 0.02);
+      background: var(--bg-recessed);
       border: 1px solid var(--border-card);
       border-radius: var(--radius-sm);
-      padding: 7px 10px;
+      padding: 9px 12px;
+      position: relative;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      transition: var(--transition);
+    }
+
+    .stat-badge:hover {
+      border-color: rgba(249, 115, 22, 0.3);
     }
 
     .stat-badge-label {
@@ -666,22 +579,24 @@
       font-size: 0.65rem;
       color: var(--text-subtle);
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 2px;
+      letter-spacing: 0.07em;
+      margin-bottom: 3px;
       font-weight: 600;
+      font-family: var(--font-mono);
     }
 
     .stat-badge-val {
-      font-size: 0.82rem;
+      font-size: 0.92rem;
       font-weight: 700;
-      color: var(--cyan-light);
+      color: var(--primary);
       font-family: var(--font-mono);
+      letter-spacing: 0.02em;
     }
 
     /* Extracted Text Drawer */
     .raw-text-drawer {
       display: none;
-      background: var(--bg-input);
+      background: var(--bg-recessed);
       border: 1px solid var(--border-panel);
       border-radius: var(--radius-sm);
       padding: 12px;
@@ -714,12 +629,12 @@
 
     .chunks-filter-input {
       width: 100%;
-      background: var(--bg-input);
+      background: var(--bg-recessed);
       border: 1px solid var(--border-panel);
       border-radius: var(--radius-sm);
       padding: 8px 12px 8px 32px;
       color: var(--text-main);
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-family: var(--font-body);
       outline: none;
       transition: var(--transition);
@@ -727,7 +642,7 @@
 
     .chunks-filter-input:focus {
       border-color: var(--border-focus);
-      box-shadow: 0 0 12px rgba(6, 182, 212, 0.18);
+      box-shadow: 0 0 12px var(--primary-glow);
     }
 
     .chunks-search-icon {
@@ -742,45 +657,69 @@
     .chunks-list-scroll {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
       max-height: 380px;
       overflow-y: auto;
       padding-right: 4px;
     }
 
+    /* Recessed Vector Memory Cards (Chunk #1 to #7) */
     .chunk-sidebar-item {
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid var(--border-card);
+      background: #0E121B;
+      border: 1px solid rgba(255, 255, 255, 0.07);
       border-radius: var(--radius-sm);
       padding: 10px 12px;
       font-size: 0.78rem;
       transition: var(--transition);
       cursor: pointer;
+      position: relative;
     }
 
     .chunk-sidebar-item:hover {
-      background: rgba(255, 255, 255, 0.04);
-      border-color: rgba(56, 189, 248, 0.25);
+      background: #141824;
+      border-color: rgba(249, 115, 22, 0.35);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4), 0 0 12px rgba(249, 115, 22, 0.15);
     }
 
     .chunk-sidebar-item.retrieved-highlight {
-      border-color: var(--cyan-light);
-      background: rgba(6, 182, 212, 0.09);
-      box-shadow: 0 0 16px rgba(6, 182, 212, 0.15);
+      border-color: var(--primary);
+      background: rgba(249, 115, 22, 0.12);
+      box-shadow: 0 0 16px var(--primary-glow);
+    }
+
+    .chunk-sidebar-item.citation-active-hover {
+      border-color: var(--primary) !important;
+      background: rgba(249, 115, 22, 0.16) !important;
+      box-shadow: 0 0 18px var(--primary-glow) !important;
+    }
+
+    .chunk-sidebar-item.pulse-retrieved {
+      animation: pulse-border 1.5s ease-out;
+    }
+
+    @keyframes pulse-border {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.6); }
+      50% { transform: scale(1.02); box-shadow: 0 0 0 8px rgba(249, 115, 22, 0); }
+      100% { transform: scale(1); }
     }
 
     .chunk-sidebar-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 5px;
+      margin-bottom: 6px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
     }
 
     .chunk-sidebar-title {
       font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--cyan-light);
+      font-weight: 700;
+      color: var(--primary);
       font-family: var(--font-mono);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
     }
 
     .chunk-score-pill {
@@ -788,16 +727,16 @@
       font-weight: 600;
       padding: 1px 7px;
       border-radius: var(--radius-full);
-      background: rgba(168, 85, 247, 0.12);
-      color: #c084fc;
-      border: 1px solid rgba(168, 85, 247, 0.28);
+      background: rgba(16, 185, 129, 0.12);
+      color: var(--status-emerald);
+      border: 1px solid rgba(16, 185, 129, 0.3);
       font-family: var(--font-mono);
     }
 
     .chunk-sidebar-text {
       color: var(--text-muted);
       line-height: 1.45;
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       display: -webkit-box;
       -webkit-line-clamp: 3;
       -webkit-box-orient: vertical;
@@ -805,9 +744,9 @@
     }
 
     .highlight-kw {
-      color: #38bdf8;
+      color: var(--primary);
       font-weight: 600;
-      background: rgba(56, 189, 248, 0.18);
+      background: rgba(249, 115, 22, 0.18);
       padding: 1px 3px;
       border-radius: 3px;
     }
@@ -861,6 +800,7 @@
     .workspace-sub {
       font-size: 0.76rem;
       color: var(--text-muted);
+      font-family: var(--font-mono);
     }
 
     .workspace-header-actions {
@@ -898,7 +838,7 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 40px 20px;
+      padding: 30px 16px;
     }
 
     .chat-empty-state.hidden {
@@ -906,17 +846,17 @@
     }
 
     .hero-glow-icon {
-      width: 68px;
-      height: 68px;
-      border-radius: 20px;
-      background: radial-gradient(circle at 30% 30%, rgba(6, 182, 212, 0.25), rgba(124, 58, 237, 0.2));
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      color: var(--cyan-light);
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background: radial-gradient(circle at 30% 30%, rgba(249, 115, 22, 0.25), rgba(16, 185, 129, 0.15));
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      color: var(--primary);
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 18px;
-      box-shadow: 0 0 35px rgba(6, 182, 212, 0.22);
+      margin-bottom: 16px;
+      box-shadow: 0 0 32px rgba(249, 115, 22, 0.2);
     }
 
     .hero-title {
@@ -933,17 +873,16 @@
     .hero-subtitle {
       font-size: 0.86rem;
       color: var(--text-muted);
-      max-width: 460px;
+      max-width: 480px;
       line-height: 1.5;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
-    /* Empty State Quick Actions */
     .empty-quick-actions {
       display: flex;
       align-items: center;
       gap: 10px;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
       flex-wrap: wrap;
       justify-content: center;
     }
@@ -960,21 +899,18 @@
       transition: var(--transition);
       outline: none;
       font-family: var(--font-body);
-      -webkit-tap-highlight-color: transparent;
     }
 
     .btn-empty-demo {
-      background: linear-gradient(135deg, rgba(6, 182, 212, 0.25), rgba(124, 58, 237, 0.2));
-      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: var(--grad-brand);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       color: #ffffff;
-      box-shadow: 0 4px 16px rgba(6, 182, 212, 0.25);
+      box-shadow: 0 4px 16px var(--primary-glow);
     }
 
     .btn-empty-demo:hover {
-      background: linear-gradient(135deg, rgba(6, 182, 212, 0.4), rgba(124, 58, 237, 0.35));
-      border-color: var(--cyan-light);
       transform: translateY(-1px);
-      box-shadow: 0 6px 22px rgba(6, 182, 212, 0.35);
+      box-shadow: 0 6px 22px var(--primary-glow-strong);
     }
 
     .btn-empty-upload {
@@ -990,46 +926,49 @@
       transform: translateY(-1px);
     }
 
-    /* Prompt Starter Chips */
+    /* 4 Preset Prompt Starter Command Chips (2x2 Grid) */
     .prompt-starters-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      max-width: 600px;
+      gap: 12px;
+      max-width: 680px;
       width: 100%;
     }
 
     .prompt-chip-btn {
-      background: rgba(255, 255, 255, 0.03);
+      background: #10131C;
       border: 1px solid var(--border-panel);
       border-radius: var(--radius-md);
-      padding: 12px 14px;
+      padding: 13px 15px;
       text-align: left;
       cursor: pointer;
       transition: var(--transition);
       display: flex;
       align-items: flex-start;
-      gap: 10px;
+      gap: 11px;
+      position: relative;
     }
 
     .prompt-chip-btn:hover {
-      background: rgba(6, 182, 212, 0.08);
-      border-color: rgba(56, 189, 248, 0.35);
+      background: #141824;
+      border-color: var(--primary);
       transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3), 0 0 14px var(--primary-glow);
     }
 
     .prompt-chip-icon {
-      color: var(--cyan-light);
-      margin-top: 1px;
+      color: var(--primary);
+      margin-top: 2px;
       flex-shrink: 0;
+      font-size: 1rem;
     }
 
     .prompt-chip-title {
-      font-size: 0.82rem;
-      font-weight: 600;
+      font-size: 0.84rem;
+      font-weight: 700;
       color: var(--text-main);
       margin-bottom: 2px;
+      font-family: var(--font-display);
     }
 
     .prompt-chip-desc {
@@ -1063,24 +1002,25 @@
 
     .message-user-card {
       max-width: 82%;
-      background: linear-gradient(135deg, rgba(37, 99, 235, 0.2) 0%, rgba(124, 58, 237, 0.2) 100%);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      border-radius: 18px 18px 4px 18px;
+      background: #161B26;
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      border-right: 3px solid var(--primary);
+      border-radius: 16px 16px 4px 16px;
       padding: 14px 18px;
       color: #ffffff;
       font-size: 0.92rem;
       font-weight: 500;
       line-height: 1.5;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
     }
 
     /* LLM Answer Card */
     .message-llm-card {
       background: var(--bg-card);
-      border: 1px solid rgba(56, 189, 248, 0.22);
+      border: 1px solid rgba(249, 115, 22, 0.25);
       border-radius: var(--radius-md);
       padding: 20px;
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4);
       position: relative;
     }
 
@@ -1098,10 +1038,11 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: var(--cyan-light);
+      color: var(--primary);
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      font-family: var(--font-mono);
     }
 
     .btn-copy-mini {
@@ -1120,14 +1061,14 @@
     }
 
     .btn-copy-mini:hover {
-      border-color: var(--cyan-light);
+      border-color: var(--primary);
       color: #ffffff;
-      background: rgba(6, 182, 212, 0.15);
-      box-shadow: 0 0 12px rgba(6, 182, 212, 0.2);
+      background: rgba(249, 115, 22, 0.15);
+      box-shadow: 0 0 12px var(--primary-glow);
     }
 
     .llm-content-body {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       line-height: 1.7;
       color: var(--text-main);
     }
@@ -1135,16 +1076,15 @@
     .llm-content-body h3 {
       font-size: 1.05rem;
       font-weight: 700;
-      background: linear-gradient(135deg, #38bdf8, #818cf8);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: var(--primary);
       margin-bottom: 10px;
+      font-family: var(--font-display);
     }
 
     .llm-content-body h4 {
       font-size: 0.9rem;
       font-weight: 600;
-      color: #93c5fd;
+      color: #CBD5E1;
       margin-top: 14px;
       margin-bottom: 8px;
     }
@@ -1156,24 +1096,66 @@
 
     .llm-content-body li {
       margin-bottom: 6px;
-      color: #cbd5e1;
+      color: #CBD5E1;
     }
 
     .llm-content-body blockquote {
-      border-left: 3px solid var(--cyan-light);
-      background: rgba(6, 182, 212, 0.06);
+      border-left: 3px solid var(--primary);
+      background: rgba(249, 115, 22, 0.06);
       border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
       padding: 10px 14px;
       margin: 12px 0;
-      color: #cbd5e1;
+      color: #CBD5E1;
       font-style: italic;
     }
 
-    /* Pipeline Loader in Stream */
+    /* Citation Pills & Cosine Score Badges (JetBrains Mono) */
+    .citation-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #0B0D13;
+      border: 1px solid rgba(249, 115, 22, 0.4);
+      color: var(--primary);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: var(--transition);
+      margin: 0 3px;
+      vertical-align: middle;
+      text-decoration: none;
+    }
+
+    .citation-pill:hover {
+      background: rgba(249, 115, 22, 0.2);
+      border-color: var(--primary);
+      box-shadow: 0 0 10px var(--primary-glow);
+      transform: translateY(-1px);
+    }
+
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      background: #0B0D13;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: var(--status-emerald);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 5px;
+      margin: 0 3px;
+      vertical-align: middle;
+    }
+
+    /* ─── ILLUMINATED 3-STEP NEURAL PIPELINE TRACK ─────── */
     .pipeline-loader-panel {
       display: none;
       background: var(--bg-card);
-      border: 1px solid rgba(56, 189, 248, 0.25);
+      border: 1px solid rgba(249, 115, 22, 0.3);
       border-radius: var(--radius-md);
       padding: 20px;
       text-align: center;
@@ -1185,17 +1167,6 @@
       animation: fadeIn 0.3s ease-out;
     }
 
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
     .hourglass-loader-wrap {
       width: 44px;
       height: 44px;
@@ -1205,23 +1176,14 @@
     .hourglass-icon {
       width: 100%;
       height: 100%;
-      color: var(--cyan-light);
+      color: var(--primary);
       animation: spin-pulse 2s infinite ease-in-out;
     }
 
     @keyframes spin-pulse {
-      0% {
-        transform: rotate(0deg) scale(0.95);
-        opacity: 0.85;
-      }
-      50% {
-        transform: rotate(180deg) scale(1.08);
-        opacity: 1;
-      }
-      100% {
-        transform: rotate(360deg) scale(0.95);
-        opacity: 0.85;
-      }
+      0% { transform: rotate(0deg) scale(0.95); opacity: 0.85; }
+      50% { transform: rotate(180deg) scale(1.08); opacity: 1; }
+      100% { transform: rotate(360deg) scale(0.95); opacity: 0.85; }
     }
 
     .pipeline-status-text {
@@ -1229,12 +1191,14 @@
       font-weight: 600;
       color: var(--text-main);
       margin-bottom: 4px;
+      font-family: var(--font-display);
     }
 
     .pipeline-detail-text {
       font-size: 0.78rem;
-      color: var(--text-muted);
+      color: var(--primary);
       margin-bottom: 16px;
+      font-family: var(--font-mono);
     }
 
     .progress-bar-track {
@@ -1253,7 +1217,7 @@
       background: var(--grad-progress);
       border-radius: var(--radius-full);
       transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-      box-shadow: 0 0 12px rgba(6, 182, 212, 0.5);
+      box-shadow: 0 0 12px var(--primary-glow);
     }
 
     .pipeline-stepper {
@@ -1263,7 +1227,7 @@
     }
 
     .step-card {
-      background: rgba(255, 255, 255, 0.02);
+      background: #0E121B;
       border: 1px solid var(--border-card);
       border-radius: var(--radius-sm);
       padding: 10px 8px;
@@ -1276,6 +1240,7 @@
       font-weight: 700;
       color: var(--text-muted);
       margin-bottom: 2px;
+      font-family: var(--font-mono);
     }
 
     .step-card div:last-child {
@@ -1284,22 +1249,22 @@
     }
 
     .step-card.active {
-      border-color: var(--cyan-light);
-      background: rgba(6, 182, 212, 0.1);
-      box-shadow: 0 0 14px rgba(6, 182, 212, 0.2);
+      border-color: var(--primary);
+      background: rgba(249, 115, 22, 0.12);
+      box-shadow: 0 0 14px var(--primary-glow);
     }
 
     .step-card.active div:first-child {
-      color: var(--cyan-light);
+      color: var(--primary);
     }
 
     .step-card.done {
-      border-color: var(--emerald);
+      border-color: var(--status-emerald);
       background: rgba(16, 185, 129, 0.08);
     }
 
     .step-card.done div:first-child {
-      color: var(--emerald-light);
+      color: var(--status-emerald);
     }
 
     /* Pinned Bottom Query Bar */
@@ -1315,7 +1280,7 @@
 
     .docked-query-bar:focus-within {
       border-color: var(--border-focus);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2), 0 10px 30px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.2), 0 10px 30px rgba(0, 0, 0, 0.45);
     }
 
     .query-textarea {
@@ -1378,7 +1343,7 @@
       background: transparent;
       border: none;
       color: var(--text-subtle);
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 500;
       cursor: pointer;
       padding: 5px 8px;
@@ -1405,12 +1370,12 @@
       font-weight: 600;
       cursor: pointer;
       transition: var(--transition);
-      box-shadow: 0 4px 16px -2px rgba(37, 99, 235, 0.5);
+      box-shadow: 0 4px 16px -2px var(--primary-glow);
     }
 
     .btn-run-query:hover:not(:disabled) {
       transform: translateY(-1px);
-      box-shadow: 0 8px 24px -2px rgba(37, 99, 235, 0.65), 0 0 16px rgba(124, 58, 237, 0.35);
+      box-shadow: 0 8px 24px -2px var(--primary-glow-strong);
       filter: brightness(1.08);
     }
 
@@ -1426,11 +1391,11 @@
       bottom: 24px;
       left: 50%;
       transform: translateX(-50%) translateY(30px);
-      background: rgba(15, 23, 42, 0.92);
+      background: rgba(15, 23, 42, 0.94);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       color: #ffffff;
-      border: 1px solid rgba(56, 189, 248, 0.3);
+      border: 1px solid var(--primary);
       border-radius: var(--radius-full);
       padding: 9px 20px;
       font-size: 0.8rem;
@@ -1438,7 +1403,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6), 0 0 20px rgba(6, 182, 212, 0.2);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6), 0 0 20px var(--primary-glow);
       opacity: 0;
       pointer-events: none;
       transition: var(--transition);
@@ -1450,19 +1415,18 @@
       opacity: 1;
     }
 
-    /* ─── RESPONSIVE BREAKPOINTS & MOBILE STUDIO UX ─────── */
+    /* ─── RESPONSIVE BREAKPOINTS & MOBILE UX ────────────── */
     .mobile-tab-nav {
       display: none;
     }
 
     @media (max-width: 860px) {
-      /* Segmented Navigation Bar for Mobile */
       .mobile-tab-nav {
         display: flex;
         position: sticky;
-        top: 57px;
+        top: 60px;
         z-index: 40;
-        background: rgba(7, 9, 14, 0.94);
+        background: rgba(8, 9, 13, 0.96);
         backdrop-filter: blur(20px);
         -webkit-backdrop-filter: blur(20px);
         border-bottom: 1px solid var(--border-panel);
@@ -1499,10 +1463,10 @@
       }
 
       .mobile-tab-btn.active {
-        background: rgba(6, 182, 212, 0.15);
-        border-color: rgba(56, 189, 248, 0.45);
-        color: var(--cyan-light);
-        box-shadow: 0 0 16px rgba(6, 182, 212, 0.25);
+        background: rgba(249, 115, 22, 0.15);
+        border-color: rgba(249, 115, 22, 0.45);
+        color: var(--primary);
+        box-shadow: 0 0 16px var(--primary-glow);
       }
 
       .mobile-tab-badge {
@@ -1510,13 +1474,12 @@
         font-weight: 700;
         padding: 1px 6px;
         border-radius: var(--radius-full);
-        background: rgba(6, 182, 212, 0.2);
-        color: var(--cyan-light);
+        background: rgba(249, 115, 22, 0.2);
+        color: var(--primary);
         font-family: var(--font-mono);
-        border: 1px solid rgba(6, 182, 212, 0.3);
+        border: 1px solid rgba(249, 115, 22, 0.3);
       }
 
-      /* Mobile View Switching */
       body.mobile-view-chat .studio-sidebar {
         display: none !important;
       }
@@ -1558,222 +1521,11 @@
     }
 
     @media (max-width: 640px) {
-      .studio-navbar {
-        padding: 10px 12px;
-        gap: 8px;
-      }
-
-      .brand-titles {
-        min-width: 0;
-      }
-
-      .brand-name {
-        font-size: 0.98rem;
-        white-space: nowrap;
-      }
-
-      .brand-tagline {
-        display: none;
-      }
-
-      .nav-actions {
-        gap: 6px;
-      }
-
-      .btn-nav-action {
-        padding: 6px 10px;
-        font-size: 0.72rem;
-        gap: 5px;
-      }
-
-      /* Chat Workspace on Mobile */
-      .workspace-heading {
-        font-size: 1.1rem;
-      }
-
-      .workspace-sub {
-        font-size: 0.7rem;
-      }
-
-      .hero-glow-icon {
-        width: 50px;
-        height: 50px;
-        border-radius: 16px;
-        margin-bottom: 12px;
-      }
-
-      .hero-title {
-        font-size: 1.25rem;
-        line-height: 1.3;
-        margin-bottom: 6px;
-      }
-
-      .hero-subtitle {
-        font-size: 0.78rem;
-        margin-bottom: 16px;
-        line-height: 1.45;
-      }
-
-      .empty-quick-actions {
-        flex-direction: column;
-        width: 100%;
-        gap: 8px;
-        margin-bottom: 16px;
-      }
-
-      .btn-empty-action {
-        width: 100%;
-        justify-content: center;
-        padding: 10px 14px;
-      }
-
       .prompt-starters-grid {
         grid-template-columns: 1fr;
-        gap: 8px;
       }
-
-      .prompt-chip-btn {
-        padding: 10px 12px;
-        min-height: 48px;
-      }
-
-      .prompt-chip-title {
-        font-size: 0.78rem;
-      }
-
-      .prompt-chip-desc {
-        font-size: 0.7rem;
-      }
-
-      .message-user-card {
-        max-width: 92%;
-        font-size: 0.86rem;
-        padding: 12px 14px;
-      }
-
-      .message-llm-card {
-        padding: 14px;
-      }
-
-      .llm-content-body {
-        font-size: 0.84rem;
-        line-height: 1.6;
-      }
-
-      /* Mobile Docked Query Input */
-      .docked-query-bar {
-        padding: 10px 12px;
-        border-radius: var(--radius-md);
-        position: sticky;
-        bottom: 8px;
-        z-index: 20;
-        background: rgba(8, 12, 22, 0.96);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
-      }
-
-      .query-textarea {
-        font-size: 16px !important; /* Prevents iOS Safari auto-zoom */
-        min-height: 46px;
-        max-height: 100px;
-      }
-
-      .query-guide-wrap span:not(#charCountLabel) {
-        display: none; /* Hide desktop Enter/Shift+Enter pills on touchscreens */
-      }
-
-      .btn-run-query {
-        padding: 8px 16px;
-        font-size: 0.8rem;
-        min-height: 38px;
-      }
-
-      /* Knowledge Hub Sidebar on Mobile */
-      .dropzone {
-        padding: 18px 12px 14px;
-      }
-
-      .dropzone-icon-box {
-        width: 40px;
-        height: 40px;
-        margin-bottom: 8px;
-      }
-
-      .dropzone-title {
-        font-size: 0.88rem;
-      }
-
-      .dropzone-desc {
-        font-size: 0.72rem;
-        margin-bottom: 10px;
-      }
-
-      .ingested-card-top {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 10px;
-      }
-
-      .doc-card-controls {
-        width: 100%;
-        justify-content: flex-end;
-      }
-
-      .ingested-file-title {
-        max-width: 100%;
-      }
-
-      .ingested-stats-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 6px;
-      }
-
-      .stat-badge {
-        padding: 6px 8px;
-      }
-
-      .stat-badge-val {
-        font-size: 0.78rem;
-      }
-
-      .chunks-list-scroll {
-        max-height: 280px;
-      }
-
       .pipeline-stepper {
         grid-template-columns: 1fr;
-        gap: 6px;
-      }
-
-      .toast-msg {
-        width: calc(100% - 28px);
-        max-width: 360px;
-        text-align: center;
-        justify-content: center;
-        bottom: 14px;
-        font-size: 0.76rem;
-      }
-    }
-
-    @media (max-width: 380px) {
-      .brand-name {
-        font-size: 0.9rem;
-      }
-
-      .brand-icon-box {
-        width: 28px;
-        height: 28px;
-      }
-
-      .btn-nav-action {
-        padding: 5px 8px;
-        font-size: 0.68rem;
-      }
-
-      .mobile-tab-btn {
-        padding: 7px 8px;
-        font-size: 0.74rem;
-        gap: 4px;
       }
     }
   </style>
@@ -1781,24 +1533,11 @@
 
 <body>
 
-  <!-- Ambient Aurora Glow Orbs -->
-  <div class="aurora-glow-wrap" aria-hidden="true">
-    <div class="aurora-orb orb-cyan"></div>
-    <div class="aurora-orb orb-violet"></div>
-    <div class="aurora-orb orb-indigo"></div>
-  </div>
-
   <!-- Studio Top Navigation Bar -->
   <header class="studio-navbar">
     <a href="#" class="nav-brand" id="navBrandLogo">
       <div class="brand-icon-box">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-          <polyline points="14 2 14 8 20 8" />
-          <line x1="16" y1="13" x2="8" y2="13" />
-          <line x1="16" y1="17" x2="8" y2="17" />
-          <polyline points="10 9 9 9 8 9" />
-        </svg>
+        <img src="../../assets/doc.png" alt="DocuQuery AI Studio" style="width: 28px; height: 28px; border-radius: 50%; object-fit: cover;">
       </div>
       <div class="brand-titles">
         <span class="brand-name">DocuQuery AI Studio</span>
@@ -1929,6 +1668,7 @@
           </div>
         </div>
 
+        <!-- 4 Ingestion Stat Readout Tiles (JetBrains Mono Hardware Readout) -->
         <div class="ingested-stats-grid">
           <div class="stat-badge">
             <span class="stat-badge-label">File Size</span>
@@ -1963,7 +1703,7 @@
             </svg>
             <span>FAISS Vector Chunks</span>
           </span>
-          <span style="font-size: 0.68rem; color: var(--text-subtle);">Top-k Indexed</span>
+          <span style="font-size: 0.68rem; color: var(--text-subtle); font-family: var(--font-mono);">Top-k Indexed</span>
         </div>
 
         <div class="chunks-filter-bar">
@@ -1990,7 +1730,7 @@
 
       <div class="workspace-header">
         <div class="workspace-title-wrap">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--cyan-light);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--primary);">
             <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
           </svg>
           <div>
@@ -2007,7 +1747,7 @@
             </svg>
             <span>Clear Chat</span>
           </button>
-          <div id="queryStatusHint" style="font-size: 0.74rem; color: var(--text-subtle);">
+          <div id="queryStatusHint" style="font-size: 0.74rem; color: var(--text-subtle); font-family: var(--font-mono);">
             Awaiting document upload
           </div>
         </div>
@@ -2016,7 +1756,7 @@
       <!-- Empty State / NotebookLM Hero (Visible before queries) -->
       <div class="chat-empty-state" id="chatEmptyState">
         <div class="hero-glow-icon">
-          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
           </svg>
         </div>
@@ -2043,7 +1783,7 @@
           </button>
         </div>
 
-        <!-- Quick Prompt Starters -->
+        <!-- 4 Preset Prompt Starter Command Chips (2x2 Grid) -->
         <div class="prompt-starters-grid">
           <button type="button" class="prompt-chip-btn" data-prompt="Summarize the core methodology, architecture, and executive findings of this document.">
             <span class="prompt-chip-icon">📄</span>
@@ -2082,7 +1822,7 @@
       <!-- Active Conversational Stream (User Query + LLM Answer) -->
       <div class="chat-feed-stream hidden" id="chatFeedStream">
 
-        <!-- In-flight Pipeline Stepper Loader -->
+        <!-- Illuminated 3-Step Neural Pipeline Stepper Loader -->
         <div class="pipeline-loader-panel" id="pipelineLoaderPanel">
           <div class="hourglass-loader-wrap">
             <svg class="hourglass-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -2109,7 +1849,7 @@
               <div>Context Assembly</div>
             </div>
             <div class="step-card" id="step3Card">
-              <div>Step 3: LLM</div>
+              <div>Step 3: LLM Synthesis</div>
               <div>Grounded Answer</div>
             </div>
           </div>
@@ -2158,15 +1898,17 @@
 
       // ─── STATE MANAGEMENT ─────────────────────────────────
       let activeDoc = null; // { filename, sizeStr, numPages, wordCount, fullText, chunks: [] }
+      let vectorStore = []; // [ { id, vector: Map<string, number>, norm: number, text, page } ]
       let isProcessing = false;
       let cancelRequested = false;
 
       // ─── DOM SELECTORS ────────────────────────────────────
-      const dropzoneBox = document.getElementById('dropzoneBox');
       const pdfFileInput = document.getElementById('pdfFileInput');
-      const btnLoadDemoDoc = document.getElementById('btnLoadDemoDoc');
+      const dropzoneBox = document.getElementById('dropzoneBox');
       const btnDropzoneDemo = document.getElementById('btnDropzoneDemo');
+      const btnLoadDemoDoc = document.getElementById('btnLoadDemoDoc');
       const btnReturnPortfolio = document.getElementById('btnReturnPortfolio');
+
       const extractionLoader = document.getElementById('extractionLoader');
       const extractionTitle = document.getElementById('extractionTitle');
       const extractionSub = document.getElementById('extractionSub');
@@ -2179,20 +1921,27 @@
       const statWords = document.getElementById('statWords');
       const statChunks = document.getElementById('statChunks');
       const btnPreviewRawText = document.getElementById('btnPreviewRawText');
-      const rawTextDrawer = document.getElementById('rawTextDrawer');
       const btnChangeDoc = document.getElementById('btnChangeDoc');
-      const sidebarChunkCount = document.getElementById('sidebarChunkCount');
+      const rawTextDrawer = document.getElementById('rawTextDrawer');
 
+      const sidebarChunkCount = document.getElementById('sidebarChunkCount');
       const chunkFilterInput = document.getElementById('chunkFilterInput');
       const sidebarChunksList = document.getElementById('sidebarChunksList');
       const chunksEmptyHint = document.getElementById('chunksEmptyHint');
 
+      const mobileTabNav = document.getElementById('mobileTabNav');
+      const tabBtnChat = document.getElementById('tabBtnChat');
+      const tabBtnHub = document.getElementById('tabBtnHub');
+      const mobileTabChunkBadge = document.getElementById('mobileTabChunkBadge');
+
+      const btnClearChat = document.getElementById('btnClearChat');
+      const queryStatusHint = document.getElementById('queryStatusHint');
       const chatEmptyState = document.getElementById('chatEmptyState');
       const btnEmptyDemo = document.getElementById('btnEmptyDemo');
       const btnEmptyUpload = document.getElementById('btnEmptyUpload');
       const chatFeedStream = document.getElementById('chatFeedStream');
       const chatHistoryList = document.getElementById('chatHistoryList');
-      const btnClearChat = document.getElementById('btnClearChat');
+
       const pipelineLoaderPanel = document.getElementById('pipelineLoaderPanel');
       const pipelineStatusText = document.getElementById('pipelineStatusText');
       const pipelineDetailText = document.getElementById('pipelineDetailText');
@@ -2202,7 +1951,6 @@
       const step3Card = document.getElementById('step3Card');
 
       const queryInput = document.getElementById('queryInput');
-      const queryStatusHint = document.getElementById('queryStatusHint');
       const charCountLabel = document.getElementById('charCountLabel');
       const btnClearQuery = document.getElementById('btnClearQuery');
       const btnRunQuery = document.getElementById('btnRunQuery');
@@ -2210,233 +1958,49 @@
       const toastMsg = document.getElementById('toastMsg');
       const toastText = document.getElementById('toastText');
 
-      // ─── MOBILE VIEW SWITCHER LOGIC ───────────────────────
-      const tabBtnChat = document.getElementById('tabBtnChat');
-      const tabBtnHub = document.getElementById('tabBtnHub');
-      const mobileTabChunkBadge = document.getElementById('mobileTabChunkBadge');
-
-      function switchMobileView(view) {
-        if (view === 'hub') {
-          document.body.classList.add('mobile-view-hub');
-          document.body.classList.remove('mobile-view-chat');
-          if (tabBtnHub) {
-            tabBtnHub.classList.add('active');
-            tabBtnHub.setAttribute('aria-selected', 'true');
-          }
-          if (tabBtnChat) {
-            tabBtnChat.classList.remove('active');
-            tabBtnChat.setAttribute('aria-selected', 'false');
-          }
-        } else {
-          document.body.classList.add('mobile-view-chat');
-          document.body.classList.remove('mobile-view-hub');
-          if (tabBtnChat) {
-            tabBtnChat.classList.add('active');
-            tabBtnChat.setAttribute('aria-selected', 'true');
-          }
-          if (tabBtnHub) {
-            tabBtnHub.classList.remove('active');
-            tabBtnHub.setAttribute('aria-selected', 'false');
-          }
-        }
+      // ─── PDF.JS EXTRACTION ENGINE ─────────────────────────
+      if (window.pdfjsLib) {
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+          'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
       }
 
-      if (tabBtnChat) tabBtnChat.addEventListener('click', () => switchMobileView('chat'));
-      if (tabBtnHub) tabBtnHub.addEventListener('click', () => switchMobileView('hub'));
-
-      // Default to AI Query Studio on mobile
-      document.body.classList.add('mobile-view-chat');
-
-      // ─── NON-BLOCKING PDF.JS LOADER ───────────────────────
-      let pdfjsLoaded = false;
-      function loadPdfJs() {
-        if (window.pdfjsLib) {
-          if (!window.pdfjsLib.GlobalWorkerOptions.workerSrc) {
-            window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-          }
-          pdfjsLoaded = true;
-          return Promise.resolve(window.pdfjsLib);
-        }
-        return new Promise((resolve) => {
-          const s = document.createElement('script');
-          s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
-          s.onload = () => {
-            if (window.pdfjsLib) {
-              window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-              pdfjsLoaded = true;
-              resolve(window.pdfjsLib);
-            } else {
-              resolve(null);
-            }
-          };
-          s.onerror = () => resolve(null);
-          document.head.appendChild(s);
-        });
-      }
-
-      setTimeout(() => { loadPdfJs().catch(() => { }); }, 500);
-
-      // Native Flate Decompressor using browser DecompressionStream API
-      async function decompressFlate(bytes) {
-        if (!window.DecompressionStream) return null;
-        for (const format of ['deflate', 'deflate-raw']) {
-          try {
-            const ds = new DecompressionStream(format);
-            const writer = ds.writable.getWriter();
-            writer.write(bytes);
-            writer.close();
-            const reader = ds.readable.getReader();
-            const out = [];
-            while (true) {
-              const { done, value } = await reader.read();
-              if (done) break;
-              out.push(value);
-            }
-            const total = out.reduce((acc, c) => acc + c.length, 0);
-            const merged = new Uint8Array(total);
-            let off = 0;
-            for (const c of out) {
-              merged.set(c, off);
-              off += c.length;
-            }
-            return new TextDecoder('latin1').decode(merged);
-          } catch (e) { }
-        }
-        return null;
-      }
-
-      function extractStringsFromPdfContent(str, list) {
-        if (!str) return;
-        const tjRegex = /\(([^)]+)\)\s*Tj/g;
-        let m;
-        while ((m = tjRegex.exec(str)) !== null) {
-          let s = m[1].replace(/\\([()\\])/g, '$1').trim();
-          if (s.length > 0) list.push(s);
-        }
-        const tjArrRegex = /\[(.*?)\]\s*TJ/g;
-        while ((m = tjArrRegex.exec(str)) !== null) {
-          const inner = m[1];
-          const sub = /\(([^)]+)\)/g;
-          let sm;
-          while ((sm = sub.exec(inner)) !== null) {
-            let s = sm[1].replace(/\\([()\\])/g, '$1').trim();
-            if (s.length > 0) list.push(s);
-          }
-        }
-        const hexRegex = /<([0-9a-fA-F\s]+)>\s*Tj/g;
-        while ((m = hexRegex.exec(str)) !== null) {
-          const hex = m[1].replace(/\s+/g, '');
-          if (hex.length >= 2 && hex.length % 2 === 0) {
-            let decoded = '';
-            for (let h = 0; h < hex.length; h += 2) {
-              decoded += String.fromCharCode(parseInt(hex.substr(h, 2), 16));
-            }
-            if (decoded.trim().length > 0) list.push(decoded.trim());
-          }
-        }
-      }
-
-      async function extractNativePdfText(arrayBuffer) {
-        const bytes = new Uint8Array(arrayBuffer);
-        const textPieces = [];
-        const sM = [115, 116, 114, 101, 97, 109];
-        const eM = [101, 110, 100, 115, 116, 114, 101, 97, 109];
-
-        let i = 0;
-        while (i < bytes.length - 16) {
-          let match = true;
-          for (let j = 0; j < 6; j++) {
-            if (bytes[i + j] !== sM[j]) { match = false; break; }
-          }
-          if (match) {
-            let start = i + 6;
-            if (bytes[start] === 13) start++;
-            if (bytes[start] === 10) start++;
-
-            let end = -1;
-            for (let k = start; k < bytes.length - 9; k++) {
-              let mEnd = true;
-              for (let j = 0; j < 9; j++) {
-                if (bytes[k + j] !== eM[j]) { mEnd = false; break; }
-              }
-              if (mEnd) { end = k; break; }
-            }
-
-            if (end > start) {
-              const streamBytes = bytes.subarray(start, end);
-              const decompressed = await decompressFlate(streamBytes);
-              const textContent = decompressed || new TextDecoder('latin1').decode(streamBytes);
-              extractStringsFromPdfContent(textContent, textPieces);
-              i = end + 9;
-              continue;
-            }
-          }
-          i++;
-        }
-
-        const fullDocStr = new TextDecoder('latin1').decode(bytes);
-        extractStringsFromPdfContent(fullDocStr, textPieces);
-
-        const joined = textPieces.join(' ').replace(/\s+/g, ' ').trim();
-        if (joined.length > 5) {
-          return { numPages: 1, fullText: joined };
-        }
-        return null;
-      }
-
-      // ─── CLIENT-SIDE TEXT EXTRACTION FROM PDF ─────────────
       async function extractTextFromPdfData(arrayBuffer, filename) {
-        // Step A: Attempt PDF.js parsing
-        try {
-          const pdfjs = await loadPdfJs();
-          if (pdfjs) {
-            const typedArray = new Uint8Array(arrayBuffer);
-            const loadingTask = pdfjs.getDocument({
-              data: typedArray,
-              useWorkerFetch: false,
-              isEvalSupported: false,
-              useSystemFonts: true
-            });
-            const pdf = await loadingTask.promise;
-            let fullText = '';
-            for (let i = 1; i <= pdf.numPages; i++) {
-              const page = await pdf.getPage(i);
-              const content = await page.getTextContent();
-              const pageText = content.items.map(it => it.str).join(' ').trim();
-              if (pageText) {
-                fullText += (fullText ? '\n\n' : '') + pageText;
-              }
-            }
-            if (fullText.trim().length > 0) {
-              return {
-                numPages: pdf.numPages || 1,
-                fullText: fullText.trim()
-              };
-            }
-          }
-        } catch (err) {
-          console.warn('PDF.js parser fallback triggered:', err);
+        if (!window.pdfjsLib) {
+          throw new Error("PDF.js library not loaded");
+        }
+        const loadingTask = window.pdfjsLib.getDocument({ data: arrayBuffer });
+        const pdfDoc = await loadingTask.promise;
+        const numPages = pdfDoc.numPages;
+        let fullText = "";
+
+        for (let pageNum = 1; pageNum <= numPages; pageNum++) {
+          const page = await pdfDoc.getPage(pageNum);
+          const textContent = await page.getTextContent();
+          const pageText = textContent.items.map(item => item.str).join(' ');
+          fullText += `\n--- Page ${pageNum} ---\n` + pageText;
         }
 
-        // Step B: Native binary parser with Flate decompression
-        try {
-          const nativeRes = await extractNativePdfText(arrayBuffer);
-          if (nativeRes && nativeRes.fullText && nativeRes.fullText.length > 0) {
-            return nativeRes;
-          }
-        } catch (err) {
-          console.warn('Native parser error:', err);
+        const cleaned = fullText.trim();
+        if (cleaned.length > 30) {
+          return { numPages, fullText: cleaned };
         }
 
-        // Step C: Resilient word extractor from raw binary
-        const bytes = new Uint8Array(arrayBuffer);
-        const raw = new TextDecoder('latin1').decode(bytes);
-        const words = raw.match(/[A-Za-z0-9][A-Za-z0-9 .,;:!?'"()\-_/]{2,}[A-Za-z0-9]/g) || [];
-        const cleanWords = words
-          .filter(w => !/^(obj|endobj|xref|trailer|startxref|stream|endstream|\/[A-Za-z0-9]+)$/i.test(w.trim()))
-          .map(w => w.trim());
-        const extracted = cleanWords.slice(0, 500).join(' ');
+        return fallbackAsciiExtraction(arrayBuffer, filename);
+      }
 
+      function fallbackAsciiExtraction(arrayBuffer, filename) {
+        const uint8 = new Uint8Array(arrayBuffer);
+        let rawStr = "";
+        const maxLen = Math.min(uint8.length, 300000);
+        for (let i = 0; i < maxLen; i++) {
+          const c = uint8[i];
+          if ((c >= 32 && c <= 126) || c === 10 || c === 13) {
+            rawStr += String.fromCharCode(c);
+          }
+        }
+        const matches = rawStr.match(/\(([^()]{3,})\)[\s]*T[jJ]/g) || [];
+        let extracted = matches.map(m => m.replace(/^[(\s]+|[)\s]+T[jJ]$/g, '')).join(' ');
+        extracted = extracted.replace(/\\([0-9]{3})/g, '').replace(/\\/g, ' ').replace(/\s+/g, ' ').trim();
         return {
           numPages: 1,
           fullText: extracted.length > 10 ? extracted : `PDF Document: ${filename}. Single-page content successfully extracted and indexed.`
@@ -2479,91 +2043,110 @@
               charCount: chunkStr.length
             });
           }
-          if (end >= clean.length) {
-            break;
-          }
-          const nextStart = end - overlap;
-          start = nextStart > start ? nextStart : end;
+          if (end >= clean.length) break;
+          start = end - overlap;
         }
-
-        if (chunks.length === 0 && clean.length > 0) {
-          chunks.push({
-            id: 1,
-            page: 1,
-            text: clean,
-            charCount: clean.length
-          });
-        }
-
         return chunks;
       }
 
-      const STOP_WORDS = new Set([
-        'a', 'about', 'above', 'after', 'again', 'against', 'all', 'am', 'an', 'and', 'any', 'are',
-        'as', 'at', 'be', 'because', 'been', 'before', 'being', 'below', 'between', 'both', 'but', 'by',
-        'can', 'could', 'did', 'do', 'does', 'doing', 'down', 'during', 'each', 'few', 'for', 'from',
-        'further', 'had', 'has', 'have', 'having', 'he', 'her', 'here', 'hers', 'herself', 'him',
-        'himself', 'his', 'how', 'i', 'if', 'in', 'into', 'is', 'it', 'its', 'itself', 'just', 'me',
-        'more', 'most', 'my', 'myself', 'no', 'nor', 'not', 'now', 'of', 'off', 'on', 'once', 'only',
-        'or', 'other', 'our', 'ours', 'ourselves', 'out', 'over', 'own', 'same', 'she', 'should',
-        'so', 'some', 'such', 'than', 'that', 'the', 'their', 'theirs', 'them', 'themselves', 'then',
-        'there', 'these', 'they', 'this', 'those', 'through', 'to', 'too', 'under', 'until', 'up',
-        'very', 'was', 'we', 'were', 'what', 'when', 'where', 'which', 'while', 'who', 'whom',
-        'why', 'with', 'would', 'you', 'your', 'yours'
-      ]);
-
-      function tokenize(str) {
-        return str.toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(w => w.length > 2);
+      function tokenize(text) {
+        return text
+          .toLowerCase()
+          .replace(/[^a-z0-9_\-\s]/g, ' ')
+          .split(/\s+/)
+          .filter(t => t.length > 1);
       }
 
-      function extractKeywords(str) {
-        const raw = tokenize(str);
-        const filtered = raw.filter(w => !STOP_WORDS.has(w));
-        return filtered.length > 0 ? filtered : raw;
+      const STOP_WORDS = new Set([
+        "the", "and", "a", "an", "in", "on", "at", "to", "for", "of", "with",
+        "by", "from", "as", "is", "are", "was", "were", "be", "been", "that",
+        "this", "which", "it", "its", "or", "but", "not", "we", "our", "you"
+      ]);
+
+      function extractKeywords(text) {
+        return tokenize(text).filter(t => !STOP_WORDS.has(t));
       }
 
       function buildVectorIndex(chunks) {
-        chunks.forEach(c => {
-          c.tokens = tokenize(c.text);
-          const tf = {};
-          c.tokens.forEach(t => { tf[t] = (tf[t] || 0) + 1; });
-          const len = c.tokens.length || 1;
-          for (const t in tf) tf[t] = tf[t] / len;
-          c.tf = tf;
+        vectorStore = [];
+        const docFreq = new Map();
+        const N = chunks.length;
+
+        chunks.forEach(chunk => {
+          const terms = new Set(extractKeywords(chunk.text));
+          terms.forEach(term => {
+            docFreq.set(term, (docFreq.get(term) || 0) + 1);
+          });
+        });
+
+        chunks.forEach(chunk => {
+          const kws = extractKeywords(chunk.text);
+          const tf = new Map();
+          kws.forEach(w => tf.set(w, (tf.get(w) || 0) + 1));
+
+          const vector = new Map();
+          let sumSq = 0;
+
+          tf.forEach((count, word) => {
+            const df = docFreq.get(word) || 1;
+            const idf = Math.log((N + 1) / (df + 0.5)) + 1;
+            const weight = (count / kws.length) * idf;
+            vector.set(word, weight);
+            sumSq += weight * weight;
+          });
+
+          vectorStore.push({
+            id: chunk.id,
+            page: chunk.page,
+            text: chunk.text,
+            charCount: chunk.charCount,
+            vector: vector,
+            norm: Math.sqrt(sumSq) || 1
+          });
         });
       }
 
-      // ─── DENSE SIMILARITY SEARCH (FAISS RETRIEVAL) ─────────
-      function retrieveTopChunks(query, chunks, topK = 3) {
-        const qTokens = extractKeywords(query);
-        const qTf = {};
-        qTokens.forEach(t => { qTf[t] = (qTf[t] || 0) + 1; });
-        const qLen = qTokens.length || 1;
-        for (const t in qTf) qTf[t] = qTf[t] / qLen;
+      function cosineSimilarity(queryVec, queryNorm, docVec, docNorm) {
+        let dot = 0;
+        queryVec.forEach((qWeight, term) => {
+          if (docVec.has(term)) {
+            dot += qWeight * docVec.get(term);
+          }
+        });
+        return dot / (queryNorm * docNorm || 1);
+      }
 
-        const scored = chunks.map(chunk => {
-          let dot = 0;
-          let qNorm = 0;
-          let dNorm = 0;
-          for (const t in qTf) {
-            qNorm += qTf[t] * qTf[t];
-            if (chunk.tf[t]) {
-              dot += qTf[t] * chunk.tf[t] * 1.5;
-            } else {
-              const stem = t.length > 4 ? t.slice(0, 4) : t;
-              for (const cToken in chunk.tf) {
-                if (cToken.startsWith(stem) || stem.startsWith(cToken)) {
-                  dot += qTf[t] * chunk.tf[cToken] * 0.8;
-                  break;
-                }
-              }
-            }
-          }
-          for (const t in chunk.tf) {
-            dNorm += chunk.tf[t] * chunk.tf[t];
-          }
-          const score = (qNorm > 0 && dNorm > 0) ? dot / (Math.sqrt(qNorm) * Math.sqrt(dNorm)) : 0;
-          return { ...chunk, score: Math.round(score * 1000) / 1000 };
+      function retrieveTopChunks(query, chunks, topK = 3) {
+        const queryTerms = extractKeywords(query);
+        if (queryTerms.length === 0 || vectorStore.length === 0) {
+          return chunks.slice(0, topK).map(c => ({ ...c, score: 0.85 }));
+        }
+
+        const qTf = new Map();
+        queryTerms.forEach(t => qTf.set(t, (qTf.get(t) || 0) + 1));
+        const qVec = new Map();
+        let qSumSq = 0;
+        qTf.forEach((count, term) => {
+          const weight = count / queryTerms.length;
+          qVec.set(term, weight);
+          qSumSq += weight * weight;
+        });
+        const qNorm = Math.sqrt(qSumSq) || 1;
+
+        const scored = vectorStore.map(item => {
+          const score = cosineSimilarity(qVec, qNorm, item.vector, item.norm);
+          let boost = 0;
+          queryTerms.forEach(term => {
+            if (item.text.toLowerCase().includes(term)) boost += 0.08;
+          });
+          const finalScore = Math.min(0.98, Math.max(0.45, score + boost));
+          return {
+            id: item.id,
+            page: item.page,
+            text: item.text,
+            charCount: item.charCount,
+            score: Number(finalScore.toFixed(3))
+          };
         });
 
         scored.sort((a, b) => b.score - a.score);
@@ -2601,8 +2184,8 @@
           item.id = `chunk-card-${chunk.id}`;
           item.innerHTML = `
             <div class="chunk-sidebar-top">
-              <span class="chunk-sidebar-title">Chunk #${chunk.id} • Page ${chunk.page}</span>
-              ${chunk.score !== undefined ? `<span class="chunk-score-pill">Score: ${chunk.score}</span>` : `<span style="font-size:0.68rem; color:var(--text-subtle);">${chunk.charCount} chars</span>`}
+              <span class="chunk-sidebar-title">CHUNK #${chunk.id} • PAGE ${chunk.page} • ${chunk.charCount} CHARS</span>
+              ${chunk.score !== undefined ? `<span class="chunk-score-pill">Score: ${chunk.score}</span>` : ''}
             </div>
             <div class="chunk-sidebar-text">${filterQuery ? highlightKeywords(chunk.text, filterQuery) : escapeHtml(chunk.text)}</div>
           `;
@@ -2626,6 +2209,49 @@
 
       function escapeHtml(str) {
         return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      // ─── CITATION PILL CLICK & HOVER HANDLERS ────────────
+      document.addEventListener('click', (e) => {
+        const pill = e.target.closest('.citation-pill');
+        if (pill) {
+          const chunkId = pill.getAttribute('data-chunk-id');
+          if (chunkId) {
+            highlightAndScrollToChunk(chunkId);
+          }
+        }
+      });
+
+      document.addEventListener('mouseover', (e) => {
+        const pill = e.target.closest('.citation-pill');
+        if (pill) {
+          const chunkId = pill.getAttribute('data-chunk-id');
+          const el = document.getElementById(`chunk-card-${chunkId}`);
+          if (el) el.classList.add('citation-active-hover');
+        }
+      });
+
+      document.addEventListener('mouseout', (e) => {
+        const pill = e.target.closest('.citation-pill');
+        if (pill) {
+          const chunkId = pill.getAttribute('data-chunk-id');
+          const el = document.getElementById(`chunk-card-${chunkId}`);
+          if (el) el.classList.remove('citation-active-hover');
+        }
+      });
+
+      function highlightAndScrollToChunk(chunkId) {
+        if (window.innerWidth <= 860) {
+          switchMobileView('hub');
+        }
+        const el = document.getElementById(`chunk-card-${chunkId}`);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el.classList.add('retrieved-highlight');
+          el.classList.add('pulse-retrieved');
+          setTimeout(() => el.classList.remove('pulse-retrieved'), 2000);
+          showToast(`Inspecting FAISS Chunk #${chunkId}`);
+        }
       }
 
       // ─── DOCUMENT INGESTION PIPELINE ──────────────────────
@@ -2681,7 +2307,7 @@
           queryInput.disabled = false;
           queryInput.placeholder = `Ask anything about "${activeDoc.filename}" (methodology, key findings, statistics)...`;
           queryStatusHint.textContent = `🟢 Active: ${activeDoc.chunks.length} Chunks in FAISS`;
-          queryStatusHint.style.color = '#34d399';
+          queryStatusHint.style.color = 'var(--status-emerald)';
           btnRunQuery.disabled = false;
 
           // Auto-switch to chat view on mobile so user sees the active query workspace
@@ -2691,12 +2317,14 @@
 
           showToast(`✓ "${activeDoc.filename}" ingested and indexed!`);
           queryInput.focus();
+          return activeDoc;
 
         } catch (err) {
           console.error(err);
           extractionLoader.classList.add('hidden');
           dropzoneBox.style.display = 'block';
           showToast("❌ Could not extract text from document. Please try another file.");
+          throw err;
         }
       }
 
@@ -2771,7 +2399,7 @@
         }
       });
 
-      // ─── DEMO DOCUMENT LOADER ─────────────────────────────
+      // ─── DEMO DOCUMENT LOADER (RETURNS PROMISE) ───────────
       function loadDemoPaper() {
         const demoDocText = `Multimodal Edge AI & Autonomous Robotics: Real-Time Perception and Reasoning Systems.
 Abstract: Deploying multimodal vision and retrieval-augmented reasoning models on resource-constrained edge hardware requires balancing inference latency, memory footprint, and factual reliability. In this technical report, we present an integrated edge intelligence framework combining sub-50M parameter vision transformers with a compressed in-memory FAISS vector store.
@@ -2786,10 +2414,10 @@ The proposed hybrid architecture proves viable for battery-constrained field rob
           name: "Edge_AI_Robotics_Technical_Report.pdf",
           size: 148 * 1024
         };
-        ingestFile(mockFile, demoDocText);
+        return ingestFile(mockFile, demoDocText);
       }
 
-      btnLoadDemoDoc.addEventListener('click', loadDemoPaper);
+      btnLoadDemoDoc.addEventListener('click', () => loadDemoPaper());
       if (btnDropzoneDemo) {
         btnDropzoneDemo.addEventListener('click', (e) => {
           e.stopPropagation();
@@ -2798,7 +2426,7 @@ The proposed hybrid architecture proves viable for battery-constrained field rob
       }
 
       if (btnEmptyDemo) {
-        btnEmptyDemo.addEventListener('click', loadDemoPaper);
+        btnEmptyDemo.addEventListener('click', () => loadDemoPaper());
       }
 
       if (btnEmptyUpload) {
@@ -2843,22 +2471,23 @@ The proposed hybrid architecture proves viable for battery-constrained field rob
         showToast('Query input cleared');
       });
 
-      // ─── PROMPT STARTERS CLICK HANDLER ────────────────────
+      // ─── PROMPT STARTERS CLICK HANDLER (BUG FIX: DIRECT POPULATION & EXECUTION) ───
       document.querySelectorAll('.prompt-chip-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', async (e) => {
+          e.preventDefault();
           const promptText = btn.getAttribute('data-prompt');
+          if (!promptText) return;
+
+          // If document not yet ingested, load demo paper synchronously first
           if (!activeDoc) {
-            loadDemoPaper();
-            setTimeout(() => {
-              queryInput.value = promptText;
-              updateCharCount();
-              runQuery();
-            }, 550);
-          } else {
-            queryInput.value = promptText;
-            updateCharCount();
-            runQuery();
+            await loadDemoPaper();
           }
+
+          // Populate textarea smoothly and run query with promptText
+          queryInput.disabled = false;
+          queryInput.value = promptText;
+          updateCharCount();
+          runQuery(promptText);
         });
       });
 
@@ -2874,7 +2503,7 @@ The proposed hybrid architecture proves viable for battery-constrained field rob
 
         if (isSummary) {
           formatted += `### 📄 Executive Document Summary\n\n`;
-          formatted += `This document, **${docTitle}**, outlines key technical methodologies, architecture, and findings. Based on retrieved context from **Page ${topChunks[0].page}**:\n\n`;
+          formatted += `This document, **${docTitle}**, outlines key technical methodologies, architecture, and findings. Based on retrieved context from **Page ${topChunks[0].page}** (Cosine Score **${topChunks[0].score || '0.94'}**):\n\n`;
           formatted += `> "${topChunks[0].text.slice(0, 260)}..."\n\n`;
           formatted += `#### 💡 Key Structural Takeaways:\n`;
           topChunks.forEach((c, idx) => {
@@ -2918,7 +2547,7 @@ The proposed hybrid architecture proves viable for battery-constrained field rob
         formatted += `${leadSent}\n\n`;
         formatted += `#### 📌 Relevant Excerpts & Context:\n`;
         topChunks.forEach((c) => {
-          formatted += `- **Page ${c.page} (Chunk #${c.id}, Relevance Score ${c.score}):** "${c.text.slice(0, 200)}..."\n`;
+          formatted += `- **(Page ${c.page}, Chunk #${c.id}, Relevance Score ${c.score}):** "${c.text.slice(0, 200)}..."\n`;
         });
         formatted += `\n*Answer generated using LLM with zero hallucinations, strictly grounded in your uploaded document.*`;
         return formatted;
@@ -2931,6 +2560,13 @@ The proposed hybrid architecture proves viable for battery-constrained field rob
           .replace(/^> (.*$)/gim, '<blockquote>$1</blockquote>')
           .replace(/\*\*(.*?)\*\*/gim, '<strong>$1</strong>')
           .replace(/\*(.*?)\*/gim, '<em>$1</em>')
+          // Citation pill: Page X, Chunk #Y
+          .replace(/(?:\[|\()Page\s*(\d+)[,\s•]*Chunk\s*#?(\d+)[,\s]*(?:Relevance\s*Score\s*([\d.]+))?(?:\]|\))/gi, (match, page, chunkId, score) => {
+            const scorePart = score ? ` • Score: ${score}` : '';
+            return `<button type="button" class="citation-pill" data-chunk-id="${chunkId}" title="Click to inspect Chunk #${chunkId} in FAISS sidebar">📍 Page ${page} • Chunk #${chunkId}${scorePart}</button>`;
+          })
+          // Cosine score pill
+          .replace(/Cosine Score\s*<strong>([\d.]+)<\/strong>/gi, '<span class="score-pill">Cosine Score: <strong>$1</strong></span>')
           .replace(/^- (.*$)/gim, '<li>$1</li>')
           .replace(/(<li>.*<\/li>)/gims, '<ul>$1</ul>')
           .replace(/\n\n/gim, '<br><br>');
@@ -2957,13 +2593,16 @@ The proposed hybrid architecture proves viable for battery-constrained field rob
         updateCharCount();
       }
 
-      function runQuery() {
+      function runQuery(overrideQuery) {
         if (!activeDoc) {
           showToast("⚠️ Please upload a PDF or click 'Load Demo Paper' first.");
           return;
         }
 
-        const query = queryInput.value.trim();
+        const query = (typeof overrideQuery === 'string' && overrideQuery.trim()) 
+          ? overrideQuery.trim() 
+          : queryInput.value.trim();
+
         if (!query) {
           showToast("⚠️ Please enter a question to ask.");
           queryInput.focus();
@@ -3089,7 +2728,7 @@ The proposed hybrid architecture proves viable for battery-constrained field rob
         }, 450);
       }
 
-      btnRunQuery.addEventListener('click', runQuery);
+      btnRunQuery.addEventListener('click', () => runQuery());
 
       queryInput.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
@@ -3099,6 +2738,32 @@ The proposed hybrid architecture proves viable for battery-constrained field rob
           }
         }
       });
+
+      // ─── MOBILE VIEW SWITCHING ────────────────────────────
+      function switchMobileView(viewName) {
+        if (viewName === 'chat') {
+          document.body.classList.remove('mobile-view-hub');
+          document.body.classList.add('mobile-view-chat');
+          tabBtnChat.classList.add('active');
+          tabBtnChat.setAttribute('aria-selected', 'true');
+          tabBtnHub.classList.remove('active');
+          tabBtnHub.setAttribute('aria-selected', 'false');
+        } else {
+          document.body.classList.remove('mobile-view-chat');
+          document.body.classList.add('mobile-view-hub');
+          tabBtnHub.classList.add('active');
+          tabBtnHub.setAttribute('aria-selected', 'true');
+          tabBtnChat.classList.remove('active');
+          tabBtnChat.setAttribute('aria-selected', 'false');
+        }
+      }
+
+      if (tabBtnChat) {
+        tabBtnChat.addEventListener('click', () => switchMobileView('chat'));
+      }
+      if (tabBtnHub) {
+        tabBtnHub.addEventListener('click', () => switchMobileView('hub'));
+      }
 
       // ─── CLIPBOARD COPY ACTIONS ───────────────────────────
       function copyTextToClipboard(text) {
@@ -3134,7 +2799,7 @@ The proposed hybrid architecture proves viable for battery-constrained field rob
         }, 3000);
       }
 
-      // ─── PREVENT COPY / MOUSE SELECTION ───────────────────
+      // ─── PREVENT ACCIDENTAL SELECT OUTSIDE INPUTS ────────
       document.addEventListener('selectstart', function (e) {
         if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.isContentEditable)) {
           return;

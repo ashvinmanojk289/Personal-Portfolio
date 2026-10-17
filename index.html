@@ -15,9 +15,9 @@
   <meta property="og:description"
     content="Premium AI/ML research engineer portfolio focused on multimodal intelligent systems, graph learning, medical AI, and transformer architectures.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://ashvinmanojk289.github.io/">
+  <meta property="og:url" content="https://ashvinmanojk.vercel.app/">
   <meta property="og:image" content="assets/profile.png">
-  <link rel="canonical" href="https://ashvinmanojk289.github.io/">
+  <link rel="canonical" href="https://ashvinmanojk.vercel.app/">
   <meta name="theme-color" content="#0F1013">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="stylesheet" href="style.css">
@@ -27,11 +27,10 @@
   <link rel="dns-prefetch" href="https://getform.io">
   <link rel="dns-prefetch" href="https://unpkg.com">
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap"
     rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.6.2/dist/fuse.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script defer src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
 </head>
 
 <body>
@@ -48,11 +47,11 @@
     <div class="spinner"></div>
   </div>
 
-  <!-- AI Particle Background -->
+  <!-- AI Architectural & Neural Connectome Background Canvas -->
   <canvas id="ai-bg" aria-hidden="true"></canvas>
 
   <!-- ═══════════════════════════════════════
-       NAVBAR
+       FLOATING HUD DOCK NAVBAR
   ═══════════════════════════════════════ -->
   <header class="navbar" id="navbar">
     <div class="nav-container">
@@ -61,19 +60,22 @@
         <span class="nav-logo-dot" aria-hidden="true">.</span>
       </a>
 
-      <button class="nav-hamburger" id="navHamburger" aria-label="Toggle navigation menu" aria-expanded="false"
-        aria-controls="navMenu">
-        <span></span><span></span><span></span>
-      </button>
+      <!-- Mobile Action Controls & Hamburger Toggle -->
+      <div class="nav-mobile-controls">
+        <button type="button" class="nav-icon-btn pulse-highlight" id="assistantFabMobile" aria-expanded="false"
+          aria-controls="assistantPanel" aria-label="Open AI Portfolio Assistant" title="AI Research Assistant">
+          <ion-icon name="sparkles-outline" aria-hidden="true"></ion-icon>
+        </button>
 
-      <!-- Mobile assistant button (shown outside hamburger on small screens) -->
-      <button type="button" class="nav-icon-btn pulse-highlight" id="assistantFabMobile" aria-expanded="false"
-        aria-controls="assistantPanel" aria-label="Open AI Portfolio Assistant" title="AI Research Assistant">
-        <ion-icon name="sparkles-outline" aria-hidden="true"></ion-icon>
-      </button>
+        <button class="nav-hamburger" id="navHamburger" aria-label="Toggle navigation menu" aria-expanded="false"
+          aria-controls="navMenu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
 
       <div class="nav-menu" id="navMenu" role="navigation" aria-label="Primary navigation">
         <ul class="nav-list">
+          <div class="nav-active-pill" id="navActivePill" aria-hidden="true"></div>
           <li><a href="#home" class="nav-link active" data-nav-link="home">Home</a></li>
           <li><a href="#about" class="nav-link" data-nav-link="about">About</a></li>
           <li><a href="#projects" class="nav-link" data-nav-link="projects">Projects</a></li>
@@ -93,258 +95,359 @@
   </header>
 
   <!-- ═══════════════════════════════════════
-       HERO SECTION
+       HERO SECTION — ASYMMETRIC TELEMETRY CONSOLE
   ═══════════════════════════════════════ -->
   <section id="home" class="hero-section" aria-label="Introduction">
-    <div class="hero-container">
+    <div class="telemetry-deck-wrapper">
+      <div class="hero-telemetry-console">
 
-      <div class="hero-text" data-reveal="left">
-        <p class="hero-greeting">Hello<span class="accent-dot">.</span></p>
-        <p class="hero-subname">I'm <span class="hero-name-highlight">Ashvin Manoj</span></p>
-        <h1 class="hero-title"><span class="typing-effect"></span></h1>
-        <div class="hero-cta">
-          <a href="#contact" class="btn-primary" id="hero-cta-project">
-            Contact Me
-          </a>
-          <a href="assets/Ashvin Manoj Resume.pdf" class="btn-secondary" download id="hero-cta-resume">
-            My resume
-          </a>
+        <!-- Architectural Corner Coordinate Markers -->
+        <div class="console-corner corner-tl" aria-hidden="true">
+          <span class="corner-cross">+</span>
+          <span class="corner-coord">SYS.REF // 13.0827°N</span>
         </div>
-        <div class="hero-social">
-          <a href="https://www.linkedin.com/in/ashvinmanojk289" target="_blank" rel="noopener noreferrer"
-            class="hero-social-link" aria-label="LinkedIn profile">
-            <ion-icon name="logo-linkedin"></ion-icon>
-          </a>
-          <a href="https://github.com/ashvinmanojk289" target="_blank" rel="noopener noreferrer"
-            class="hero-social-link" aria-label="GitHub profile">
-            <ion-icon name="logo-github"></ion-icon>
-          </a>
-          <a href="mailto:ashvinmanojk@gmail.com" class="hero-social-link" aria-label="Email Ashvin">
-            <ion-icon name="mail-outline"></ion-icon>
-          </a>
+        <div class="console-corner corner-tr" aria-hidden="true">
+          <span class="corner-coord">TEL.ID // DECK-01</span>
+          <span class="corner-cross">+</span>
         </div>
-      </div>
+        <div class="console-corner corner-bl" aria-hidden="true">
+          <span class="corner-cross">+</span>
+          <span class="corner-coord">GRID.CAL // 28PX</span>
+        </div>
+        <div class="console-corner corner-br" aria-hidden="true">
+          <span class="corner-coord">STAT // OPTIMAL</span>
+          <span class="corner-cross">+</span>
+        </div>
 
-      <div class="hero-image" data-reveal="right">
-        <div class="cyber-hero-visual">
-          <!-- Layer 1: Ambient Neon Glow Core -->
-          <div class="glow-core" aria-hidden="true"></div>
+        <!-- Telemetry Status Ribbon -->
+        <div class="console-status-ribbon" aria-hidden="true">
+          <div class="ribbon-col ribbon-left">
+            <span class="status-indicator-led"></span>
+            <span class="ribbon-text">CORE TELEMETRY DECK // ONLINE</span>
+          </div>
+          <div class="ribbon-col ribbon-center">
+            <span class="ribbon-meta">INTERACTIVE 2D ARCHITECTURAL CANVAS ACTIVE</span>
+          </div>
+          <div class="ribbon-col ribbon-right">
+            <span class="ribbon-meta">SEC // ANODIZED TITANIUM DECK</span>
+            <span class="ribbon-sep">|</span>
+            <span class="ribbon-meta">SIGNAL AMBER CALIBRATED</span>
+          </div>
+        </div>
 
-          <!-- Layer 2: Rotating Technical Orbit Rings (SVG Dial) -->
-          <svg class="cyber-dial" viewBox="0 0 450 450" fill="none" aria-hidden="true">
-            <!-- Outer thin orbit -->
-            <circle cx="225" cy="225" r="215" stroke="rgba(255, 255, 255, 0.08)" stroke-width="1" />
-            <!-- Dashed rotating tech ring -->
-            <circle class="rotating-ring" cx="225" cy="225" r="195" stroke="rgba(249, 115, 22, 0.4)" stroke-width="1.5"
-              stroke-dasharray="10 16" />
-            <!-- Inner accent arc -->
-            <circle cx="225" cy="225" r="175" stroke="rgba(249, 115, 22, 0.2)" stroke-width="1"
-              stroke-dasharray="120 400" />
-            <!-- Technical Crosshair Ticks -->
-            <line x1="225" y1="5" x2="225" y2="15" stroke="#f97316" stroke-width="2" />
-            <line x1="225" y1="435" x2="225" y2="445" stroke="#f97316" stroke-width="2" />
-            <line x1="5" y1="225" x2="15" y2="225" stroke="#f97316" stroke-width="2" />
-            <line x1="435" y1="225" x2="445" y2="225" stroke="#f97316" stroke-width="2" />
-          </svg>
+        <div class="hero-container">
 
-          <!-- Layer 3: Profile Cutout with Bottom Fade -->
-          <div class="cutout-wrapper">
-            <div class="cutout-backdrop">
-              <!-- Atmospheric Tech Grid Pattern -->
-              <div class="grid-texture" aria-hidden="true"></div>
-
-              <!-- Connected Neural Network / Graph Nodes -->
-              <svg class="neural-graph-svg" viewBox="0 0 330 330" fill="none" aria-hidden="true">
-                <!-- Connecting Graph Edges (Orange & Cyan) -->
-                <line x1="60" y1="80" x2="165" y2="45" stroke="rgba(249, 115, 22, 0.35)" stroke-width="1.2"
-                  stroke-dasharray="3 3" />
-                <line x1="165" y1="45" x2="270" y2="90" stroke="rgba(249, 115, 22, 0.35)" stroke-width="1.2" />
-                <line x1="60" y1="80" x2="100" y2="180" stroke="rgba(56, 189, 248, 0.3)" stroke-width="1.2" />
-                <line x1="270" y1="90" x2="240" y2="190" stroke="rgba(56, 189, 248, 0.3)" stroke-width="1.2" />
-                <line x1="100" y1="180" x2="165" y2="140" stroke="rgba(249, 115, 22, 0.25)" stroke-width="1" />
-                <line x1="240" y1="190" x2="165" y2="140" stroke="rgba(249, 115, 22, 0.25)" stroke-width="1" />
-                <line x1="165" y1="45" x2="165" y2="140" stroke="rgba(249, 115, 22, 0.4)" stroke-width="1.5" />
-
-                <!-- Graph Nodes (Pulsing Dots) -->
-                <circle cx="165" cy="45" r="4.5" fill="#f97316" class="pulse-node node-1" />
-                <circle cx="60" cy="80" r="3.5" fill="#38bdf8" class="pulse-node node-2" />
-                <circle cx="270" cy="90" r="3.5" fill="#f97316" class="pulse-node node-3" />
-                <circle cx="100" cy="180" r="3" fill="#38bdf8" class="pulse-node node-4" />
-                <circle cx="240" cy="190" r="3" fill="#34d399" class="pulse-node node-5" />
-                <circle cx="165" cy="140" r="5" fill="#f97316" class="pulse-node node-hub" />
-              </svg>
+          <!-- Left Console: Text & Actions -->
+          <div class="hero-text" data-reveal="left">
+            <div class="hero-telemetry-tag-wrapper">
+              <span class="telemetry-sys-id">[SYS.INIT]</span>
+              <p class="hero-greeting"><span class="telemetry-prompt">#</span>Hello<span class="accent-dot">.</span></p>
             </div>
-            <img src="assets/profile.png" alt="Ashvin Manoj" class="profile-cutout" />
-            <div class="bottom-gradient-fade"></div>
+
+            <p class="hero-subname">I'm <span class="hero-name-highlight">Ashvin Manoj</span></p>
+
+            <!-- Sleek Recessed Terminal Pill for Dynamic Role Typing -->
+            <div class="hero-terminal-pill">
+              <span class="terminal-prompt" aria-hidden="true">&gt;</span>
+              <h1 class="hero-title"><span class="typing-effect"></span></h1>
+              <span class="terminal-cursor" aria-hidden="true">_</span>
+            </div>
+
+            <div class="hero-cta">
+              <a href="#contact" class="btn-primary" id="hero-cta-project">
+                Contact Me
+              </a>
+              <a href="assets/Ashvin Manoj Resume.pdf" class="btn-secondary" download id="hero-cta-resume">
+                My resume
+              </a>
+            </div>
+
+            <div class="hero-social">
+              <a href="https://www.linkedin.com/in/ashvinmanojk289" target="_blank" rel="noopener noreferrer"
+                class="hero-social-link" aria-label="LinkedIn profile" title="LinkedIn">
+                <ion-icon name="logo-linkedin"></ion-icon>
+              </a>
+              <a href="https://github.com/ashvinmanojk289" target="_blank" rel="noopener noreferrer"
+                class="hero-social-link" aria-label="GitHub profile" title="GitHub">
+                <ion-icon name="logo-github"></ion-icon>
+              </a>
+              <a href="mailto:ashvinmanojk@gmail.com" class="hero-social-link" aria-label="Email Ashvin" title="Email">
+                <ion-icon name="mail-outline"></ion-icon>
+              </a>
+            </div>
           </div>
 
-          <!-- Layer 4: Glassmorphic Floating HUD Chips -->
-          <div class="hud-chip chip-aiml">
-            <span class="chip-glow-dot"></span>
-            <span class="chip-text">AI &amp; Deep Learning</span>
+          <!-- Right Console: Portrait & Orbital Telemetry Nodes -->
+          <div class="hero-image" data-reveal="right">
+            <div class="cyber-hero-visual">
+
+              <!-- Subtle Amber Core Atmosphere -->
+              <div class="glow-core" aria-hidden="true"></div>
+
+              <!-- Ultra-Crisp Concentric Instrument Rings, Degree Ticks & Vector Callout Lines -->
+              <svg class="cyber-dial" viewBox="0 0 520 520" fill="none" aria-hidden="true">
+                <!-- Outer 1px Coordinate Ring -->
+                <circle cx="260" cy="260" r="248" stroke="rgba(255, 255, 255, 0.08)" stroke-width="1" />
+
+                <!-- Calibrated Instrument Ring with Degree Ticks -->
+                <circle class="rotating-ring" cx="260" cy="260" r="228" stroke="rgba(249, 115, 22, 0.32)"
+                  stroke-width="1" stroke-dasharray="2 12" />
+
+                <!-- Inner Precision Reticle -->
+                <circle cx="260" cy="260" r="200" stroke="rgba(255, 255, 255, 0.05)" stroke-width="1" />
+                <circle cx="260" cy="260" r="182" stroke="rgba(249, 115, 22, 0.2)" stroke-width="1"
+                  stroke-dasharray="80 180" />
+
+                <!-- Cardinal Coordinate Crosshairs -->
+                <line x1="260" y1="6" x2="260" y2="24" stroke="#F97316" stroke-width="1.5" />
+                <line x1="260" y1="496" x2="260" y2="514" stroke="#F97316" stroke-width="1.5" />
+                <line x1="6" y1="260" x2="24" y2="260" stroke="#F97316" stroke-width="1.5" />
+                <line x1="496" y1="260" x2="514" y2="260" stroke="#F97316" stroke-width="1.5" />
+
+                <!-- Sub-cardinal Degree Tick Marks (45°, 135°, 225°, 315°) -->
+                <line x1="84" y1="84" x2="96" y2="96" stroke="rgba(255,255,255,0.22)" stroke-width="1" />
+                <line x1="436" y1="84" x2="424" y2="96" stroke="rgba(255,255,255,0.22)" stroke-width="1" />
+                <line x1="84" y1="436" x2="96" y2="424" stroke="rgba(255,255,255,0.22)" stroke-width="1" />
+                <line x1="436" y1="436" x2="424" y2="424" stroke="rgba(255,255,255,0.22)" stroke-width="1" />
+
+                <!-- Telemetry Degree Markings -->
+                <text x="260" y="38" fill="#94A3B8" font-family="'JetBrains Mono', monospace" font-size="8"
+                  text-anchor="middle" letter-spacing="1">000°</text>
+                <text x="484" y="263" fill="#94A3B8" font-family="'JetBrains Mono', monospace" font-size="8"
+                  text-anchor="middle" letter-spacing="1">090°</text>
+                <text x="260" y="488" fill="#94A3B8" font-family="'JetBrains Mono', monospace" font-size="8"
+                  text-anchor="middle" letter-spacing="1">180°</text>
+                <text x="36" y="263" fill="#94A3B8" font-family="'JetBrains Mono', monospace" font-size="8"
+                  text-anchor="middle" letter-spacing="1">270°</text>
+
+                <!-- Vector Callout Hairlines Connecting to HUD Badges -->
+                <!-- Callout to top-left AI & Deep Learning -->
+                <path d="M 132 132 L 80 84 L 14 84" stroke="rgba(249, 115, 22, 0.45)" stroke-width="1" fill="none" />
+                <circle cx="132" cy="132" r="2.5" fill="#F97316" />
+                <circle cx="14" cy="84" r="2" fill="#F97316" />
+
+                <!-- Callout to top-right NLP + LLM -->
+                <path d="M 388 132 L 440 84 L 506 84" stroke="rgba(16, 185, 129, 0.45)" stroke-width="1" fill="none" />
+                <circle cx="388" cy="132" r="2.5" fill="#10B981" />
+                <circle cx="506" cy="84" r="2" fill="#10B981" />
+
+                <!-- Callout to bottom-left Graph Learning -->
+                <path d="M 132 388 L 80 436 L 14 436" stroke="rgba(14, 165, 233, 0.45)" stroke-width="1" fill="none" />
+                <circle cx="132" cy="388" r="2.5" fill="#0EA5E9" />
+                <circle cx="14" cy="436" r="2" fill="#0EA5E9" />
+
+                <!-- Callout to bottom-right Game Dev & AI -->
+                <path d="M 388 388 L 440 436 L 506 436" stroke="rgba(168, 85, 247, 0.45)" stroke-width="1"
+                  fill="none" />
+                <circle cx="388" cy="388" r="2.5" fill="#A855F7" />
+                <circle cx="506" cy="436" r="2" fill="#A855F7" />
+              </svg>
+
+              <!-- Profile Frame Aperture -->
+              <div class="cutout-wrapper">
+                <div class="cutout-backdrop">
+                  <!-- Atmospheric Tech Coordinate Grid Pattern -->
+                  <div class="grid-texture" aria-hidden="true"></div>
+
+                  <!-- Connected Neural Network / Graph Nodes -->
+                  <svg class="neural-graph-svg" viewBox="0 0 330 330" fill="none" aria-hidden="true">
+                    <!-- Connecting Graph Edges -->
+                    <line x1="60" y1="80" x2="165" y2="45" stroke="rgba(249, 115, 22, 0.35)" stroke-width="1.2"
+                      stroke-dasharray="3 3" />
+                    <line x1="165" y1="45" x2="270" y2="90" stroke="rgba(249, 115, 22, 0.35)" stroke-width="1.2" />
+                    <line x1="60" y1="80" x2="100" y2="180" stroke="rgba(56, 189, 248, 0.3)" stroke-width="1.2" />
+                    <line x1="270" y1="90" x2="240" y2="190" stroke="rgba(56, 189, 248, 0.3)" stroke-width="1.2" />
+                    <line x1="100" y1="180" x2="165" y2="140" stroke="rgba(249, 115, 22, 0.25)" stroke-width="1" />
+                    <line x1="240" y1="190" x2="165" y2="140" stroke="rgba(249, 115, 22, 0.25)" stroke-width="1" />
+                    <line x1="165" y1="45" x2="165" y2="140" stroke="rgba(249, 115, 22, 0.4)" stroke-width="1.5" />
+
+                    <!-- Graph Nodes (Pulsing Dots) -->
+                    <circle cx="165" cy="45" r="4.5" fill="#f97316" class="pulse-node node-1" />
+                    <circle cx="60" cy="80" r="3.5" fill="#38bdf8" class="pulse-node node-2" />
+                    <circle cx="270" cy="90" r="3.5" fill="#f97316" class="pulse-node node-3" />
+                    <circle cx="100" cy="180" r="3" fill="#38bdf8" class="pulse-node node-4" />
+                    <circle cx="240" cy="190" r="3" fill="#34d399" class="pulse-node node-5" />
+                    <circle cx="165" cy="140" r="5" fill="#f97316" class="pulse-node node-hub" />
+                  </svg>
+                </div>
+                <img src="assets/profile.png" alt="Ashvin Manoj" class="profile-cutout" />
+                <div class="bottom-gradient-fade"></div>
+              </div>
+
+              <!-- 4 Dark-Glass HUD Telemetry Cards with Status LEDs & JetBrains Mono Labels -->
+              <div class="hud-chip chip-aiml">
+                <span class="chip-glow-dot" aria-hidden="true"></span>
+                <span class="chip-telemetry-meta">SYS.DL</span>
+                <span class="chip-text">AI &amp; Deep Learning</span>
+              </div>
+
+              <div class="hud-chip chip-graph">
+                <span class="chip-glow-dot cyan" aria-hidden="true"></span>
+                <span class="chip-telemetry-meta">GNN.01</span>
+                <span class="chip-text">Graph Learning</span>
+              </div>
+
+              <div class="hud-chip chip-nlp">
+                <span class="chip-glow-dot emerald" aria-hidden="true"></span>
+                <span class="chip-telemetry-meta">LLM.CTX</span>
+                <span class="chip-text">NLP + LLM</span>
+              </div>
+
+              <div class="hud-chip chip-gamedev">
+                <span class="chip-glow-dot violet" aria-hidden="true"></span>
+                <span class="chip-telemetry-meta">RT.SIM</span>
+                <span class="chip-text">Game Dev &amp; AI</span>
+              </div>
+            </div>
           </div>
 
-          <div class="hud-chip chip-graph">
-            <span class="chip-glow-dot cyan"></span>
-            <span class="chip-text">Graph Learning</span>
-          </div>
+        </div>
 
-          <div class="hud-chip chip-nlp">
-            <span class="chip-glow-dot emerald"></span>
-            <span class="chip-text">NLP + LLM</span>
+        <!-- Embedded Infinite Skill Ticker Strip on Bottom Structural Border of Hero Console -->
+        <div class="skills-marquee-wrap" aria-label="Technical skills">
+          <div class="skills-marquee-header-strip">
+            <span class="ticker-label"><span class="ticker-dot"></span>CORE CAPABILITIES &amp; TECH STACK</span>
+            <span class="ticker-spec">BUFFER: REALTIME MARQUEE // 32 TOKENS</span>
           </div>
-
-          <div class="hud-chip chip-gamedev">
-            <span class="chip-glow-dot violet"></span>
-            <span class="chip-text">Game Dev &amp; AI</span>
+          <div class="skills-marquee-track" aria-hidden="true">
+            <div class="skills-marquee-inner">
+              <!-- AI & Machine Learning -->
+              <span>Python</span>
+              <span class="marquee-sep">·</span>
+              <span>PyTorch</span>
+              <span class="marquee-sep">·</span>
+              <span>Graph Learning</span>
+              <span class="marquee-sep">·</span>
+              <span>HuggingFace</span>
+              <span class="marquee-sep">·</span>
+              <span>NLP</span>
+              <span class="marquee-sep">·</span>
+              <span>RAG</span>
+              <span class="marquee-sep">·</span>
+              <span>LangChain</span>
+              <span class="marquee-sep">·</span>
+              <span>ChromaDB</span>
+              <span class="marquee-sep">·</span>
+              <span>Computer Vision</span>
+              <span class="marquee-sep">·</span>
+              <span>Explainable AI</span>
+              <span class="marquee-sep">·</span>
+              <span>Scikit-Learn</span>
+              <span class="marquee-sep">·</span>
+              <!-- Web Development -->
+              <span>HTML · CSS · JavaScript</span>
+              <span class="marquee-sep">·</span>
+              <span>React.js</span>
+              <span class="marquee-sep">·</span>
+              <span>Next.js</span>
+              <span class="marquee-sep">·</span>
+              <span>FastAPI</span>
+              <span class="marquee-sep">·</span>
+              <span>Spring Boot</span>
+              <span class="marquee-sep">·</span>
+              <span>PostgreSQL &amp; SQL</span>
+              <span class="marquee-sep">·</span>
+              <span>REST APIs</span>
+              <span class="marquee-sep">·</span>
+              <!-- Game Development -->
+              <span>Unity &amp; C#</span>
+              <span class="marquee-sep">·</span>
+              <span>Unreal Engine</span>
+              <span class="marquee-sep">·</span>
+              <span>Game AI &amp; Pathfinding</span>
+              <span class="marquee-sep">·</span>
+              <span>3D Math &amp; Shaders</span>
+              <span class="marquee-sep">·</span>
+              <span>Godot Engine</span>
+              <span class="marquee-sep">·</span>
+              <!-- Robotics & Systems -->
+              <span>C &amp; C++</span>
+              <span class="marquee-sep">·</span>
+              <span>ROS</span>
+              <span class="marquee-sep">·</span>
+              <span>Arduino &amp; Firmware</span>
+              <span class="marquee-sep">·</span>
+              <span>Edge AI</span>
+              <span class="marquee-sep">·</span>
+              <!-- Tools -->
+              <span>Git</span>
+              <span class="marquee-sep">·</span>
+              <span>Supabase</span>
+              <span class="marquee-sep">·</span>
+              <span>RabbitMQ</span>
+              <span class="marquee-sep">·</span>
+              <!-- duplicate for seamless loop -->
+              <span>Python</span>
+              <span class="marquee-sep">·</span>
+              <span>PyTorch</span>
+              <span class="marquee-sep">·</span>
+              <span>Graph Learning</span>
+              <span class="marquee-sep">·</span>
+              <span>HuggingFace</span>
+              <span class="marquee-sep">·</span>
+              <span>NLP</span>
+              <span class="marquee-sep">·</span>
+              <span>RAG</span>
+              <span class="marquee-sep">·</span>
+              <span>LangChain</span>
+              <span class="marquee-sep">·</span>
+              <span>ChromaDB</span>
+              <span class="marquee-sep">·</span>
+              <span>Computer Vision</span>
+              <span class="marquee-sep">·</span>
+              <span>Explainable AI</span>
+              <span class="marquee-sep">·</span>
+              <span>Scikit-Learn</span>
+              <span class="marquee-sep">·</span>
+              <!-- Web Development -->
+              <span>HTML · CSS · JavaScript</span>
+              <span class="marquee-sep">·</span>
+              <span>React.js</span>
+              <span class="marquee-sep">·</span>
+              <span>Next.js</span>
+              <span class="marquee-sep">·</span>
+              <span>FastAPI</span>
+              <span class="marquee-sep">·</span>
+              <span>Spring Boot</span>
+              <span class="marquee-sep">·</span>
+              <span>PostgreSQL &amp; SQL</span>
+              <span class="marquee-sep">·</span>
+              <span>REST APIs</span>
+              <span class="marquee-sep">·</span>
+              <!-- Game Development -->
+              <span>Unity &amp; C#</span>
+              <span class="marquee-sep">·</span>
+              <span>Unreal Engine</span>
+              <span class="marquee-sep">·</span>
+              <span>Game AI &amp; Pathfinding</span>
+              <span class="marquee-sep">·</span>
+              <span>3D Math &amp; Shaders</span>
+              <span class="marquee-sep">·</span>
+              <span>Godot Engine</span>
+              <span class="marquee-sep">·</span>
+              <!-- Robotics & Systems -->
+              <span>C &amp; C++</span>
+              <span class="marquee-sep">·</span>
+              <span>ROS</span>
+              <span class="marquee-sep">·</span>
+              <span>Arduino &amp; Firmware</span>
+              <span class="marquee-sep">·</span>
+              <span>Edge AI</span>
+              <span class="marquee-sep">·</span>
+              <!-- Tools -->
+              <span>Git</span>
+              <span class="marquee-sep">·</span>
+              <span>Supabase</span>
+              <span class="marquee-sep">·</span>
+              <span>RabbitMQ</span>
+              <span class="marquee-sep">·</span>
+            </div>
           </div>
         </div>
+
       </div>
-
     </div>
-
-    <!-- Scroll indicator removed -->
   </section>
-
-  <!-- ═══════════════════════════════════════
-       SKILLS MARQUEE
-  ═══════════════════════════════════════ -->
-  <div class="skills-marquee-wrap" aria-label="Technical skills">
-    <div class="skills-marquee-track" aria-hidden="true">
-      <div class="skills-marquee-inner">
-        <!-- AI & Machine Learning -->
-        <span>Python</span>
-        <span class="marquee-sep">·</span>
-        <span>PyTorch</span>
-        <span class="marquee-sep">·</span>
-        <span>Graph Learning</span>
-        <span class="marquee-sep">·</span>
-        <span>HuggingFace</span>
-        <span class="marquee-sep">·</span>
-        <span>NLP</span>
-        <span class="marquee-sep">·</span>
-        <span>RAG</span>
-        <span class="marquee-sep">·</span>
-        <span>LangChain</span>
-        <span class="marquee-sep">·</span>
-        <span>ChromaDB</span>
-        <span class="marquee-sep">·</span>
-        <span>Computer Vision</span>
-        <span class="marquee-sep">·</span>
-        <span>Explainable AI</span>
-        <span class="marquee-sep">·</span>
-        <span>Scikit-Learn</span>
-        <span class="marquee-sep">·</span>
-        <!-- Web Development -->
-        <span>HTML · CSS · JavaScript</span>
-        <span class="marquee-sep">·</span>
-        <span>React.js</span>
-        <span class="marquee-sep">·</span>
-        <span>Next.js</span>
-        <span class="marquee-sep">·</span>
-        <span>FastAPI</span>
-        <span class="marquee-sep">·</span>
-        <span>Spring Boot</span>
-        <span class="marquee-sep">·</span>
-        <span>PostgreSQL &amp; SQL</span>
-        <span class="marquee-sep">·</span>
-        <span>REST APIs</span>
-        <span class="marquee-sep">·</span>
-        <!-- Game Development -->
-        <span>Unity &amp; C#</span>
-        <span class="marquee-sep">·</span>
-        <span>Unreal Engine</span>
-        <span class="marquee-sep">·</span>
-        <span>Game AI &amp; Pathfinding</span>
-        <span class="marquee-sep">·</span>
-        <span>3D Math &amp; Shaders</span>
-        <span class="marquee-sep">·</span>
-        <span>Godot Engine</span>
-        <span class="marquee-sep">·</span>
-        <!-- Robotics & Systems -->
-        <span>C &amp; C++</span>
-        <span class="marquee-sep">·</span>
-        <span>ROS</span>
-        <span class="marquee-sep">·</span>
-        <span>Arduino &amp; Firmware</span>
-        <span class="marquee-sep">·</span>
-        <span>Edge AI</span>
-        <span class="marquee-sep">·</span>
-        <!-- Tools -->
-        <span>Git</span>
-        <span class="marquee-sep">·</span>
-        <span>Supabase</span>
-        <span class="marquee-sep">·</span>
-        <span>RabbitMQ</span>
-        <span class="marquee-sep">·</span>
-        <!-- duplicate for seamless loop -->
-        <span>Python</span>
-        <span class="marquee-sep">·</span>
-        <span>PyTorch</span>
-        <span class="marquee-sep">·</span>
-        <span>Graph Learning</span>
-        <span class="marquee-sep">·</span>
-        <span>HuggingFace</span>
-        <span class="marquee-sep">·</span>
-        <span>NLP</span>
-        <span class="marquee-sep">·</span>
-        <span>RAG</span>
-        <span class="marquee-sep">·</span>
-        <span>LangChain</span>
-        <span class="marquee-sep">·</span>
-        <span>ChromaDB</span>
-        <span class="marquee-sep">·</span>
-        <span>Computer Vision</span>
-        <span class="marquee-sep">·</span>
-        <span>Explainable AI</span>
-        <span class="marquee-sep">·</span>
-        <span>Scikit-Learn</span>
-        <span class="marquee-sep">·</span>
-        <!-- Web Development -->
-        <span>HTML · CSS · JavaScript</span>
-        <span class="marquee-sep">·</span>
-        <span>React.js</span>
-        <span class="marquee-sep">·</span>
-        <span>Next.js</span>
-        <span class="marquee-sep">·</span>
-        <span>FastAPI</span>
-        <span class="marquee-sep">·</span>
-        <span>Spring Boot</span>
-        <span class="marquee-sep">·</span>
-        <span>PostgreSQL &amp; SQL</span>
-        <span class="marquee-sep">·</span>
-        <span>REST APIs</span>
-        <span class="marquee-sep">·</span>
-        <!-- Game Development -->
-        <span>Unity &amp; C#</span>
-        <span class="marquee-sep">·</span>
-        <span>Unreal Engine</span>
-        <span class="marquee-sep">·</span>
-        <span>Game AI &amp; Pathfinding</span>
-        <span class="marquee-sep">·</span>
-        <span>3D Math &amp; Shaders</span>
-        <span class="marquee-sep">·</span>
-        <span>Godot Engine</span>
-        <span class="marquee-sep">·</span>
-        <!-- Robotics & Systems -->
-        <span>C &amp; C++</span>
-        <span class="marquee-sep">·</span>
-        <span>ROS</span>
-        <span class="marquee-sep">·</span>
-        <span>Arduino &amp; Firmware</span>
-        <span class="marquee-sep">·</span>
-        <span>Edge AI</span>
-        <span class="marquee-sep">·</span>
-        <!-- Tools -->
-        <span>Git</span>
-        <span class="marquee-sep">·</span>
-        <span>Supabase</span>
-        <span class="marquee-sep">·</span>
-        <span>RabbitMQ</span>
-        <span class="marquee-sep">·</span>
-      </div>
-    </div>
-  </div>
 
   <!-- ═══════════════════════════════════════
        ABOUT SECTION
@@ -441,27 +544,33 @@
           <button type="button" class="stack-filter-btn" data-stack-filter="core-ai" role="tab" aria-selected="false">
             <span class="filter-dot"></span>
             <span>Core AI &amp; ML</span>
+            <span class="filter-count">08</span>
           </button>
           <button type="button" class="stack-filter-btn" data-stack-filter="game-dev" role="tab" aria-selected="false">
             <span class="filter-dot"></span>
             <span>Game Development</span>
+            <span class="filter-count">04</span>
           </button>
           <button type="button" class="stack-filter-btn" data-stack-filter="nlp-llm" role="tab" aria-selected="false">
             <span class="filter-dot"></span>
             <span>NLP &amp; LLMs</span>
+            <span class="filter-count">04</span>
           </button>
           <button type="button" class="stack-filter-btn" data-stack-filter="systems-robotics" role="tab"
             aria-selected="false">
             <span class="filter-dot"></span>
             <span>Robotics &amp; Systems</span>
+            <span class="filter-count">04</span>
           </button>
           <button type="button" class="stack-filter-btn" data-stack-filter="tool" role="tab" aria-selected="false">
             <span class="filter-dot"></span>
             <span>Tool</span>
+            <span class="filter-count">03</span>
           </button>
           <button type="button" class="stack-filter-btn" data-stack-filter="web-dev" role="tab" aria-selected="false">
             <span class="filter-dot"></span>
             <span>Web Development</span>
+            <span class="filter-count">05</span>
           </button>
         </div>
 
@@ -471,385 +580,433 @@
           <div class="periodic-grid-col">
             <div class="periodic-grid" id="periodicGrid">
               <!-- Element 01: 3D Math & Shaders -->
-              <button type="button" class="periodic-tile visible selected" data-id="3d" data-category="game-dev"
-                aria-label="3D Math &amp; Shaders (58% Confidence)">
+              <button type="button" class="periodic-tile visible" data-id="3d" data-category="game-dev"
+                aria-label="3D Math &amp; Shaders (58% Confidence · Novice)"
+                style="--tile-pct: 58%; --tile-conf: 0.58;">
                 <div class="tile-header">
                   <span class="tile-number">01</span>
                   <span class="tile-conf">58%</span>
                 </div>
                 <div class="tile-symbol">3d</div>
-                <div class="tile-name">3D Math &amp; Shaders</div>
+                <div class="tile-footer">
+                  <div class="tile-name">3D Math &amp; Shaders</div>
+                  <div class="tile-tier tier-novice">Novice</div>
+                </div>
                 <div class="tile-indicator"></div>
               </button>
 
               <!-- Element 02: Arduino & Firmware -->
               <button type="button" class="periodic-tile visible" data-id="ar" data-category="systems-robotics"
-                aria-label="Arduino &amp; Firmware (93% Confidence)">
+                aria-label="Arduino &amp; Firmware (93% Confidence · Mastery)"
+                style="--tile-pct: 93%; --tile-conf: 0.93;">
                 <div class="tile-header">
                   <span class="tile-number">02</span>
                   <span class="tile-conf">93%</span>
                 </div>
                 <div class="tile-symbol">Ar</div>
-                <div class="tile-name">Arduino &amp; Firmware</div>
+                <div class="tile-footer">
+                  <div class="tile-name">Arduino &amp; Firmware</div>
+                  <div class="tile-tier tier-mastery">Mastery</div>
+                </div>
                 <div class="tile-indicator"></div>
               </button>
 
               <!-- Element 03: C & C++ -->
               <button type="button" class="periodic-tile visible" data-id="cp" data-category="systems-robotics"
-                aria-label="C &amp; C++ (97% Confidence)">
+                aria-label="C &amp; C++ (97% Confidence · Mastery)" style="--tile-pct: 97%; --tile-conf: 0.97;">
                 <div class="tile-header">
                   <span class="tile-number">03</span>
                   <span class="tile-conf">97%</span>
                 </div>
                 <div class="tile-symbol">Cp</div>
-                <div class="tile-name">C &amp; C++</div>
+                <div class="tile-footer">
+                  <div class="tile-name">C &amp; C++</div>
+                  <div class="tile-tier tier-mastery">Mastery</div>
+                </div>
                 <div class="tile-indicator"></div>
               </button>
 
               <!-- Element 04: ChromaDB & FAISS -->
               <button type="button" class="periodic-tile visible" data-id="cd" data-category="nlp-llm"
-                aria-label="ChromaDB &amp; FAISS (78% Confidence)">
+                aria-label="ChromaDB &amp; FAISS (78% Confidence · Proficient)"
+                style="--tile-pct: 78%; --tile-conf: 0.78;">
                 <div class="tile-header">
                   <span class="tile-number">04</span>
                   <span class="tile-conf">78%</span>
                 </div>
                 <div class="tile-symbol">Cd</div>
-                <div class="tile-name">ChromaDB / FAISS</div>
+                <div class="tile-footer">
+                  <div class="tile-name">ChromaDB / FAISS</div>
+                  <div class="tile-tier tier-proficient">Proficient</div>
+                </div>
                 <div class="tile-indicator"></div>
               </button>
 
               <!-- Element 05: Computer Vision -->
               <button type="button" class="periodic-tile visible" data-id="cv" data-category="core-ai"
-                aria-label="Computer Vision (93% Confidence)">
+                aria-label="Computer Vision (93% Confidence · Mastery)" style="--tile-pct: 93%; --tile-conf: 0.93;">
                 <div class="tile-header">
                   <span class="tile-number">05</span>
                   <span class="tile-conf">93%</span>
                 </div>
                 <div class="tile-symbol">Cv</div>
-                <div class="tile-name">Computer Vision</div>
+                <div class="tile-footer">
+                  <div class="tile-name">Computer Vision</div>
+                  <div class="tile-tier tier-mastery">Mastery</div>
+                </div>
                 <div class="tile-indicator"></div>
               </button>
 
               <!-- Element 06: Edge AI -->
               <button type="button" class="periodic-tile visible" data-id="ed" data-category="systems-robotics"
-                aria-label="Edge AI (68% Confidence)">
+                aria-label="Edge AI (68% Confidence · Novice)" style="--tile-pct: 68%; --tile-conf: 0.68;">
                 <div class="tile-header">
                   <span class="tile-number">06</span>
                   <span class="tile-conf">68%</span>
                 </div>
                 <div class="tile-symbol">Ed</div>
-                <div class="tile-name">Edge AI</div>
+                <div class="tile-footer">
+                  <div class="tile-name">Edge AI</div>
+                  <div class="tile-tier tier-novice">Novice</div>
+                </div>
                 <div class="tile-indicator"></div>
               </button>
 
               <!-- Element 07: Explainable AI -->
               <button type="button" class="periodic-tile visible" data-id="xa" data-category="core-ai"
-                aria-label="Explainable AI (87% Confidence)">
+                aria-label="Explainable AI (87% Confidence · Advanced)" style="--tile-pct: 87%; --tile-conf: 0.87;">
                 <div class="tile-header">
                   <span class="tile-number">07</span>
                   <span class="tile-conf">87%</span>
                 </div>
                 <div class="tile-symbol">Xa</div>
-                <div class="tile-name">Explainable AI</div>
+                <div class="tile-footer">
+                  <div class="tile-name">Explainable AI</div>
+                  <div class="tile-tier tier-advanced">Advanced</div>
+                </div>
                 <div class="tile-indicator"></div>
               </button>
 
               <!-- Element 08: FastAPI -->
               <button type="button" class="periodic-tile visible" data-id="fa" data-category="web-dev"
-                aria-label="FastAPI (94% Confidence)">
+                aria-label="FastAPI (94% Confidence · Mastery)" style="--tile-pct: 94%; --tile-conf: 0.94;">
                 <div class="tile-header">
                   <span class="tile-number">08</span>
                   <span class="tile-conf">94%</span>
                 </div>
                 <div class="tile-symbol">Fa</div>
-                <div class="tile-name">FastAPI</div>
+                <div class="tile-footer">
+                  <div class="tile-name">FastAPI</div>
+                  <div class="tile-tier tier-mastery">Mastery</div>
+                </div>
                 <div class="tile-indicator"></div>
               </button>
 
               <!-- Element 09: Game AI -->
               <button type="button" class="periodic-tile visible" data-id="ga" data-category="game-dev"
-                aria-label="Game AI (82% Confidence)">
+                aria-label="Game AI (82% Confidence · Advanced)" style="--tile-pct: 82%; --tile-conf: 0.82;">
                 <div class="tile-header">
                   <span class="tile-number">09</span>
                   <span class="tile-conf">82%</span>
                 </div>
                 <div class="tile-symbol">Ga</div>
-                <div class="tile-name">Game AI</div>
+                <div class="tile-footer">
+                  <div class="tile-name">Game AI</div>
+                  <div class="tile-tier tier-advanced">Advanced</div>
+                </div>
                 <div class="tile-indicator"></div>
               </button>
 
               <!-- Element 10: Git -->
               <button type="button" class="periodic-tile visible" data-id="gt" data-category="tool"
-                aria-label="Git (85% Confidence)">
+                aria-label="Git (85% Confidence · Advanced)" style="--tile-pct: 85%; --tile-conf: 0.85;">
                 <div class="tile-header">
                   <span class="tile-number">10</span>
                   <span class="tile-conf">85%</span>
                 </div>
                 <div class="tile-symbol">Gt</div>
-                <div class="tile-name">Git</div>
+                <div class="tile-footer">
+                  <div class="tile-name">Git</div>
+                  <div class="tile-tier tier-advanced">Advanced</div>
+                </div>
                 <div class="tile-indicator"></div>
               </button>
 
               <!-- Element 11: Grad-CAM Saliency -->
               <button type="button" class="periodic-tile visible" data-id="gc" data-category="core-ai"
-                aria-label="Grad-CAM Saliency (80% Confidence)">
+                aria-label="Grad-CAM Saliency (80% Confidence · Advanced)" style="--tile-pct: 80%; --tile-conf: 0.80;">
                 <div class="tile-header">
                   <span class="tile-number">11</span>
                   <span class="tile-conf">80%</span>
                 </div>
                 <div class="tile-symbol">Gc</div>
-                <div class="tile-name">Grad-CAM</div>
+                <div class="tile-footer">
+                  <div class="tile-name">Grad-CAM</div>
+                  <div class="tile-tier tier-advanced">Advanced</div>
+                </div>
                 <div class="tile-indicator"></div>
               </button>
 
               <!-- Element 12: Graph Learning -->
               <button type="button" class="periodic-tile visible" data-id="gl" data-category="core-ai"
-                aria-label="Graph Learning (83% Confidence)">
+                aria-label="Graph Learning (83% Confidence · Advanced)" style="--tile-pct: 83%; --tile-conf: 0.83;">
                 <div class="tile-header">
                   <span class="tile-number">12</span>
                   <span class="tile-conf">83%</span>
                 </div>
                 <div class="tile-symbol">Gl</div>
-                <div class="tile-name">Graph Learning</div>
+                <div class="tile-footer">
+                  <div class="tile-name">Graph Learning</div>
+                  <div class="tile-tier tier-advanced">Advanced</div>
+                </div>
                 <div class="tile-indicator"></div>
               </button>
 
               <!-- Element 13: HTML · CSS · JavaScript -->
               <button type="button" class="periodic-tile visible" data-id="hc" data-category="web-dev"
-                aria-label="HTML · CSS · JavaScript (89% Confidence)">
+                aria-label="HTML · CSS · JavaScript (89% Confidence · Advanced)"
+                style="--tile-pct: 89%; --tile-conf: 0.89;">
                 <div class="tile-header">
                   <span class="tile-number">13</span>
                   <span class="tile-conf">89%</span>
                 </div>
                 <div class="tile-symbol">Hc</div>
-                <div class="tile-name">HTML · CSS · JS</div>
+                <div class="tile-footer">
+                  <div class="tile-name">HTML · CSS · JS</div>
+                  <div class="tile-tier tier-advanced">Advanced</div>
+                </div>
                 <div class="tile-indicator"></div>
               </button>
 
               <!-- Element 14: LangChain -->
               <button type="button" class="periodic-tile visible" data-id="lc" data-category="nlp-llm"
-                aria-label="LangChain (64% Confidence)">
+                aria-label="LangChain (64% Confidence · Novice)" style="--tile-pct: 64%; --tile-conf: 0.64;">
                 <div class="tile-header">
                   <span class="tile-number">14</span>
                   <span class="tile-conf">64%</span>
                 </div>
                 <div class="tile-symbol">Lc</div>
-                <div class="tile-name">LangChain</div>
+                <div class="tile-footer">
+                  <div class="tile-name">LangChain</div>
+                  <div class="tile-tier tier-novice">Novice</div>
+                </div>
                 <div class="tile-indicator"></div>
               </button>
 
               <!-- Element 15: NetworkX -->
               <button type="button" class="periodic-tile visible" data-id="nx" data-category="core-ai"
-                aria-label="NetworkX (72% Confidence)">
+                aria-label="NetworkX (72% Confidence · Proficient)" style="--tile-pct: 72%; --tile-conf: 0.72;">
                 <div class="tile-header">
                   <span class="tile-number">15</span>
                   <span class="tile-conf">72%</span>
                 </div>
                 <div class="tile-symbol">Nx</div>
-                <div class="tile-name">NetworkX</div>
+                <div class="tile-footer">
+                  <div class="tile-name">NetworkX</div>
+                  <div class="tile-tier tier-proficient">Proficient</div>
+                </div>
                 <div class="tile-indicator"></div>
               </button>
 
               <!-- Element 16: NLP -->
               <button type="button" class="periodic-tile visible" data-id="nl" data-category="nlp-llm"
-                aria-label="NLP (82% Confidence)">
+                aria-label="NLP (82% Confidence · Advanced)" style="--tile-pct: 82%; --tile-conf: 0.82;">
                 <div class="tile-header">
                   <span class="tile-number">16</span>
                   <span class="tile-conf">82%</span>
                 </div>
                 <div class="tile-symbol">Nl</div>
-                <div class="tile-name">NLP</div>
+                <div class="tile-footer">
+                  <div class="tile-name">NLP</div>
+                  <div class="tile-tier tier-advanced">Advanced</div>
+                </div>
                 <div class="tile-indicator"></div>
               </button>
 
               <!-- Element 17: Python -->
               <button type="button" class="periodic-tile visible" data-id="py" data-category="core-ai"
-                aria-label="Python (96% Confidence)">
+                aria-label="Python (96% Confidence · Mastery)" style="--tile-pct: 96%; --tile-conf: 0.96;">
                 <div class="tile-header">
                   <span class="tile-number">17</span>
                   <span class="tile-conf">96%</span>
                 </div>
                 <div class="tile-symbol">Py</div>
-                <div class="tile-name">Python</div>
+                <div class="tile-footer">
+                  <div class="tile-name">Python</div>
+                  <div class="tile-tier tier-mastery">Mastery</div>
+                </div>
                 <div class="tile-indicator"></div>
               </button>
 
               <!-- Element 18: PyTorch -->
               <button type="button" class="periodic-tile visible" data-id="pt" data-category="core-ai"
-                aria-label="PyTorch (86% Confidence)">
+                aria-label="PyTorch (86% Confidence · Advanced)" style="--tile-pct: 86%; --tile-conf: 0.86;">
                 <div class="tile-header">
                   <span class="tile-number">18</span>
                   <span class="tile-conf">86%</span>
                 </div>
                 <div class="tile-symbol">Pt</div>
-                <div class="tile-name">PyTorch</div>
+                <div class="tile-footer">
+                  <div class="tile-name">PyTorch</div>
+                  <div class="tile-tier tier-advanced">Advanced</div>
+                </div>
                 <div class="tile-indicator"></div>
               </button>
 
               <!-- Element 19: RabbitMQ -->
               <button type="button" class="periodic-tile visible" data-id="rm" data-category="tool"
-                aria-label="RabbitMQ (73% Confidence)">
+                aria-label="RabbitMQ (73% Confidence · Proficient)" style="--tile-pct: 73%; --tile-conf: 0.73;">
                 <div class="tile-header">
                   <span class="tile-number">19</span>
                   <span class="tile-conf">73%</span>
                 </div>
                 <div class="tile-symbol">Rm</div>
-                <div class="tile-name">RabbitMQ</div>
+                <div class="tile-footer">
+                  <div class="tile-name">RabbitMQ</div>
+                  <div class="tile-tier tier-proficient">Proficient</div>
+                </div>
                 <div class="tile-indicator"></div>
               </button>
 
               <!-- Element 20: React & Next.js -->
               <button type="button" class="periodic-tile visible" data-id="rc" data-category="web-dev"
-                aria-label="React &amp; Next.js (70% Confidence)">
+                aria-label="React &amp; Next.js (70% Confidence · Proficient)"
+                style="--tile-pct: 70%; --tile-conf: 0.70;">
                 <div class="tile-header">
                   <span class="tile-number">20</span>
                   <span class="tile-conf">70%</span>
                 </div>
                 <div class="tile-symbol">Rc</div>
-                <div class="tile-name">React &amp; Next.js</div>
+                <div class="tile-footer">
+                  <div class="tile-name">React &amp; Next.js</div>
+                  <div class="tile-tier tier-proficient">Proficient</div>
+                </div>
                 <div class="tile-indicator"></div>
               </button>
 
               <!-- Element 21: ROS -->
               <button type="button" class="periodic-tile visible" data-id="ro" data-category="systems-robotics"
-                aria-label="ROS (72% Confidence)">
+                aria-label="ROS (72% Confidence · Proficient)" style="--tile-pct: 72%; --tile-conf: 0.72;">
                 <div class="tile-header">
                   <span class="tile-number">21</span>
                   <span class="tile-conf">72%</span>
                 </div>
                 <div class="tile-symbol">Ro</div>
-                <div class="tile-name">ROS</div>
+                <div class="tile-footer">
+                  <div class="tile-name">ROS</div>
+                  <div class="tile-tier tier-proficient">Proficient</div>
+                </div>
                 <div class="tile-indicator"></div>
               </button>
 
               <!-- Element 22: Scikit-Learn -->
               <button type="button" class="periodic-tile visible" data-id="sk" data-category="core-ai"
-                aria-label="Scikit-Learn (85% Confidence)">
+                aria-label="Scikit-Learn (85% Confidence · Advanced)" style="--tile-pct: 85%; --tile-conf: 0.85;">
                 <div class="tile-header">
                   <span class="tile-number">22</span>
                   <span class="tile-conf">85%</span>
                 </div>
                 <div class="tile-symbol">Sk</div>
-                <div class="tile-name">Scikit-Learn</div>
+                <div class="tile-footer">
+                  <div class="tile-name">Scikit-Learn</div>
+                  <div class="tile-tier tier-advanced">Advanced</div>
+                </div>
                 <div class="tile-indicator"></div>
               </button>
 
               <!-- Element 23: Spring Boot -->
               <button type="button" class="periodic-tile visible" data-id="sb" data-category="web-dev"
-                aria-label="Spring Boot (64% Confidence)">
+                aria-label="Spring Boot (64% Confidence · Novice)" style="--tile-pct: 64%; --tile-conf: 0.64;">
                 <div class="tile-header">
                   <span class="tile-number">23</span>
                   <span class="tile-conf">64%</span>
                 </div>
                 <div class="tile-symbol">Sb</div>
-                <div class="tile-name">Spring Boot</div>
+                <div class="tile-footer">
+                  <div class="tile-name">Spring Boot</div>
+                  <div class="tile-tier tier-novice">Novice</div>
+                </div>
                 <div class="tile-indicator"></div>
               </button>
 
               <!-- Element 24: SQL & PostgreSQL -->
               <button type="button" class="periodic-tile visible" data-id="db" data-category="web-dev"
-                aria-label="SQL &amp; PostgreSQL (82% Confidence)">
+                aria-label="SQL &amp; PostgreSQL (82% Confidence · Advanced)"
+                style="--tile-pct: 82%; --tile-conf: 0.82;">
                 <div class="tile-header">
                   <span class="tile-number">24</span>
                   <span class="tile-conf">82%</span>
                 </div>
                 <div class="tile-symbol">Db</div>
-                <div class="tile-name">SQL &amp; PostgreSQL</div>
+                <div class="tile-footer">
+                  <div class="tile-name">SQL &amp; PostgreSQL</div>
+                  <div class="tile-tier tier-advanced">Advanced</div>
+                </div>
                 <div class="tile-indicator"></div>
               </button>
 
               <!-- Element 25: Supabase -->
               <button type="button" class="periodic-tile visible" data-id="su" data-category="tool"
-                aria-label="Supabase (80% Confidence)">
+                aria-label="Supabase (80% Confidence · Advanced)" style="--tile-pct: 80%; --tile-conf: 0.80;">
                 <div class="tile-header">
                   <span class="tile-number">25</span>
                   <span class="tile-conf">80%</span>
                 </div>
                 <div class="tile-symbol">Su</div>
-                <div class="tile-name">Supabase</div>
+                <div class="tile-footer">
+                  <div class="tile-name">Supabase</div>
+                  <div class="tile-tier tier-advanced">Advanced</div>
+                </div>
                 <div class="tile-indicator"></div>
               </button>
 
               <!-- Element 26: Unity & C# -->
               <button type="button" class="periodic-tile visible" data-id="un" data-category="game-dev"
-                aria-label="Unity &amp; C# (60% Confidence)">
+                aria-label="Unity &amp; C# (60% Confidence · Novice)" style="--tile-pct: 60%; --tile-conf: 0.60;">
                 <div class="tile-header">
                   <span class="tile-number">26</span>
                   <span class="tile-conf">60%</span>
                 </div>
                 <div class="tile-symbol">Un</div>
-                <div class="tile-name">Unity &amp; C#</div>
+                <div class="tile-footer">
+                  <div class="tile-name">Unity &amp; C#</div>
+                  <div class="tile-tier tier-novice">Novice</div>
+                </div>
                 <div class="tile-indicator"></div>
               </button>
 
               <!-- Element 27: Unreal Engine -->
               <button type="button" class="periodic-tile visible" data-id="ue" data-category="game-dev"
-                aria-label="Unreal Engine (40% Confidence)">
+                aria-label="Unreal Engine (40% Confidence · Novice)" style="--tile-pct: 40%; --tile-conf: 0.40;">
                 <div class="tile-header">
                   <span class="tile-number">27</span>
                   <span class="tile-conf">40%</span>
                 </div>
                 <div class="tile-symbol">Ue</div>
-                <div class="tile-name">Unreal Engine</div>
+                <div class="tile-footer">
+                  <div class="tile-name">Unreal Engine</div>
+                  <div class="tile-tier tier-novice">Novice</div>
+                </div>
                 <div class="tile-indicator"></div>
               </button>
 
               <!-- Element 28: Vector RAG -->
               <button type="button" class="periodic-tile visible" data-id="rg" data-category="nlp-llm"
-                aria-label="Vector RAG (75% Confidence)">
+                aria-label="Vector RAG (75% Confidence · Proficient)" style="--tile-pct: 75%; --tile-conf: 0.75;">
                 <div class="tile-header">
                   <span class="tile-number">28</span>
                   <span class="tile-conf">75%</span>
                 </div>
                 <div class="tile-symbol">Rg</div>
-                <div class="tile-name">Vector RAG</div>
+                <div class="tile-footer">
+                  <div class="tile-name">Vector RAG</div>
+                  <div class="tile-tier tier-proficient">Proficient</div>
+                </div>
                 <div class="tile-indicator"></div>
               </button>
             </div>
           </div>
 
-          <!-- Column 2: Detailed Inspector Card & Category Stack Summary -->
-          <div class="periodic-details-col">
-            <!-- Active Inspector Card -->
-            <div class="periodic-inspector-card" id="periodicInspector">
-              <div class="inspector-badge-row">
-                <div class="inspector-symbol-badge" id="inspSymbol">3d</div>
-                <div class="inspector-meta">
-                  <div class="inspector-top-line">
-                    <span class="inspector-atomic-num" id="inspNum">Atomic No. 01</span>
-                    <span class="inspector-category-pill" id="inspCategory">Game Development</span>
-                  </div>
-                  <h3 class="inspector-name" id="inspName">3D Math &amp; Shaders</h3>
-                </div>
-              </div>
-
-              <!-- Description Box -->
-              <div class="inspector-desc-section">
-                <div class="desc-heading">Description</div>
-                <p class="inspector-desc" id="inspDesc">
-                  Vector algebra, matrix transformations, quaternion rotations, rigid body kinematics, collision
-                  detection, and custom HLSL/Shader Graph surface shaders.
-                </p>
-              </div>
-
-              <div class="inspector-confidence-section">
-                <div class="confidence-header">
-                  <span class="confidence-label">Proficiency Confidence Index</span>
-                  <span class="confidence-value" id="inspConfidenceVal">58%</span>
-                </div>
-                <div class="confidence-bar-track">
-                  <div class="confidence-bar-fill" id="inspConfidenceBar" style="width: 58%;"></div>
-                </div>
-                <div class="confidence-tier-pill" id="inspTier">Novice • Vectors, Quaternions &amp; HLSL</div>
-              </div>
-
-              <div class="inspector-footer">
-                <span class="inspector-app-label">Key Applications:</span>
-                <span class="inspector-app-tags" id="inspProjects">Procedural Animation, Custom Surface Shaders, Physics
-                  Engines</span>
-              </div>
-            </div>
-          </div>
         </div>
 
         <!-- Mobile Grouped Categories View (Visible on Mobile Screens <= 768px) -->
@@ -1462,11 +1619,13 @@
             attention-guided cross-fusion for early Alzheimer's disease progression modeling.
           </p>
 
-          <div class="project-tech-row">
-            <span class="tech-pill">PyTorch</span>
-            <span class="tech-pill">Graph Neural Nets</span>
-            <span class="tech-pill">Graph Transformers</span>
-            <span class="tech-pill">Neuroinformatics</span>
+          <div class="project-docked-footer">
+            <div class="project-tech-row">
+              <span class="tech-pill">PyTorch</span>
+              <span class="tech-pill">Graph Neural Nets</span>
+              <span class="tech-pill">Graph Transformers</span>
+              <span class="tech-pill">Neuroinformatics</span>
+            </div>
           </div>
         </article>
 
@@ -1497,24 +1656,26 @@
             hardware, triggering precision herbicide spraying with 68.4% broadcast reduction.
           </p>
 
-          <div class="project-tech-row">
-            <span class="tech-pill">Swin Transformer</span>
-            <span class="tech-pill">ROS</span>
-            <span class="tech-pill">PyTorch</span>
-            <span class="tech-pill">Edge AI</span>
-          </div>
+          <div class="project-docked-footer">
+            <div class="project-tech-row">
+              <span class="tech-pill">Swin Transformer</span>
+              <span class="tech-pill">ROS</span>
+              <span class="tech-pill">PyTorch</span>
+              <span class="tech-pill">Edge AI</span>
+            </div>
 
-          <div class="project-actions-row">
-            <a href="https://doi.org/10.1109/ACCESS65134.2025.11135583" target="_blank" rel="noopener noreferrer"
-              class="project-btn-pub">
-              <span>IEEE Paper</span>
-              <ion-icon name="open-outline"></ion-icon>
-            </a>
-            <a href="https://github.com/ashvinmanojk289/Weed-Detection-Robot" target="_blank" rel="noopener noreferrer"
-              class="project-btn-ghost">
-              <span>GitHub</span>
-              <ion-icon name="logo-github"></ion-icon>
-            </a>
+            <div class="project-actions-row">
+              <a href="https://doi.org/10.1109/ACCESS65134.2025.11135583" target="_blank" rel="noopener noreferrer"
+                class="project-btn-pub">
+                <span>IEEE Paper</span>
+                <ion-icon name="open-outline"></ion-icon>
+              </a>
+              <a href="https://github.com/ashvinmanojk289/Weed-Detection-Robot" target="_blank"
+                rel="noopener noreferrer" class="project-btn-ghost">
+                <span>GitHub</span>
+                <ion-icon name="logo-github"></ion-icon>
+              </a>
+            </div>
           </div>
         </article>
 
@@ -1545,24 +1706,26 @@
             neural machine translation, and synthesizing natural speech with an interactive web interface.
           </p>
 
-          <div class="project-tech-row">
-            <span class="tech-pill">Wav2Vec 2.0</span>
-            <span class="tech-pill">mBART</span>
-            <span class="tech-pill">FastSpeech 2</span>
-            <span class="tech-pill">Flask UI</span>
-          </div>
+          <div class="project-docked-footer">
+            <div class="project-tech-row">
+              <span class="tech-pill">Wav2Vec 2.0</span>
+              <span class="tech-pill">mBART</span>
+              <span class="tech-pill">FastSpeech 2</span>
+              <span class="tech-pill">Flask UI</span>
+            </div>
 
-          <div class="project-actions-row">
-            <a href="demos/news-audio-translator/index.html" class="project-btn-live">
-              <span class="pulse-dot-green"></span>
-              <span>Live Demo</span>
-              <ion-icon name="arrow-forward-outline"></ion-icon>
-            </a>
-            <a href="https://github.com/ashvinmanojk289/FLASK_UI_FOR_MULTILINGUAL_NEWS_AUDIO_TRANSLATOR" target="_blank"
-              rel="noopener noreferrer" class="project-btn-ghost">
-              <span>GitHub</span>
-              <ion-icon name="logo-github"></ion-icon>
-            </a>
+            <div class="project-actions-row">
+              <a href="demos/news-audio-translator/index.html" class="project-btn-live">
+                <span class="pulse-dot-green"></span>
+                <span>Live Demo</span>
+                <ion-icon name="arrow-forward-outline"></ion-icon>
+              </a>
+              <a href="https://github.com/ashvinmanojk289/FLASK_UI_FOR_MULTILINGUAL_NEWS_AUDIO_TRANSLATOR"
+                target="_blank" rel="noopener noreferrer" class="project-btn-ghost">
+                <span>GitHub</span>
+                <ion-icon name="logo-github"></ion-icon>
+              </a>
+            </div>
           </div>
         </article>
 
@@ -1593,24 +1756,26 @@
             FAISS vector spaces, and synthesizes grounded answers with verifiable citations.
           </p>
 
-          <div class="project-tech-row">
-            <span class="tech-pill">LangChain</span>
-            <span class="tech-pill">FAISS</span>
-            <span class="tech-pill">LLM</span>
-            <span class="tech-pill">Vector RAG</span>
-          </div>
+          <div class="project-docked-footer">
+            <div class="project-tech-row">
+              <span class="tech-pill">LangChain</span>
+              <span class="tech-pill">FAISS</span>
+              <span class="tech-pill">LLM</span>
+              <span class="tech-pill">Vector RAG</span>
+            </div>
 
-          <div class="project-actions-row">
-            <a href="demos/pdf-query-application/index.html" class="project-btn-live">
-              <span class="pulse-dot-green"></span>
-              <span>Live Demo</span>
-              <ion-icon name="arrow-forward-outline"></ion-icon>
-            </a>
-            <a href="https://github.com/ashvinmanojk289/PDF-Query-Application" target="_blank" rel="noopener noreferrer"
-              class="project-btn-ghost">
-              <span>GitHub</span>
-              <ion-icon name="logo-github"></ion-icon>
-            </a>
+            <div class="project-actions-row">
+              <a href="demos/pdf-query-application/index.html" class="project-btn-live">
+                <span class="pulse-dot-green"></span>
+                <span>Live Demo</span>
+                <ion-icon name="arrow-forward-outline"></ion-icon>
+              </a>
+              <a href="https://github.com/ashvinmanojk289/PDF-Query-Application" target="_blank"
+                rel="noopener noreferrer" class="project-btn-ghost">
+                <span>GitHub</span>
+                <ion-icon name="logo-github"></ion-icon>
+              </a>
+            </div>
           </div>
         </article>
 
@@ -1637,11 +1802,13 @@
             (X-ray, dermatology, dental, retinal) accompanied by transparent visual heatmaps.
           </p>
 
-          <div class="project-tech-row">
-            <span class="tech-pill">Next.js</span>
-            <span class="tech-pill">FastAPI</span>
-            <span class="tech-pill">Electron</span>
-            <span class="tech-pill">Vector RAG</span>
+          <div class="project-docked-footer">
+            <div class="project-tech-row">
+              <span class="tech-pill">Next.js</span>
+              <span class="tech-pill">FastAPI</span>
+              <span class="tech-pill">Electron</span>
+              <span class="tech-pill">Vector RAG</span>
+            </div>
           </div>
         </article>
 
@@ -1683,10 +1850,12 @@
             non-destructive agricultural harvesting.
           </p>
 
-          <div class="project-tech-row">
-            <span class="tech-pill">PyTorch</span>
-            <span class="tech-pill">Swin Transformer</span>
-            <span class="tech-pill">Grad-CAM</span>
+          <div class="project-docked-footer">
+            <div class="project-tech-row">
+              <span class="tech-pill">PyTorch</span>
+              <span class="tech-pill">Swin Transformer</span>
+              <span class="tech-pill">Grad-CAM</span>
+            </div>
           </div>
         </article>
 
@@ -1711,18 +1880,20 @@
             calibrated ROC precision-recall boundaries.
           </p>
 
-          <div class="project-tech-row">
-            <span class="tech-pill">Random Forest</span>
-            <span class="tech-pill">Scikit-Learn</span>
-            <span class="tech-pill">Flask</span>
-          </div>
+          <div class="project-docked-footer">
+            <div class="project-tech-row">
+              <span class="tech-pill">Random Forest</span>
+              <span class="tech-pill">Scikit-Learn</span>
+              <span class="tech-pill">Flask</span>
+            </div>
 
-          <div class="project-actions-row">
-            <a href="https://github.com/ashvinmanojk289/Fraudulent-Transaction-Detection" target="_blank"
-              rel="noopener noreferrer" class="project-btn-ghost">
-              <span>GitHub</span>
-              <ion-icon name="logo-github"></ion-icon>
-            </a>
+            <div class="project-actions-row">
+              <a href="https://github.com/ashvinmanojk289/Fraudulent-Transaction-Detection" target="_blank"
+                rel="noopener noreferrer" class="project-btn-ghost">
+                <span>GitHub</span>
+                <ion-icon name="logo-github"></ion-icon>
+              </a>
+            </div>
           </div>
         </article>
 
@@ -1735,315 +1906,344 @@
   ═══════════════════════════════════════ -->
   <section id="experience" class="section experience-section" aria-labelledby="exp-heading">
     <div class="section-container">
-      <div class="section-header" data-reveal>
-        <div class="section-label">Career Journey</div>
-        <h2 class="section-heading" id="exp-heading">Experience</h2>
-        <p class="section-sub">
-          Academic faculty appointments, software engineering roles, and collaborative applied AI research initiatives.
-        </p>
-      </div>
-
-      <ol class="exp-timeline">
-        <!-- 1. Assistant Professor (ASIET) -->
-        <li class="exp-item reveal-card">
-          <div class="exp-dot" aria-hidden="true"></div>
-          <div class="exp-body">
-            <div class="exp-head">
-              <div>
-                <h3 class="exp-title">Assistant Professor</h3>
-                <p class="exp-company">Adi Shankara Institute of Engineering and Technology (ASIET)</p>
-              </div>
-              <span class="exp-date">June 2026 – Present</span>
-            </div>
-
-            <p class="exp-summary">
-              Teaching undergraduate and honours-level courses in Computer Science, Artificial Intelligence, and Data
-              Science programs. Contributing to engineering education through lecture delivery, laboratory instruction,
-              student mentoring, and research in intelligent systems. Additionally serving as the Placement Coordinator
-              for the Data Science Students.
+      <div class="timeline-split-layout">
+        <aside class="timeline-sticky-sidebar" data-reveal>
+          <div class="sticky-sidebar-inner">
+            <div class="section-label">Career Journey</div>
+            <h2 class="section-heading" id="exp-heading">Experience</h2>
+            <p class="section-sub">
+              Academic faculty appointments, software engineering roles, and collaborative applied AI research
+              initiatives.
             </p>
-
-            <div class="exp-tech-wrap">
-              <span class="skill-pill">Artificial Intelligence</span>
-              <span class="skill-pill">Machine Learning</span>
-              <span class="skill-pill">Natural Language Processing</span>
-              <span class="skill-pill">Large Language Models</span>
-              <span class="skill-pill">Graph Neural Networks</span>
-              <span class="skill-pill">Multimodal Learning</span>
-              <span class="skill-pill">Data Science</span>
-              <span class="skill-pill">Applied Research</span>
-            </div>
-
-            <!-- Expandable Details -->
-            <div class="exp-expandable">
-              <button class="exp-expand-btn" type="button" aria-expanded="false">
-                <span>Show Details</span>
-                <ion-icon name="chevron-down-outline"></ion-icon>
-              </button>
-              <div class="exp-details-panel">
-                <ul class="exp-bullets">
-                  <li>Formulate and execute curriculum delivery for advanced Computer Science, AI, and Data Science
-                    courses.</li>
-                  <li>Coordinate academic seminars, evaluate project milestones, and supervise honours-level research
-                    programs.</li>
-                  <li>Incorporate outcome-based education (OBE) principles to align curriculum assessments with industry
-                    standards.</li>
-                  <li>Mentor students in research publications, academic growth, and practical application
-                    implementation.</li>
-                </ul>
+            <div class="timeline-telemetry-box">
+              <div class="telemetry-box-header">
+                <span class="telemetry-beacon"></span>
+                <span class="telemetry-label">CIRCUIT TRACE</span>
+                <span class="telemetry-count" id="exp-telemetry-val">01 / 06</span>
+              </div>
+              <div class="circuit-rail-track">
+                <div class="circuit-rail-fill" id="expCircuitFill"></div>
+              </div>
+              <div class="telemetry-box-footer">
+                <span class="telemetry-tag">6 Appointments</span>
+                <span class="telemetry-span">2022 &rarr; Present</span>
               </div>
             </div>
+          </div>
+        </aside>
 
-            <!-- Teaching Portfolio (Dynamic Accordion UI) -->
-            <div class="teaching-portfolio-container">
-              <div class="teaching-portfolio-header">
-                <ion-icon name="school-outline" aria-hidden="true"></ion-icon>
-                <span>Teaching Portfolio</span>
-              </div>
+        <div class="timeline-content-col">
+          <ol class="exp-timeline">
+            <!-- 1. Assistant Professor (ASIET) -->
+            <li class="exp-item reveal-card">
+              <div class="exp-dot" aria-hidden="true"></div>
+              <div class="exp-body">
+                <div class="exp-head">
+                  <div>
+                    <h3 class="exp-title">Assistant Professor</h3>
+                    <p class="exp-company">Adi Shankara Institute of Engineering and Technology (ASIET)</p>
+                  </div>
+                  <span class="exp-date">June 2026 – Present</span>
+                </div>
 
-              <!-- S1 2026 Card Layout -->
-              <div class="teaching-semester-card current-semester">
-                <div class="semester-badge">Current Semester</div>
-                <h4 class="semester-name">2026-27 Academic Year</h4>
-                <div class="courses-grid">
-                  <div class="course-card">
-                    <div class="course-header">
-                      <ion-icon name="code-slash-outline"></ion-icon>
-                      <span class="program-tag">S1 ME</span>
+                <p class="exp-summary">
+                  Teaching undergraduate and honours-level courses in Computer Science, Artificial Intelligence, and
+                  Data
+                  Science programs. Contributing to engineering education through lecture delivery, laboratory
+                  instruction,
+                  student mentoring, and research in intelligent systems. Additionally serving as the Placement
+                  Coordinator
+                  for the Data Science Students.
+                </p>
+
+                <div class="exp-tech-wrap">
+                  <span class="skill-pill">Artificial Intelligence</span>
+                  <span class="skill-pill">Python</span>
+                  <span class="skill-pill">Natural Language Processing</span>
+                  <span class="skill-pill">Data Science</span>
+                </div>
+
+                <!-- Expandable Details: Houses Teaching Portfolio (Hidden by Default) -->
+                <div class="exp-expandable">
+                  <button class="exp-expand-btn" type="button" aria-expanded="false">
+                    <span>Show Details</span>
+                    <ion-icon name="chevron-down-outline"></ion-icon>
+                  </button>
+                  <div class="exp-details-panel">
+                    <!-- Teaching Portfolio Container -->
+                    <div class="teaching-portfolio-container">
+                      <div class="teaching-portfolio-header">
+                        <ion-icon name="school-outline" aria-hidden="true"></ion-icon>
+                        <span>Teaching Portfolio</span>
+                      </div>
+
+                      <!-- 2026-27 Academic Year Semester Card with Collapsible View More Accordion -->
+                      <div class="teaching-semester-card current-semester">
+                        <div class="semester-card-header">
+                          <div class="semester-header-left">
+                            <h4 class="semester-name">2026-27 Academic Year</h4>
+                            <span class="semester-badge">Current Semester</span>
+                            <span class="semester-meta-pill">3 Subjects / Roles</span>
+                          </div>
+                          <button type="button" class="semester-view-more-btn" aria-expanded="false">
+                            <span>View More</span>
+                            <ion-icon name="chevron-down-outline"></ion-icon>
+                          </button>
+                        </div>
+
+                        <div class="semester-courses-collapse">
+                          <div class="courses-grid">
+                            <div class="course-card">
+                              <div class="course-header">
+                                <ion-icon name="code-slash-outline"></ion-icon>
+                                <span class="program-tag">S1 ME</span>
+                              </div>
+                              <h5>Algorithmic Thinking with Python</h5>
+                              <p>Program: S1 Mechanical Engineering</p>
+                            </div>
+                            <div class="course-card">
+                              <div class="course-header">
+                                <ion-icon name="briefcase-outline"></ion-icon>
+                                <span class="program-tag">S1/S3/S7</span>
+                              </div>
+                              <h5>Placement Training</h5>
+                              <p>Programs: S1 Data Science, S3 AI, S7 Data Science, S7 AI</p>
+                            </div>
+                            <div class="course-card">
+                              <div class="course-header">
+                                <ion-icon name="people-outline"></ion-icon>
+                                <span class="program-tag">Coordination</span>
+                              </div>
+                              <h5>Seminar Coordinator</h5>
+                              <p>Student presentations &amp; reviews</p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
                     </div>
-                    <h5>Algorithmic Thinking with Python</h5>
-                    <p>Program: S1 Mechanical Engineering</p>
-                  </div>
-                  <div class="course-card">
-                    <div class="course-header">
-                      <ion-icon name="briefcase-outline"></ion-icon>
-                      <span class="program-tag">S1/S3/S7</span>
-                    </div>
-                    <h5>Placement Training</h5>
-                    <p>Programs: S1 Data Science, S3 AI, S7 Data Science, S7 AI</p>
-                  </div>
-                  <div class="course-card">
-                    <div class="course-header">
-                      <ion-icon name="people-outline"></ion-icon>
-                      <span class="program-tag">Coordination</span>
-                    </div>
-                    <h5>Seminar Coordinator</h5>
-                    <p>Student presentations &amp; reviews</p>
                   </div>
                 </div>
               </div>
+            </li>
 
-            </div>
-        </li>
+            <!-- 2. Software Developer (Mastermine Technologies) -->
+            <li class="exp-item reveal-card">
+              <div class="exp-dot" aria-hidden="true"></div>
+              <div class="exp-body">
+                <div class="exp-head">
+                  <div>
+                    <h3 class="exp-title">Software Developer</h3>
+                    <p class="exp-company">Mastermine Technologies</p>
+                  </div>
+                  <span class="exp-date">Aug 2025 – June 2026</span>
+                </div>
 
-        <!-- 2. Software Developer (Mastermine Technologies) -->
-        <li class="exp-item reveal-card">
-          <div class="exp-dot" aria-hidden="true"></div>
-          <div class="exp-body">
-            <div class="exp-head">
-              <div>
-                <h3 class="exp-title">Software Developer</h3>
-                <p class="exp-company">Mastermine Technologies</p>
+                <p class="exp-summary">
+                  Engineered backend services, frontend workflows, and desktop packaging for a cross-platform product
+                  stack.
+                  Built resilient processing pipelines and multi-agent LLM systems.
+                </p>
+
+                <div class="exp-tech-wrap">
+                  <span class="skill-pill">Java Springboot</span>
+                  <span class="skill-pill">React.js</span>
+                  <span class="skill-pill">Electron</span>
+                  <span class="skill-pill">RabbitMQ</span>
+                  <span class="skill-pill">Python</span>
+                  <span class="skill-pill">Multi-Agent LLMs</span>
+                </div>
+
+                <!-- Expandable Details -->
+                <div class="exp-expandable">
+                  <button class="exp-expand-btn" type="button" aria-expanded="false">
+                    <span>Show Details</span>
+                    <ion-icon name="chevron-down-outline"></ion-icon>
+                  </button>
+                  <div class="exp-details-panel">
+                    <ul class="exp-bullets">
+                      <li>Implemented an asynchronous photo-matching pipeline with Spring Scheduler, RabbitMQ, and
+                        Python
+                        workers to keep processing resilient and scalable.</li>
+                      <li>Developed a multi-agent LLM analytics assistant for automated insight generation and decision
+                        support.</li>
+                      <li>Implemented safe cascading deletion and database integrity controls to maintain data
+                        consistency
+                        and prevent orphaned records.</li>
+                      <li>Collaborated on improving application performance, reliability, and user experience for
+                        large-scale photo management workflows.</li>
+                    </ul>
+                  </div>
+                </div>
               </div>
-              <span class="exp-date">Aug 2025 – June 2026</span>
-            </div>
+            </li>
 
-            <p class="exp-summary">
-              Engineered backend services, frontend workflows, and desktop packaging for a cross-platform product stack.
-              Built resilient processing pipelines and multi-agent LLM systems.
-            </p>
+            <!-- 3. Teaching Assistant (RSET) -->
+            <li class="exp-item reveal-card">
+              <div class="exp-dot" aria-hidden="true"></div>
+              <div class="exp-body">
+                <div class="exp-head">
+                  <div>
+                    <h3 class="exp-title">Teaching Assistant</h3>
+                    <p class="exp-company">Rajagiri School of Engineering and Technology</p>
+                  </div>
+                  <span class="exp-date">Dec 2025 – Mar 2026</span>
+                </div>
 
-            <div class="exp-tech-wrap">
-              <span class="skill-pill">Java Springboot</span>
-              <span class="skill-pill">React.js</span>
-              <span class="skill-pill">Electron</span>
-              <span class="skill-pill">RabbitMQ</span>
-              <span class="skill-pill">Python</span>
-              <span class="skill-pill">Multi-Agent LLMs</span>
-            </div>
+                <p class="exp-summary">
+                  Conducted AI/ML and programming labs for undergraduate engineering students with emphasis on
+                  structured
+                  problem solving.
+                </p>
 
-            <!-- Expandable Details -->
-            <div class="exp-expandable">
-              <button class="exp-expand-btn" type="button" aria-expanded="false">
-                <span>Show Details</span>
-                <ion-icon name="chevron-down-outline"></ion-icon>
-              </button>
-              <div class="exp-details-panel">
-                <ul class="exp-bullets">
-                  <li>Implemented an asynchronous photo-matching pipeline with Spring Scheduler, RabbitMQ, and Python
-                    workers to keep processing resilient and scalable.</li>
-                  <li>Developed a multi-agent LLM analytics assistant for automated insight generation and decision
-                    support.</li>
-                  <li>Implemented safe cascading deletion and database integrity controls to maintain data consistency
-                    and prevent orphaned records.</li>
-                  <li>Collaborated on improving application performance, reliability, and user experience for
-                    large-scale photo management workflows.</li>
-                </ul>
+                <div class="exp-tech-wrap">
+                  <span class="skill-pill">Python</span>
+                  <span class="skill-pill">AI/ML Labs</span>
+                  <span class="skill-pill">Debugging</span>
+                  <span class="skill-pill">Academic Mentoring</span>
+                </div>
+
+                <!-- Expandable Details -->
+                <div class="exp-expandable">
+                  <button class="exp-expand-btn" type="button" aria-expanded="false">
+                    <span>Show Details</span>
+                    <ion-icon name="chevron-down-outline"></ion-icon>
+                  </button>
+                  <div class="exp-details-panel">
+                    <ul class="exp-bullets">
+                      <li>Supported viva evaluation, experiment verification, and practical assessments with clear
+                        academic
+                        and technical documentation.</li>
+                      <li>Mentored students on project architecture, debugging strategy, and concise technical
+                        communication.</li>
+                    </ul>
+                  </div>
+                </div>
               </div>
-            </div>
-          </div>
-        </li>
+            </li>
 
-        <!-- 3. Teaching Assistant (RSET) -->
-        <li class="exp-item reveal-card">
-          <div class="exp-dot" aria-hidden="true"></div>
-          <div class="exp-body">
-            <div class="exp-head">
-              <div>
-                <h3 class="exp-title">Teaching Assistant</h3>
-                <p class="exp-company">Rajagiri School of Engineering and Technology</p>
+            <!-- 4. Hardware Systems Intern (Sunlux Technovations) -->
+            <li class="exp-item reveal-card">
+              <div class="exp-dot" aria-hidden="true"></div>
+              <div class="exp-body">
+                <div class="exp-head">
+                  <div>
+                    <h3 class="exp-title">Hardware Systems Intern</h3>
+                    <p class="exp-company">Sunlux Technovations</p>
+                  </div>
+                  <span class="exp-date">Feb 2024 – Apr 2024</span>
+                </div>
+
+                <p class="exp-summary">
+                  Developed and debugged microprocessor programs in Assembly language for embedded workflows.
+                </p>
+
+                <div class="exp-tech-wrap">
+                  <span class="skill-pill">Assembly</span>
+                  <span class="skill-pill">Microprocessors</span>
+                  <span class="skill-pill">Embedded Workflows</span>
+                  <span class="skill-pill">Hardware Co-design</span>
+                </div>
+
+                <!-- Expandable Details -->
+                <div class="exp-expandable">
+                  <button class="exp-expand-btn" type="button" aria-expanded="false">
+                    <span>Show Details</span>
+                    <ion-icon name="chevron-down-outline"></ion-icon>
+                  </button>
+                  <div class="exp-details-panel">
+                    <ul class="exp-bullets">
+                      <li>Collaborated on hardware-software co-design tasks and strengthened system-level implementation
+                        discipline.</li>
+                    </ul>
+                  </div>
+                </div>
               </div>
-              <span class="exp-date">Dec 2025 – Mar 2026</span>
-            </div>
+            </li>
 
-            <p class="exp-summary">
-              Conducted AI/ML and programming labs for undergraduate engineering students with emphasis on structured
-              problem solving.
-            </p>
+            <!-- 5. Automation Intern (SMEC) -->
+            <li class="exp-item reveal-card">
+              <div class="exp-dot" aria-hidden="true"></div>
+              <div class="exp-body">
+                <div class="exp-head">
+                  <div>
+                    <h3 class="exp-title">Automation Intern</h3>
+                    <p class="exp-company">SMEC Automation Pvt. Ltd.</p>
+                  </div>
+                  <span class="exp-date">May 2023 (5 days)</span>
+                </div>
 
-            <div class="exp-tech-wrap">
-              <span class="skill-pill">Python</span>
-              <span class="skill-pill">AI/ML Labs</span>
-              <span class="skill-pill">Debugging</span>
-              <span class="skill-pill">Academic Mentoring</span>
-            </div>
+                <p class="exp-summary">
+                  Participated in industrial automation training focused on control systems, instrumentation, and
+                  process
+                  reliability.
+                </p>
 
-            <!-- Expandable Details -->
-            <div class="exp-expandable">
-              <button class="exp-expand-btn" type="button" aria-expanded="false">
-                <span>Show Details</span>
-                <ion-icon name="chevron-down-outline"></ion-icon>
-              </button>
-              <div class="exp-details-panel">
-                <ul class="exp-bullets">
-                  <li>Supported viva evaluation, experiment verification, and practical assessments with clear academic
-                    and technical documentation.</li>
-                  <li>Mentored students on project architecture, debugging strategy, and concise technical
-                    communication.</li>
-                </ul>
+                <div class="exp-tech-wrap">
+                  <span class="skill-pill">PLCs</span>
+                  <span class="skill-pill">HMI</span>
+                  <span class="skill-pill">SCADA</span>
+                  <span class="skill-pill">Process Control</span>
+                </div>
+
+                <!-- Expandable Details -->
+                <div class="exp-expandable">
+                  <button class="exp-expand-btn" type="button" aria-expanded="false">
+                    <span>Show Details</span>
+                    <ion-icon name="chevron-down-outline"></ion-icon>
+                  </button>
+                  <div class="exp-details-panel">
+                    <ul class="exp-bullets">
+                      <li>Gained hands-on exposure to PLCs, HMI configuration, and SCADA-based process monitoring
+                        workflows.
+                      </li>
+                    </ul>
+                  </div>
+                </div>
               </div>
-            </div>
-          </div>
-        </li>
+            </li>
 
-        <!-- 4. Hardware Systems Intern (Sunlux Technovations) -->
-        <li class="exp-item reveal-card">
-          <div class="exp-dot" aria-hidden="true"></div>
-          <div class="exp-body">
-            <div class="exp-head">
-              <div>
-                <h3 class="exp-title">Hardware Systems Intern</h3>
-                <p class="exp-company">Sunlux Technovations</p>
+            <!-- 6. Robotics Intern (Sinro) -->
+            <li class="exp-item reveal-card">
+              <div class="exp-dot" aria-hidden="true"></div>
+              <div class="exp-body">
+                <div class="exp-head">
+                  <div>
+                    <h3 class="exp-title">Robotics Intern</h3>
+                    <p class="exp-company">Sinro Robotics Pvt. Ltd.</p>
+                  </div>
+                  <span class="exp-date">November 2022 (5 days)</span>
+                </div>
+
+                <p class="exp-summary">
+                  Completed a foundation program in robotics covering sensors, actuators, and microcontroller
+                  integration.
+                </p>
+
+                <div class="exp-tech-wrap">
+                  <span class="skill-pill">Arduino</span>
+                  <span class="skill-pill">Sensors &amp; Actuators</span>
+                  <span class="skill-pill">Microcontroller Integration</span>
+                  <span class="skill-pill">Robotic Locomotion</span>
+                </div>
+
+                <!-- Expandable Details -->
+                <div class="exp-expandable">
+                  <button class="exp-expand-btn" type="button" aria-expanded="false">
+                    <span>Show Details</span>
+                    <ion-icon name="chevron-down-outline"></ion-icon>
+                  </button>
+                  <div class="exp-details-panel">
+                    <ul class="exp-bullets">
+                      <li>Built robotic prototypes with Arduino-based control and implemented line-following and
+                        obstacle-avoidance logic.</li>
+                    </ul>
+                  </div>
+                </div>
               </div>
-              <span class="exp-date">Feb 2024 – Apr 2024</span>
-            </div>
-
-            <p class="exp-summary">
-              Developed and debugged microprocessor programs in Assembly language for embedded workflows.
-            </p>
-
-            <div class="exp-tech-wrap">
-              <span class="skill-pill">Assembly</span>
-              <span class="skill-pill">Microprocessors</span>
-              <span class="skill-pill">Embedded Workflows</span>
-              <span class="skill-pill">Hardware Co-design</span>
-            </div>
-
-            <!-- Expandable Details -->
-            <div class="exp-expandable">
-              <button class="exp-expand-btn" type="button" aria-expanded="false">
-                <span>Show Details</span>
-                <ion-icon name="chevron-down-outline"></ion-icon>
-              </button>
-              <div class="exp-details-panel">
-                <ul class="exp-bullets">
-                  <li>Collaborated on hardware-software co-design tasks and strengthened system-level implementation
-                    discipline.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </li>
-
-        <!-- 5. Automation Intern (SMEC) -->
-        <li class="exp-item reveal-card">
-          <div class="exp-dot" aria-hidden="true"></div>
-          <div class="exp-body">
-            <div class="exp-head">
-              <div>
-                <h3 class="exp-title">Automation Intern</h3>
-                <p class="exp-company">SMEC Automation Pvt. Ltd.</p>
-              </div>
-              <span class="exp-date">May 2023 (5 days)</span>
-            </div>
-
-            <p class="exp-summary">
-              Participated in industrial automation training focused on control systems, instrumentation, and process
-              reliability.
-            </p>
-
-            <div class="exp-tech-wrap">
-              <span class="skill-pill">PLCs</span>
-              <span class="skill-pill">HMI</span>
-              <span class="skill-pill">SCADA</span>
-              <span class="skill-pill">Process Control</span>
-            </div>
-
-            <!-- Expandable Details -->
-            <div class="exp-expandable">
-              <button class="exp-expand-btn" type="button" aria-expanded="false">
-                <span>Show Details</span>
-                <ion-icon name="chevron-down-outline"></ion-icon>
-              </button>
-              <div class="exp-details-panel">
-                <ul class="exp-bullets">
-                  <li>Gained hands-on exposure to PLCs, HMI configuration, and SCADA-based process monitoring workflows.
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </li>
-
-        <!-- 6. Robotics Intern (Sinro) -->
-        <li class="exp-item reveal-card">
-          <div class="exp-dot" aria-hidden="true"></div>
-          <div class="exp-body">
-            <div class="exp-head">
-              <div>
-                <h3 class="exp-title">Robotics Intern</h3>
-                <p class="exp-company">Sinro Robotics Pvt. Ltd.</p>
-              </div>
-              <span class="exp-date">November 2022 (5 days)</span>
-            </div>
-
-            <p class="exp-summary">
-              Completed a foundation program in robotics covering sensors, actuators, and microcontroller integration.
-            </p>
-
-            <div class="exp-tech-wrap">
-              <span class="skill-pill">Arduino</span>
-              <span class="skill-pill">Sensors &amp; Actuators</span>
-              <span class="skill-pill">Microcontroller Integration</span>
-              <span class="skill-pill">Robotic Locomotion</span>
-            </div>
-
-            <!-- Expandable Details -->
-            <div class="exp-expandable">
-              <button class="exp-expand-btn" type="button" aria-expanded="false">
-                <span>Show Details</span>
-                <ion-icon name="chevron-down-outline"></ion-icon>
-              </button>
-              <div class="exp-details-panel">
-                <ul class="exp-bullets">
-                  <li>Built robotic prototypes with Arduino-based control and implemented line-following and
-                    obstacle-avoidance logic.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </li>
-      </ol>
+            </li>
+          </ol>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -2052,60 +2252,100 @@
   ═══════════════════════════════════════ -->
   <section id="education" class="section education-section" aria-labelledby="edu-heading">
     <div class="section-container">
-      <div class="section-header" data-reveal>
-        <div class="section-label">Academic Pathway</div>
-        <h2 class="section-heading" id="edu-heading">Education</h2>
-        <p class="section-sub">
-          Postgraduate specializations in AI/ML, merit honors, and foundational computer science engineering.
-        </p>
-      </div>
+      <div class="timeline-split-layout">
+        <aside class="timeline-sticky-sidebar" data-reveal>
+          <div class="sticky-sidebar-inner">
+            <div class="section-label">Academic Pathway</div>
+            <h2 class="section-heading" id="edu-heading">Education</h2>
+            <p class="section-sub">
+              Postgraduate specializations in AI/ML, merit honors, and foundational computer science engineering.
+            </p>
+            <div class="timeline-telemetry-box">
+              <div class="telemetry-box-header">
+                <span class="telemetry-beacon"></span>
+                <span class="telemetry-label">ACADEMIC TRACE</span>
+                <span class="telemetry-count" id="edu-telemetry-val">01 / 04</span>
+              </div>
+              <div class="circuit-rail-track">
+                <div class="circuit-rail-fill" id="eduCircuitFill"></div>
+              </div>
+              <div class="telemetry-box-footer">
+                <span class="telemetry-tag">4 Milestones</span>
+                <span class="telemetry-span">2018 &rarr; 2026</span>
+              </div>
+            </div>
+          </div>
+        </aside>
 
-      <ol class="edu-timeline">
-        <li class="edu-item reveal-card">
-          <div class="edu-dot" aria-hidden="true"></div>
-          <div class="edu-body">
-            <h3 class="edu-degree">MTech in Computer Science and Engineering (AI/ML)</h3>
-            <p class="edu-inst">Rajagiri School of Engineering and Technology</p>
-            <div class="edu-meta">
-              <span class="edu-date">Aug 2024 – May 2026</span>
-              <span class="edu-score">CGPA: 9.71 (Merit Topper, First Rank)</span>
-            </div>
-          </div>
-        </li>
-        <li class="edu-item reveal-card">
-          <div class="edu-dot" aria-hidden="true"></div>
-          <div class="edu-body">
-            <h3 class="edu-degree">BTech (Honours) in Robotics and Automation</h3>
-            <p class="edu-inst">Adi Shankara Institute of Engineering and Technology</p>
-            <div class="edu-meta">
-              <span class="edu-date">Oct 2020 – Jun 2024</span>
-              <span class="edu-score">CGPA: 9.54 (University Rank Holder)</span>
-            </div>
-          </div>
-        </li>
-        <li class="edu-item reveal-card">
-          <div class="edu-dot" aria-hidden="true"></div>
-          <div class="edu-body">
-            <h3 class="edu-degree">Higher Secondary (12th) – Computer/Maths</h3>
-            <p class="edu-inst">St. Mary's Public School, Thamarachal</p>
-            <div class="edu-meta">
-              <span class="edu-date">2020</span>
-              <span class="edu-score">92.6%</span>
-            </div>
-          </div>
-        </li>
-        <li class="edu-item reveal-card">
-          <div class="edu-dot" aria-hidden="true"></div>
-          <div class="edu-body">
-            <h3 class="edu-degree">High School (10th)</h3>
-            <p class="edu-inst">St. Mary's Public School, Thamarachal</p>
-            <div class="edu-meta">
-              <span class="edu-date">2018</span>
-              <span class="edu-score">90.6%</span>
-            </div>
-          </div>
-        </li>
-      </ol>
+        <div class="timeline-content-col">
+          <ol class="edu-timeline">
+            <!-- 1. MTech -->
+            <li class="edu-item reveal-card">
+              <div class="edu-dot" aria-hidden="true"></div>
+              <div class="edu-body">
+                <div class="edu-card-top">
+                  <div class="edu-info">
+                    <h3 class="edu-degree">MTech in Computer Science and Engineering (AI/ML)</h3>
+                    <p class="edu-inst">Rajagiri School of Engineering and Technology</p>
+                    <span class="edu-date">Aug 2024 – May 2026</span>
+                  </div>
+                  <div class="edu-score-module">
+                    <span class="edu-score">CGPA: 9.71 (Merit Topper, First Rank)</span>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <!-- 2. BTech -->
+            <li class="edu-item reveal-card">
+              <div class="edu-dot" aria-hidden="true"></div>
+              <div class="edu-body">
+                <div class="edu-card-top">
+                  <div class="edu-info">
+                    <h3 class="edu-degree">BTech (Honours) in Robotics and Automation</h3>
+                    <p class="edu-inst">Adi Shankara Institute of Engineering and Technology</p>
+                    <span class="edu-date">Oct 2020 – Jun 2024</span>
+                  </div>
+                  <div class="edu-score-module">
+                    <span class="edu-score">CGPA: 9.54 (University Rank Holder)</span>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <!-- 3. Higher Secondary (12th) -->
+            <li class="edu-item reveal-card">
+              <div class="edu-dot" aria-hidden="true"></div>
+              <div class="edu-body">
+                <div class="edu-card-top">
+                  <div class="edu-info">
+                    <h3 class="edu-degree">Higher Secondary (12th) – Computer/Maths</h3>
+                    <p class="edu-inst">St. Mary's Public School, Thamarachal</p>
+                    <span class="edu-date">2020</span>
+                  </div>
+                  <div class="edu-score-module">
+                    <span class="edu-score">92.6%</span>
+                  </div>
+                </div>
+              </div>
+            </li>
+            <!-- 4. High School (10th) -->
+            <li class="edu-item reveal-card">
+              <div class="edu-dot" aria-hidden="true"></div>
+              <div class="edu-body">
+                <div class="edu-card-top">
+                  <div class="edu-info">
+                    <h3 class="edu-degree">High School (10th)</h3>
+                    <p class="edu-inst">St. Mary's Public School, Thamarachal</p>
+                    <span class="edu-date">2018</span>
+                  </div>
+                  <div class="edu-score-module">
+                    <span class="edu-score">90.6%</span>
+                  </div>
+                </div>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -2120,6 +2360,10 @@
       </div>
 
       <div class="pub-feature reveal-card">
+        <div class="pub-monograph-badge">
+          <span class="pub-monograph-dot"></span>
+          <span>PUBLISHED RESEARCH MONOGRAPH // IEEE ACCESS 2025</span>
+        </div>
         <div class="recognition-glow-indicator"></div>
         <div class="pub-icon-wrap">
           <ion-icon name="newspaper-outline" aria-hidden="true"></ion-icon>
@@ -2132,7 +2376,10 @@
             <em>2025 4th International Conference on Advances in Computing, Communication, Embedded and Secure
               Systems (ACCESS)</em>, Ernakulam, India, 2025, pp. 1-7.
           </p>
-          <p class="pub-doi">DOI: 10.1109/ACCESS65134.2025.11135583</p>
+          <div class="pub-doi-row">
+            <span class="pub-doi"><ion-icon name="finger-print-outline"></ion-icon> DOI:
+              10.1109/ACCESS65134.2025.11135583</span>
+          </div>
           <a href="https://doi.org/10.1109/ACCESS65134.2025.11135583" target="_blank" rel="noopener noreferrer"
             class="pub-link-btn" id="pub-view-link">
             <span>View Publication</span>
@@ -2143,8 +2390,7 @@
 
       <div class="section-header subsection-header" data-reveal style="margin-top: 56px; margin-bottom: 28px;">
         <div class="section-label">Continuous Learning</div>
-        <h3 class="section-heading" style="font-size: clamp(1.8rem, 2.8vw, 2.4rem); margin-bottom: 8px;">Professional
-          Certifications</h3>
+        <h3 class="subsection-heading">Professional Certifications</h3>
         <p class="section-sub">
           Industry-recognized specializations across Deep Learning, Large Language Models, and Cloud AI architectures.
         </p>
@@ -2153,6 +2399,11 @@
       <!-- Major certs -->
       <ul class="cert-grid" id="major-moocs">
         <li class="cert-card reveal-card">
+          <div class="cert-header-bar">
+            <span class="cert-index">01</span>
+            <span class="cert-issuer-pill">RSET (FDP)</span>
+            <span class="cert-date-tag">Mar 2026</span>
+          </div>
           <div class="cert-icon"><ion-icon name="sparkles-outline" aria-hidden="true"></ion-icon></div>
           <div class="cert-body">
             <h3 class="cert-title">AI-based Predictive Analysis for Disease Diagnosis and Healthcare Monitoring</h3>
@@ -2161,6 +2412,11 @@
           </div>
         </li>
         <li class="cert-card reveal-card">
+          <div class="cert-header-bar">
+            <span class="cert-index">02</span>
+            <span class="cert-issuer-pill">NPTEL / IIT Madras</span>
+            <span class="cert-date-tag">October 2025</span>
+          </div>
           <div class="cert-icon"><ion-icon name="chatbubble-ellipses-outline" aria-hidden="true"></ion-icon></div>
           <div class="cert-body">
             <h3 class="cert-title">Introduction to Large Language Models (LLMs)</h3>
@@ -2169,6 +2425,11 @@
           </div>
         </li>
         <li class="cert-card reveal-card">
+          <div class="cert-header-bar">
+            <span class="cert-index">03</span>
+            <span class="cert-issuer-pill">Coursera (IBM)</span>
+            <span class="cert-date-tag">October 2025</span>
+          </div>
           <div class="cert-icon"><ion-icon name="school-outline" aria-hidden="true"></ion-icon></div>
           <div class="cert-body">
             <h3 class="cert-title">Introduction to Software Engineering</h3>
@@ -2177,6 +2438,11 @@
           </div>
         </li>
         <li class="cert-card reveal-card">
+          <div class="cert-header-bar">
+            <span class="cert-index">04</span>
+            <span class="cert-issuer-pill">Coursera</span>
+            <span class="cert-date-tag">April 2025</span>
+          </div>
           <div class="cert-icon"><ion-icon name="color-palette-outline" aria-hidden="true"></ion-icon></div>
           <div class="cert-body">
             <h3 class="cert-title">GenAI for UX Designers</h3>
@@ -2185,6 +2451,11 @@
           </div>
         </li>
         <li class="cert-card reveal-card">
+          <div class="cert-header-bar">
+            <span class="cert-index">05</span>
+            <span class="cert-issuer-pill">Coursera (Google Cloud)</span>
+            <span class="cert-date-tag">April 2025</span>
+          </div>
           <div class="cert-icon"><ion-icon name="cloud-outline" aria-hidden="true"></ion-icon></div>
           <div class="cert-body">
             <h3 class="cert-title">Generative AI Learning Path Specialization</h3>
@@ -2193,6 +2464,11 @@
           </div>
         </li>
         <li class="cert-card reveal-card">
+          <div class="cert-header-bar">
+            <span class="cert-index">06</span>
+            <span class="cert-issuer-pill">Coursera (Infosys)</span>
+            <span class="cert-date-tag">April 2025</span>
+          </div>
           <div class="cert-icon"><ion-icon name="flash-outline" aria-hidden="true"></ion-icon></div>
           <div class="cert-body">
             <h3 class="cert-title">Prompt Engineering</h3>
@@ -2201,6 +2477,11 @@
           </div>
         </li>
         <li class="cert-card reveal-card">
+          <div class="cert-header-bar">
+            <span class="cert-index">07</span>
+            <span class="cert-issuer-pill">Coursera (Google)</span>
+            <span class="cert-date-tag">July 2025</span>
+          </div>
           <div class="cert-icon"><ion-icon name="bar-chart-outline" aria-hidden="true"></ion-icon></div>
           <div class="cert-body">
             <h3 class="cert-title">Google Data Analytics</h3>
@@ -2209,6 +2490,11 @@
           </div>
         </li>
         <li class="cert-card reveal-card">
+          <div class="cert-header-bar">
+            <span class="cert-index">08</span>
+            <span class="cert-issuer-pill">NPTEL / IIT Madras</span>
+            <span class="cert-date-tag">Sept 2021</span>
+          </div>
           <div class="cert-icon"><ion-icon name="logo-python" aria-hidden="true"></ion-icon></div>
           <div class="cert-body">
             <h3 class="cert-title">Programming, Data Structures &amp; Algorithms Using Python</h3>
@@ -2217,6 +2503,11 @@
           </div>
         </li>
         <li class="cert-card reveal-card">
+          <div class="cert-header-bar">
+            <span class="cert-index">09</span>
+            <span class="cert-issuer-pill">NPTEL / IIT Madras</span>
+            <span class="cert-date-tag">Mar 2024</span>
+          </div>
           <div class="cert-icon"><ion-icon name="navigate-outline" aria-hidden="true"></ion-icon></div>
           <div class="cert-body">
             <h3 class="cert-title">Wheeled Mobile Robots</h3>
@@ -2225,6 +2516,11 @@
           </div>
         </li>
         <li class="cert-card reveal-card">
+          <div class="cert-header-bar">
+            <span class="cert-index">10</span>
+            <span class="cert-issuer-pill">NPTEL / IIT Kharagpur</span>
+            <span class="cert-date-tag">Oct 2023</span>
+          </div>
           <div class="cert-icon"><ion-icon name="construct-outline" aria-hidden="true"></ion-icon></div>
           <div class="cert-body">
             <h3 class="cert-title">Automation in Production Systems &amp; Management</h3>
@@ -2253,8 +2549,15 @@
 
       <div class="contact-grid">
 
-        <!-- Contact Form -->
+        <!-- Contact Form (Direct Transmission Console) -->
         <div class="contact-form-wrap" data-reveal>
+          <div class="console-chassis-bar">
+            <div class="console-status-left">
+              <span class="console-beacon"></span>
+              <span class="console-title">DIRECT TRANSMISSION CONSOLE // ENCRYPTED DISPATCH</span>
+            </div>
+            <span class="console-telemetry-pill">PORT: 443 / SSL</span>
+          </div>
           <form class="contact-form" id="contactForm" method="POST" action="https://getform.io/f/adrddnka" novalidate>
             <div class="form-row">
               <div class="form-group">
@@ -2329,10 +2632,16 @@
           <h2>Portfolio Assistant</h2>
           <p>Ask about Ashvin's research, projects, skills & experience.</p>
         </div>
-        <button class="assistant-close-btn" id="assistantCloseBtn" type="button"
-          aria-label="Close AI Portfolio Assistant">
-          <ion-icon name="close-outline"></ion-icon>
-        </button>
+        <div class="assistant-header-actions">
+          <button class="assistant-reset-btn" id="assistantResetBtn" type="button" aria-label="Reset conversation"
+            title="Reset conversation">
+            <ion-icon name="refresh-outline"></ion-icon>
+          </button>
+          <button class="assistant-close-btn" id="assistantCloseBtn" type="button"
+            aria-label="Close AI Portfolio Assistant" title="Close Assistant">
+            <ion-icon name="close-outline"></ion-icon>
+          </button>
+        </div>
       </header>
 
       <div class="assistant-prompts-wrapper">
@@ -2366,13 +2675,16 @@
         <article class="assistant-message assistant-message-bot assistant-message-intro is-visible">
           <div class="assistant-message-badge">AI</div>
           <div class="assistant-message-body">
-            <p>Hello! I'm Ashvin's <strong>AI Portfolio Assistant</strong>. I can help you explore:</p>
-            <p>🔬 <strong>Research:</strong> MAGMF-Net, XAI-JackNet, IndiaAI Fellowship<br>
-              💻 <strong>Projects:</strong> Health-Mind-AI, PDF Query App, Weed Robot, more<br>
-              💼 <strong>Experience:</strong> Assistant Professor, Software Developer, Internships<br>
-              🎓 <strong>Education:</strong> M.Tech AI/ML (CGPA 9.71), B.Tech Robotics<br>
-              🛠️ <strong>Skills &amp; Tools:</strong> 28 Periodic Stack skills (PyTorch, GNNs, FastAPI, Git, Supabase, Game AI, ROS)</p>
-            <p>Ask in plain language or tap a prompt above!</p>
+            <div class="assistant-markdown-content">
+              <p>Hello! I'm Ashvin's <strong>AI Portfolio Assistant</strong>. I can help you explore:</p>
+              <p>🔬 <strong>Research:</strong> MAGMF-Net, XAI-JackNet, IndiaAI Fellowship<br>
+                💻 <strong>Projects:</strong> Health-Mind-AI, PDF Query App, Weed Robot, more<br>
+                💼 <strong>Experience:</strong> Assistant Professor, Software Developer, Internships<br>
+                🎓 <strong>Education:</strong> M.Tech AI/ML (CGPA 9.71), B.Tech Robotics<br>
+                🛠️ <strong>Skills &amp; Tools:</strong> 28 Periodic Stack skills (PyTorch, GNNs, FastAPI, Git,
+                Supabase, Game AI, ROS)</p>
+              <p>Ask in plain language or tap a prompt above!</p>
+            </div>
           </div>
         </article>
       </div>

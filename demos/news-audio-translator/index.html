@@ -5,17 +5,23 @@
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SpeakEasy AI</title>
+  <title>SpeakEasy AI — Multilingual Broadcast Neural Console</title>
   <meta name="description"
     content="Interactive client-side demo of SpeakEasy AI: Multilingual News Audio Translator using Wav2Vec 2.0 ASR, mBART Neural Machine Translation, and FastSpeech 2 TTS.">
-  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="icon" type="image/png" href="../../assets/aud.png">
+  <link rel="apple-touch-icon" href="../../assets/aud.png">
+  
+  <!-- Preconnect to Google Fonts CDN -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <!-- Comprehensive Google Fonts Import for Full Script Support (Fixes [OBJ] Replacement Boxes) -->
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet">
+
   <style>
-    /* ─── RESET & CSS VARIABLES ────────────────────────── */
+    /* ─── RESET & CSS DESIGN TOKENS (ANODIZED TITANIUM & SIGNAL AMBER) ─── */
     *,
     *::before,
     *::after {
@@ -25,127 +31,162 @@
     }
 
     :root {
-      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-display: 'Space Grotesk', sans-serif;
-      --primary: #4dabf5;
-      --primary-dark: #1e88e5;
-      --primary-glow: rgba(77, 171, 245, 0.35);
-      --gradient-progress: linear-gradient(90deg, #66bb6a, #42a5f5);
+      /* Typography */
+      --font-body: 'Plus Jakarta Sans', 'Noto Sans Malayalam', 'Noto Sans Tamil', 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Noto Sans Arabic', 'Noto Sans JP', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+      --font-display: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+
+      /* Anodized Titanium & Signal Amber Palette */
+      --bg-dark: #08090D;
+      --card-bg: rgba(16, 19, 28, 0.92);
+      --panel-bg: #10131C;
+      --panel-recessed: #0B0D13;
+      --panel-elevated: #161B26;
+      --panel-border: rgba(255, 255, 255, 0.08);
+      --panel-border-hover: rgba(249, 115, 22, 0.35);
+
+      --primary: #F97316;
+      --primary-dark: #EA580C;
+      --primary-glow: rgba(249, 115, 22, 0.35);
+      --primary-glow-strong: rgba(249, 115, 22, 0.6);
+
+      --status-emerald: #10B981;
+      --emerald-glow: rgba(16, 185, 129, 0.4);
+      --status-amber: #F97316;
+
+      --text-main: #F1F5F9;
+      --text-muted: #94A3B8;
+      --text-subtle: #64748B;
+
+      --gradient-primary: linear-gradient(135deg, #F97316 0%, #EA580C 100%);
+      --gradient-progress: linear-gradient(90deg, #F97316 0%, #10B981 100%);
+
       --radius-sm: 8px;
-      --radius-md: 14px;
-      --radius-lg: 20px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
       --radius-full: 9999px;
-      --transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-
-      /* Dark Theme (Default) */
-      --bg-gradient: radial-gradient(circle at 50% 10%, #1a2233 0%, #0d111a 75%);
-      --card-bg: rgba(18, 22, 33, 0.82);
-      --card-border: rgba(255, 255, 255, 0.12);
-      --card-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(77, 171, 245, 0.08);
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-      --text-subtle: #64748b;
-      --input-bg: rgba(13, 17, 26, 0.7);
-      --input-border: rgba(255, 255, 255, 0.12);
-      --input-focus-border: #4dabf5;
-      --chip-bg: rgba(255, 255, 255, 0.06);
-      --chip-hover: rgba(77, 171, 245, 0.15);
-      --chip-active: rgba(77, 171, 245, 0.25);
-      --box-bg: rgba(13, 17, 26, 0.85);
-      --audio-bg: rgba(15, 23, 42, 0.85);
+      --transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    [data-theme="light"] {
-      --bg-gradient: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 45%, #e8eaf6 100%);
-      --card-bg: rgba(255, 255, 255, 0.88);
-      --card-border: rgba(255, 255, 255, 0.9);
-      --card-shadow: 0 20px 50px rgba(30, 136, 229, 0.18), 0 4px 16px rgba(0, 0, 0, 0.04);
-      --text-main: #0f172a;
-      --text-muted: #475569;
-      --text-subtle: #64748b;
-      --input-bg: rgba(248, 250, 252, 0.85);
-      --input-border: rgba(203, 213, 225, 0.9);
-      --input-focus-border: #1e88e5;
-      --chip-bg: rgba(226, 232, 240, 0.8);
-      --chip-hover: rgba(66, 165, 245, 0.15);
-      --chip-active: rgba(33, 150, 243, 0.22);
-      --box-bg: rgba(241, 245, 249, 0.9);
-      --audio-bg: rgba(248, 250, 252, 0.95);
-    }
-
-    /* ─── BASE LAYOUT ─────────────────────────────────── */
-    body {
+    /* ─── FULL SCRIPT SUPPORT FONT DECLARATIONS ─────────── */
+    body,
+    select,
+    option,
+    textarea,
+    input,
+    button,
+    .result-box-content,
+    #originalTranscriptText,
+    #translatedNewsText,
+    .custom-select,
+    .text-input-area {
       font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    code,
+    pre,
+    .audio-time-label,
+    #charCountLabel,
+    .pipe-tag,
+    .tts-model-tag,
+    .col-telemetry-status,
+    .console-coord,
+    .schematic-tag {
+      font-family: var(--font-mono);
+    }
+
+    /* ─── BASE BACKGROUND & 24PX COORDINATE MICRO-GRID ─── */
+    body {
       min-height: 100vh;
-      background: var(--bg-gradient);
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(rgba(249, 115, 22, 0.10) 1px, transparent 1px),
+        radial-gradient(circle at 50% 0%, rgba(249, 115, 22, 0.08) 0%, transparent 65%);
+      background-size: 24px 24px, 100% 100%;
+      background-repeat: repeat, no-repeat;
       color: var(--text-main);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px 16px;
+      padding: 32px 20px;
       position: relative;
       overflow-x: hidden;
-      transition: background 0.35s ease, color 0.35s ease;
       user-select: none;
       -webkit-user-select: none;
       -moz-user-select: none;
-      -ms-user-select: none;
     }
 
     input,
     textarea,
-    [contenteditable="true"] {
+    [contenteditable="true"],
+    .result-box-content {
       -webkit-user-select: text;
       -moz-user-select: text;
-      -ms-user-select: text;
       user-select: text;
     }
 
-    /* Background Ambient Grid Glow */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background-image:
-        radial-gradient(rgba(77, 171, 245, 0.12) 1px, transparent 1px);
-      background-size: 32px 32px;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.6;
-    }
-
-    /* ─── GLASSMORPHISM MAIN CARD ────────────────────── */
+    /* ─── WIDESCREEN BROADCAST CONSOLE CHASSIS ────────── */
     .app-card {
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 640px;
+      max-width: 1360px;
       background: var(--card-bg);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--card-border);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--panel-border);
       border-radius: var(--radius-lg);
-      padding: 32px 28px;
-      box-shadow: var(--card-shadow);
-      margin: 24px auto;
+      padding: 36px 40px;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.75), 0 0 50px rgba(249, 115, 22, 0.06);
+      margin: 20px auto;
       transition: var(--transition);
+      overflow: hidden;
     }
 
-    /* ─── HEADER ──────────────────────────────────────── */
+    /* Architectural Corner Coordinate Markers */
+    .console-corner {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.62rem;
+      color: rgba(249, 115, 22, 0.55);
+      letter-spacing: 0.08em;
+      pointer-events: none;
+      user-select: none;
+      z-index: 10;
+    }
+
+    .corner-tl { top: 12px; left: 16px; }
+    .corner-tr { top: 12px; right: 16px; }
+    .corner-bl { bottom: 12px; left: 16px; }
+    .corner-br { bottom: 12px; right: 16px; }
+
+    .corner-cross {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+
+    /* ─── HEADER & HORIZONTAL SCHEMATIC RAIL ───────────── */
     .app-header {
       text-align: center;
-      margin-bottom: 26px;
+      margin-bottom: 28px;
+      position: relative;
     }
 
     .app-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 12px;
+      gap: 8px;
+      padding: 5px 14px;
       border-radius: var(--radius-full);
-      background: rgba(77, 171, 245, 0.14);
-      border: 1px solid rgba(77, 171, 245, 0.3);
+      background: rgba(249, 115, 22, 0.10);
+      border: 1px solid rgba(249, 115, 22, 0.3);
       color: var(--primary);
+      font-family: var(--font-mono);
       font-size: 0.72rem;
       font-weight: 600;
       text-transform: uppercase;
@@ -156,77 +197,197 @@
     .app-badge-dot {
       width: 7px;
       height: 7px;
-      background: #4ade80;
+      background: var(--status-emerald);
       border-radius: 50%;
-      box-shadow: 0 0 8px #4ade80;
+      box-shadow: 0 0 10px var(--status-emerald);
       animation: pulse-dot 2s infinite ease-in-out;
     }
 
     @keyframes pulse-dot {
-
-      0%,
-      100% {
-        opacity: 1;
-        transform: scale(1);
-      }
-
-      50% {
-        opacity: 0.5;
-        transform: scale(0.85);
-      }
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.85); }
     }
 
     .app-title {
       font-family: var(--font-display);
-      font-size: clamp(1.8rem, 4vw, 2.3rem);
+      font-size: clamp(2rem, 3.5vw, 2.6rem);
       font-weight: 700;
       letter-spacing: -0.02em;
       color: var(--text-main);
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 12px;
       margin-bottom: 6px;
     }
 
     .app-title-icon {
       color: var(--primary);
       display: inline-flex;
+      filter: drop-shadow(0 0 10px var(--primary-glow));
     }
 
     .app-subtitle {
-      font-size: 0.88rem;
+      font-size: 0.92rem;
       color: var(--text-muted);
       line-height: 1.5;
     }
 
+    /* ─── ILLUMINATED 3-STEP PIPELINE SCHEMATIC RAIL ───── */
+    .pipeline-schematic-rail {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 18px;
+      position: relative;
+      flex-wrap: wrap;
+    }
+
     .pipeline-chips {
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
       justify-content: center;
-      gap: 6px;
-      margin-top: 10px;
+      gap: 12px;
+    }
+
+    .schematic-node {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #141824;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+      transition: var(--transition);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    .schematic-node:hover {
+      border-color: var(--primary);
+      box-shadow: 0 0 14px var(--primary-glow);
+    }
+
+    .node-led {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--status-emerald);
+      box-shadow: 0 0 6px var(--status-emerald);
     }
 
     .pipe-tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-main);
+      letter-spacing: 0.04em;
+    }
+
+    .schematic-connector {
+      display: flex;
+      align-items: center;
+      position: relative;
+      width: 44px;
+      height: 2px;
+      background: rgba(249, 115, 22, 0.25);
+    }
+
+    .signal-pulse {
+      position: absolute;
+      width: 14px;
+      height: 3px;
+      background: var(--primary);
+      border-radius: var(--radius-full);
+      box-shadow: 0 0 8px var(--primary);
+      animation: signalPulseTravel 2s infinite linear;
+    }
+
+    @keyframes signalPulseTravel {
+      0% { left: -14px; opacity: 0; }
+      20% { opacity: 1; }
+      80% { opacity: 1; }
+      100% { left: 44px; opacity: 0; }
+    }
+
+    /* ─── WIDESCREEN STUDIO WORKSTATION LAYOUT ─────────── */
+    .studio-workstation-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      margin-top: 26px;
+      position: relative;
+    }
+
+    @media (min-width: 1024px) {
+      .studio-workstation-layout {
+        grid-template-columns: 1.05fr 0.95fr;
+        align-items: stretch;
+      }
+    }
+
+    .studio-col {
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .col-telemetry-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--panel-border);
+      font-family: var(--font-mono);
       font-size: 0.72rem;
-      font-weight: 500;
-      background: var(--chip-bg);
-      border: 1px solid var(--input-border);
-      padding: 3px 8px;
-      border-radius: 6px;
+      letter-spacing: 0.06em;
       color: var(--text-muted);
     }
 
-    /* ─── MODE SWITCHER TABS ───────────────────────────── */
+    .col-telemetry-title {
+      font-weight: 600;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .col-telemetry-led {
+      width: 7px;
+      height: 7px;
+      background: var(--primary);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--primary);
+    }
+
+    .col-telemetry-led.led-emerald {
+      background: var(--status-emerald);
+      box-shadow: 0 0 8px var(--status-emerald);
+    }
+
+    .col-telemetry-status {
+      font-size: 0.68rem;
+      color: var(--primary);
+      background: rgba(249, 115, 22, 0.1);
+      border: 1px solid rgba(249, 115, 22, 0.25);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    /* ─── INPUT CONSOLE (LEFT COLUMN) ──────────────────── */
     .tab-switcher {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      background: var(--input-bg);
-      border: 1px solid var(--input-border);
+      background: var(--panel-recessed);
+      border: 1px solid var(--panel-border);
       border-radius: var(--radius-md);
       padding: 4px;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
       gap: 4px;
     }
 
@@ -234,11 +395,10 @@
       background: transparent;
       border: none;
       padding: 10px 14px;
-      font-family: var(--font-body);
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 600;
       color: var(--text-muted);
-      border-radius: calc(var(--radius-md) - 3px);
+      border-radius: calc(var(--radius-md) - 4px);
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -247,13 +407,16 @@
       transition: var(--transition);
     }
 
+    .tab-btn:hover {
+      color: var(--text-main);
+    }
+
     .tab-btn.active {
       background: var(--primary);
       color: #ffffff;
       box-shadow: 0 4px 14px var(--primary-glow);
     }
 
-    /* ─── INPUT VIEWS ─────────────────────────────────── */
     .input-panel {
       display: block;
     }
@@ -262,12 +425,112 @@
       display: none;
     }
 
+    .section-mini-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-subtle);
+      margin-bottom: 10px;
+    }
+
+    .btn-mic-record {
+      background: var(--panel-recessed);
+      border: 1px solid var(--panel-border);
+      border-radius: var(--radius-sm);
+      padding: 7px 14px;
+      color: var(--text-main);
+      font-size: 0.82rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-mic-record:hover {
+      border-color: #ef4444;
+      color: #ef4444;
+      background: rgba(239, 68, 68, 0.08);
+    }
+
+    .btn-mic-record.recording {
+      border-color: #ef4444;
+      background: rgba(239, 68, 68, 0.16);
+      color: #ef4444;
+      animation: pulse-red 1.5s infinite;
+    }
+
+    @keyframes pulse-red {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+      70% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid var(--panel-border);
+      border-radius: var(--radius-sm);
+      padding: 6px 14px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      color: var(--text-main);
+      background: rgba(249, 115, 22, 0.08);
+    }
+
+    .text-input-area {
+      width: 100%;
+      min-height: 135px;
+      background: var(--panel-recessed);
+      border: 1px solid var(--panel-border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      font-size: 0.94rem;
+      color: var(--text-main);
+      resize: vertical;
+      line-height: 1.6;
+      transition: var(--transition);
+      outline: none;
+    }
+
+    .text-input-area:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 14px var(--primary-glow);
+    }
+
+    .text-counter {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      color: var(--text-subtle);
+      margin-top: 8px;
+    }
+
+    #charCountLabel {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--primary);
+    }
+
     /* Dropzone */
     .dropzone {
-      border: 2px dashed var(--input-border);
+      border: 2px dashed rgba(249, 115, 22, 0.3);
       border-radius: var(--radius-md);
-      background: var(--input-bg);
-      padding: 24px 18px;
+      background: var(--panel-recessed);
+      padding: 28px 20px;
       text-align: center;
       cursor: pointer;
       transition: var(--transition);
@@ -277,7 +540,7 @@
     .dropzone:hover,
     .dropzone.drag-over {
       border-color: var(--primary);
-      background: rgba(77, 171, 245, 0.06);
+      background: rgba(249, 115, 22, 0.05);
       transform: translateY(-2px);
     }
 
@@ -300,22 +563,22 @@
       margin-bottom: 12px;
     }
 
-    .file-input-hidden {
-      display: none;
-    }
-
     .btn-choose-file {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: var(--chip-bg);
-      border: 1px solid var(--input-border);
+      background: #161B26;
+      border: 1px solid var(--panel-border);
       color: var(--text-main);
-      padding: 6px 14px;
+      padding: 7px 16px;
       border-radius: var(--radius-sm);
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 500;
       pointer-events: none;
+    }
+
+    .file-input-hidden {
+      display: none;
     }
 
     .file-selected-badge {
@@ -323,10 +586,10 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      margin-top: 10px;
-      padding: 6px 12px;
+      margin-top: 12px;
+      padding: 6px 14px;
       border-radius: var(--radius-sm);
-      background: rgba(77, 171, 245, 0.15);
+      background: rgba(249, 115, 22, 0.15);
       border: 1px solid var(--primary);
       color: var(--text-main);
       font-size: 0.82rem;
@@ -337,99 +600,6 @@
       display: inline-flex;
     }
 
-    /* Mic & Voice Audio Options */
-    .audio-options-grid {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 12px;
-      align-items: center;
-      margin-top: 14px;
-    }
-
-    .btn-mic-record {
-      background: var(--input-bg);
-      border: 1px solid var(--input-border);
-      border-radius: var(--radius-sm);
-      padding: 10px 14px;
-      color: var(--text-main);
-      font-family: var(--font-body);
-      font-size: 0.84rem;
-      font-weight: 500;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      cursor: pointer;
-      transition: var(--transition);
-    }
-
-    .btn-mic-record:hover {
-      border-color: #ef4444;
-      color: #ef4444;
-      background: rgba(239, 68, 68, 0.08);
-    }
-
-    .btn-mic-record.recording {
-      border-color: #ef4444;
-      background: rgba(239, 68, 68, 0.16);
-      color: #ef4444;
-      animation: pulse-red 1.5s infinite;
-    }
-
-    @keyframes pulse-red {
-
-      0%,
-      100% {
-        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
-      }
-
-      70% {
-        box-shadow: 0 0 0 8px rgba(239, 68, 68, 0);
-      }
-    }
-
-    .section-mini-label {
-      font-size: 0.76rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-subtle);
-      margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    /* Text Input Area */
-    .text-input-area {
-      width: 100%;
-      min-height: 120px;
-      background: var(--input-bg);
-      border: 1px solid var(--input-border);
-      border-radius: var(--radius-md);
-      padding: 14px;
-      font-family: var(--font-body);
-      font-size: 0.9rem;
-      color: var(--text-main);
-      resize: vertical;
-      line-height: 1.6;
-      transition: var(--transition);
-    }
-
-    .text-input-area:focus {
-      outline: none;
-      border-color: var(--input-focus-border);
-      box-shadow: 0 0 14px var(--primary-glow);
-    }
-
-    .text-counter {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.74rem;
-      color: var(--text-subtle);
-      margin-top: 6px;
-    }
-
     /* Target Language Selector */
     .form-group-lang {
       margin-top: 18px;
@@ -438,19 +608,18 @@
     .custom-select {
       width: 100%;
       padding: 12px 16px;
-      background: var(--input-bg);
-      border: 1px solid var(--input-border);
+      background: var(--panel-recessed);
+      border: 1px solid var(--panel-border);
       border-radius: var(--radius-sm);
       color: var(--text-main);
-      font-family: var(--font-body);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 500;
       cursor: pointer;
       outline: none;
       transition: var(--transition);
       appearance: none;
       -webkit-appearance: none;
-      background-image: url("data:image/svg2+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%2394a3b8' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23F97316' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
       background-repeat: no-repeat;
       background-position: right 14px center;
       background-size: 14px;
@@ -458,7 +627,13 @@
 
     .custom-select:focus {
       border-color: var(--primary);
-      box-shadow: 0 0 12px var(--primary-glow);
+      box-shadow: 0 0 14px var(--primary-glow);
+    }
+
+    .custom-select option {
+      background: #0B0D13;
+      color: #F1F5F9;
+      padding: 10px;
     }
 
     /* Action Buttons Row */
@@ -466,17 +641,16 @@
       display: grid;
       grid-template-columns: 1fr auto;
       gap: 12px;
-      margin-top: 24px;
+      margin-top: 22px;
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      background: var(--gradient-primary);
       color: #ffffff;
       border: none;
       border-radius: var(--radius-sm);
       padding: 13px 22px;
-      font-family: var(--font-body);
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
@@ -485,47 +659,40 @@
       gap: 10px;
       box-shadow: 0 6px 20px var(--primary-glow);
       transition: var(--transition);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
     }
 
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 26px rgba(77, 171, 245, 0.5);
+      box-shadow: 0 8px 26px var(--primary-glow-strong);
     }
 
-    .btn-secondary {
-      background: transparent;
-      border: 1px solid var(--input-border);
-      border-radius: var(--radius-sm);
-      padding: 13px 18px;
-      font-family: var(--font-body);
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      cursor: pointer;
-      transition: var(--transition);
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--text-muted);
-      color: var(--text-main);
-    }
-
-    /* ─── LOADER / PIPELINE STATE ─────────────────────── */
+    /* ─── PROCESSING PIPELINE LOADER PANEL ─────────────── */
     .pipeline-loader-panel {
       display: none;
       text-align: center;
-      padding: 30px 10px;
+      padding: 24px 12px;
+      background: var(--panel-recessed);
+      border: 1px solid rgba(249, 115, 22, 0.25);
+      border-radius: var(--radius-md);
+      margin-top: 14px;
     }
 
     .pipeline-loader-panel.active {
       display: block;
+      animation: fadeIn 0.3s ease forwards;
     }
 
-    /* Rotating CSS Hourglass */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.98); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
     .hourglass-loader-wrap {
-      margin: 10px auto 26px;
-      width: 68px;
-      height: 68px;
+      margin: 8px auto 20px;
+      width: 58px;
+      height: 58px;
       position: relative;
       display: flex;
       align-items: center;
@@ -533,33 +700,19 @@
     }
 
     .hourglass-icon {
-      width: 44px;
-      height: 44px;
+      width: 40px;
+      height: 40px;
       color: var(--primary);
       animation: spin-hourglass 2s cubic-bezier(0.77, 0, 0.175, 1) infinite;
       filter: drop-shadow(0 0 10px var(--primary-glow));
     }
 
     @keyframes spin-hourglass {
-      0% {
-        transform: rotate(0deg);
-      }
-
-      40% {
-        transform: rotate(180deg);
-      }
-
-      50% {
-        transform: rotate(180deg);
-      }
-
-      90% {
-        transform: rotate(360deg);
-      }
-
-      100% {
-        transform: rotate(360deg);
-      }
+      0% { transform: rotate(0deg); }
+      40% { transform: rotate(180deg); }
+      50% { transform: rotate(180deg); }
+      90% { transform: rotate(360deg); }
+      100% { transform: rotate(360deg); }
     }
 
     .pipeline-status-text {
@@ -572,20 +725,20 @@
     }
 
     .pipeline-detail-text {
-      font-size: 0.82rem;
-      color: var(--text-subtle);
-      margin-bottom: 22px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--primary);
+      margin-bottom: 20px;
     }
 
-    /* Progress bar */
     .progress-bar-track {
       width: 100%;
       height: 8px;
-      background: var(--input-bg);
-      border: 1px solid var(--input-border);
+      background: #141824;
+      border: 1px solid var(--panel-border);
       border-radius: var(--radius-full);
       overflow: hidden;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .progress-bar-fill {
@@ -594,86 +747,84 @@
       background: var(--gradient-progress);
       border-radius: var(--radius-full);
       transition: width 0.4s ease;
-      box-shadow: 0 0 12px rgba(66, 165, 245, 0.6);
+      box-shadow: 0 0 14px var(--primary-glow);
     }
 
-    /* Stepper cards */
+    /* Stepper cards on loader */
     .pipeline-stepper {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
       margin-top: 10px;
+      position: relative;
     }
 
     .step-card {
-      background: var(--input-bg);
-      border: 1px solid var(--input-border);
+      background: #141824;
+      border: 1px solid var(--panel-border);
       border-radius: var(--radius-sm);
-      padding: 10px 6px;
+      padding: 10px 8px;
       font-size: 0.72rem;
       color: var(--text-subtle);
       transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
     }
 
     .step-card.active {
       border-color: var(--primary);
       color: var(--primary);
-      background: rgba(77, 171, 245, 0.1);
+      background: rgba(249, 115, 22, 0.12);
       font-weight: 600;
       transform: translateY(-2px);
+      box-shadow: 0 0 12px var(--primary-glow);
     }
 
     .step-card.done {
-      border-color: #66bb6a;
-      color: #66bb6a;
-      background: rgba(102, 187, 106, 0.08);
+      border-color: var(--status-emerald);
+      color: var(--status-emerald);
+      background: rgba(16, 185, 129, 0.1);
+      font-weight: 600;
     }
 
-    /* ─── RESULTS VIEW ────────────────────────────────── */
+    /* ─── OUTPUT CONSOLE (RIGHT COLUMN) ────────────────── */
     .results-panel {
-      display: none;
-    }
-
-    .results-panel.active {
-      display: block;
-      animation: fade-up 0.4s ease forwards;
-    }
-
-    @keyframes fade-up {
-      from {
-        opacity: 0;
-        transform: translateY(12px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      gap: 16px;
     }
 
     .result-box-group {
       display: flex;
       flex-direction: column;
       gap: 16px;
-      margin-bottom: 20px;
+      flex: 1;
     }
 
     .result-box {
-      background: var(--box-bg);
-      border: 1px solid var(--input-border);
+      background: var(--panel-recessed);
+      border: 1px solid var(--panel-border);
       border-radius: var(--radius-md);
-      padding: 16px;
+      padding: 16px 18px;
       position: relative;
+      transition: var(--transition);
+    }
+
+    .result-box:hover {
+      border-color: rgba(249, 115, 22, 0.3);
     }
 
     .result-box-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .result-box-tag {
+      font-family: var(--font-mono);
       font-size: 0.72rem;
       font-weight: 600;
       text-transform: uppercase;
@@ -685,10 +836,10 @@
     }
 
     .btn-copy-mini {
-      background: transparent;
-      border: 1px solid var(--input-border);
+      background: #141824;
+      border: 1px solid var(--panel-border);
       border-radius: 6px;
-      padding: 3px 8px;
+      padding: 3px 10px;
       color: var(--text-muted);
       font-size: 0.74rem;
       cursor: pointer;
@@ -704,19 +855,20 @@
     }
 
     .result-box-content {
-      font-size: 0.92rem;
-      line-height: 1.6;
+      font-size: 0.94rem;
+      line-height: 1.65;
       color: var(--text-main);
+      min-height: 60px;
+      word-break: break-word;
     }
 
-    /* Audio Player Component */
+    /* ─── TACTILE DARK-TITANIUM AUDIO PLAYER DECK ───────── */
     .audio-player-card {
-      background: var(--audio-bg);
-      border: 1px solid var(--card-border);
+      background: var(--panel-recessed);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: var(--radius-md);
-      padding: 16px 18px;
-      margin-bottom: 22px;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.15);
+      padding: 16px 20px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 24px rgba(0, 0, 0, 0.4);
     }
 
     .audio-player-header {
@@ -732,28 +884,29 @@
       color: var(--text-main);
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
 
     .tts-model-tag {
       font-size: 0.68rem;
-      padding: 2px 7px;
+      padding: 3px 8px;
       border-radius: 4px;
-      background: rgba(77, 171, 245, 0.15);
+      background: rgba(249, 115, 22, 0.15);
+      border: 1px solid rgba(249, 115, 22, 0.3);
       color: var(--primary);
     }
 
     .audio-controls-row {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
     }
 
     .btn-audio-play {
       width: 44px;
       height: 44px;
       border-radius: 50%;
-      background: var(--primary);
+      background: var(--gradient-primary);
       border: none;
       color: #ffffff;
       font-size: 1.1rem;
@@ -762,126 +915,84 @@
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
-      box-shadow: 0 4px 14px var(--primary-glow);
+      box-shadow: 0 4px 16px var(--primary-glow);
       transition: var(--transition);
     }
 
     .btn-audio-play:hover {
       transform: scale(1.08);
-      box-shadow: 0 6px 18px rgba(77, 171, 245, 0.6);
+      box-shadow: 0 6px 22px var(--primary-glow-strong);
     }
 
+    /* Equalizer Bars with Signal Amber & Emerald Glow */
     .waveform-visualizer {
       flex: 1;
-      height: 38px;
+      height: 40px;
       display: flex;
       align-items: center;
-      gap: 3px;
-      background: rgba(0, 0, 0, 0.2);
+      gap: 4px;
+      background: #06070A;
+      border: 1px solid var(--panel-border);
       border-radius: var(--radius-sm);
-      padding: 0 10px;
+      padding: 0 12px;
       overflow: hidden;
     }
 
     .wave-bar {
       flex: 1;
       height: 20%;
-      background: rgba(77, 171, 245, 0.45);
+      background: rgba(249, 115, 22, 0.4);
       border-radius: 2px;
-      transition: height 0.15s ease;
+      transition: height 0.15s ease, background 0.2s ease;
     }
 
     .waveform-visualizer.playing .wave-bar {
-      animation: wave-bounce 1s infinite ease-in-out alternate;
+      animation: wave-bounce-studio 0.9s infinite ease-in-out alternate;
     }
 
-    @keyframes wave-bounce {
+    @keyframes wave-bounce-studio {
       0% {
         height: 15%;
-        background: rgba(77, 171, 245, 0.45);
+        background: rgba(249, 115, 22, 0.45);
       }
-
       50% {
-        height: 85%;
-        background: #4dabf5;
+        height: 90%;
+        background: #F97316;
+        box-shadow: 0 0 8px #F97316;
       }
-
       100% {
-        height: 35%;
-        background: #66bb6a;
+        height: 40%;
+        background: #10B981;
+        box-shadow: 0 0 6px #10B981;
       }
     }
 
-    /* Stagger the bars */
-    .wave-bar:nth-child(2) {
-      animation-delay: 0.1s;
-    }
-
-    .wave-bar:nth-child(3) {
-      animation-delay: 0.2s;
-    }
-
-    .wave-bar:nth-child(4) {
-      animation-delay: 0.3s;
-    }
-
-    .wave-bar:nth-child(5) {
-      animation-delay: 0.4s;
-    }
-
-    .wave-bar:nth-child(6) {
-      animation-delay: 0.5s;
-    }
-
-    .wave-bar:nth-child(7) {
-      animation-delay: 0.2s;
-    }
-
-    .wave-bar:nth-child(8) {
-      animation-delay: 0.35s;
-    }
-
-    .wave-bar:nth-child(9) {
-      animation-delay: 0.15s;
-    }
-
-    .wave-bar:nth-child(10) {
-      animation-delay: 0.45s;
-    }
-
-    .wave-bar:nth-child(11) {
-      animation-delay: 0.25s;
-    }
-
-    .wave-bar:nth-child(12) {
-      animation-delay: 0.1s;
-    }
+    .wave-bar:nth-child(2) { animation-delay: 0.08s; }
+    .wave-bar:nth-child(3) { animation-delay: 0.16s; }
+    .wave-bar:nth-child(4) { animation-delay: 0.24s; }
+    .wave-bar:nth-child(5) { animation-delay: 0.32s; }
+    .wave-bar:nth-child(6) { animation-delay: 0.40s; }
+    .wave-bar:nth-child(7) { animation-delay: 0.20s; }
+    .wave-bar:nth-child(8) { animation-delay: 0.35s; }
+    .wave-bar:nth-child(9) { animation-delay: 0.12s; }
+    .wave-bar:nth-child(10) { animation-delay: 0.45s; }
+    .wave-bar:nth-child(11) { animation-delay: 0.28s; }
+    .wave-bar:nth-child(12) { animation-delay: 0.14s; }
 
     .audio-time-label {
-      font-size: 0.74rem;
-      font-weight: 500;
-      color: var(--text-subtle);
-      font-variant-numeric: tabular-nums;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--primary);
       flex-shrink: 0;
+      letter-spacing: 0.05em;
     }
 
-    /* Results Action Row */
+    /* Results Action Buttons Grid */
     .results-btn-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-    }
-
-    .btn-back-home:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-      background: var(--chip-hover);
-    }
-
-    .btn-exit:hover {
-      border-color: #ef4444;
-      color: #ef4444;
-      background: rgba(239, 68, 68, 0.08);
+      margin-top: 6px;
     }
 
     /* ─── TOAST NOTIFICATION ─────────────────────────── */
@@ -890,17 +1001,17 @@
       bottom: 24px;
       left: 50%;
       transform: translateX(-50%) translateY(30px);
-      background: rgba(15, 23, 42, 0.95);
+      background: #141824;
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid var(--primary);
       border-radius: var(--radius-full);
-      padding: 8px 18px;
-      font-size: 0.82rem;
+      padding: 9px 20px;
+      font-size: 0.84rem;
       font-weight: 500;
       display: flex;
       align-items: center;
       gap: 8px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 20px var(--primary-glow);
       opacity: 0;
       pointer-events: none;
       transition: var(--transition);
@@ -912,21 +1023,35 @@
       opacity: 1;
     }
 
-    /* Responsive */
-    @media (max-width: 480px) {
+    /* ─── RESPONSIVE LAYOUTS ──────────────────────────── */
+    @media (max-width: 1023px) {
       .app-card {
-        padding: 24px 18px;
+        padding: 28px 20px;
       }
-
-      .audio-options-grid {
+      .schematic-connector {
+        width: 24px;
+      }
+      .studio-workstation-layout {
         grid-template-columns: 1fr;
       }
+      /* On mobile, wizard flow transitions */
+      .results-panel {
+        display: none;
+      }
+      .results-panel.active {
+        display: flex;
+        animation: fadeIn 0.35s ease forwards;
+      }
+    }
 
+    @media (max-width: 640px) {
       .action-btn-row {
         grid-template-columns: 1fr;
       }
-
       .results-btn-grid {
+        grid-template-columns: 1fr;
+      }
+      .pipeline-stepper {
         grid-template-columns: 1fr;
       }
     }
@@ -935,313 +1060,364 @@
 
 <body>
 
-  <!-- SpeakEasy AI Card Container -->
+  <!-- SpeakEasy AI Widescreen Broadcast Neural Console -->
   <main class="app-card" role="main">
 
-    <!-- Card Header -->
+    <!-- Architectural Corner Coordinate Markers -->
+    <div class="console-corner corner-tl" aria-hidden="true">
+      <span class="corner-cross">+</span>
+      <span class="corner-coord">SYS.REF // SPEAKEASY-01</span>
+    </div>
+    <div class="console-corner corner-tr" aria-hidden="true">
+      <span class="corner-coord">TEL.ID // BROADCAST-DECK</span>
+      <span class="corner-cross">+</span>
+    </div>
+    <div class="console-corner corner-bl" aria-hidden="true">
+      <span class="corner-cross">+</span>
+      <span class="corner-coord">GRID.CAL // 24PX</span>
+    </div>
+    <div class="console-corner corner-br" aria-hidden="true">
+      <span class="corner-coord">SSL // ENCRYPTED</span>
+      <span class="corner-cross">+</span>
+    </div>
+
+    <!-- Console Header with Illuminated Horizontal Schematic Rail -->
     <header class="app-header">
       <div class="app-badge">
         <span class="app-badge-dot" aria-hidden="true"></span>
         <span>Interactive Neural Sandbox</span>
       </div>
       <h1 class="app-title">
-        <span class="app-title-icon" aria-hidden="true">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
-            <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
-            <line x1="12" y1="19" x2="12" y2="22" />
-          </svg>
-        </span>
+        <img src="../../assets/aud.png" alt="SpeakEasy AI" style="width: 28px; height: 28px; border-radius: 50%; object-fit: cover;">
         <span>SpeakEasy AI</span>
       </h1>
       <p class="app-subtitle">
         Multilingual Audio Translator
       </p>
-      <div class="pipeline-chips">
-        <span class="pipe-tag">Wav2Vec 2.0 ASR</span>
-        <span class="pipe-tag">mBART NMT</span>
-        <span class="pipe-tag">FastSpeech 2 TTS</span>
+
+      <!-- Illuminated Horizontal Schematic Rail -->
+      <div class="pipeline-schematic-rail" aria-label="3-Step Neural Pipeline">
+        <div class="pipeline-chips">
+          <div class="schematic-node">
+            <span class="node-led"></span>
+            <span class="pipe-tag">Wav2Vec 2.0 ASR</span>
+          </div>
+          <div class="schematic-connector" aria-hidden="true">
+            <span class="signal-pulse"></span>
+          </div>
+          <div class="schematic-node">
+            <span class="node-led"></span>
+            <span class="pipe-tag">mBART NMT</span>
+          </div>
+          <div class="schematic-connector" aria-hidden="true">
+            <span class="signal-pulse"></span>
+          </div>
+          <div class="schematic-node">
+            <span class="node-led"></span>
+            <span class="pipe-tag">FastSpeech 2 TTS</span>
+          </div>
+        </div>
       </div>
     </header>
 
-    <!-- ═══════════════════════════════════════
-         1. INPUT SECTION
-    ═══════════════════════════════════════ -->
-    <section id="inputSection">
+    <!-- Widescreen Studio Workstation Layout -->
+    <div class="studio-workstation-layout" id="studioWorkstation">
 
-      <!-- Mode Switcher Tabs -->
-      <div class="tab-switcher" role="tablist">
-        <button type="button" class="tab-btn active" id="tabTextBtn" role="tab" aria-selected="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-            <polyline points="14 2 14 8 20 8" />
-            <line x1="16" y1="13" x2="8" y2="13" />
-            <line x1="16" y1="17" x2="8" y2="17" />
-          </svg>
-          <span>Live Text / Voice Input</span>
-        </button>
-        <button type="button" class="tab-btn" id="tabUploadBtn" role="tab" aria-selected="false">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-            <polyline points="17 8 12 3 7 8" />
-            <line x1="12" y1="3" x2="12" y2="15" />
-          </svg>
-          <span>Upload Audio Broadcast</span>
-        </button>
-      </div>
-
-      <!-- Tab 1: Live Text & Voice Input (Default Active) -->
-      <div class="input-panel" id="panelText">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-          <span class="section-mini-label" style="margin-bottom:0;">Real-Time English News Input</span>
-          <div style="display:flex; gap:8px;">
-            <button type="button" class="btn-mic-record" id="micRecordBtn"
-              style="padding:7px 14px; font-size:0.82rem; border-radius:var(--radius-sm);">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
-                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
-                <line x1="12" y1="19" x2="12" y2="22" />
-              </svg>
-              <span id="micBtnText">🎙 Speak Live Mic</span>
-            </button>
-            <button type="button" class="btn-secondary" id="btnClearText"
-              style="padding:6px 12px; font-size:0.8rem; border-radius:var(--radius-sm);" title="Clear entered text">
-              Clear
-            </button>
-          </div>
-        </div>
-
-        <textarea class="text-input-area" id="newsTextInput" rows="5"
-          placeholder="Type or paste any English news broadcast text here in real time, or click '🎙 Speak Live Mic' above to dictate with your microphone..."></textarea>
-
-        <div class="text-counter" style="margin-top:8px;">
-          <span id="micStatusText" style="color:var(--text-subtle);">Ready for real-time typing or voice input</span>
-          <span id="charCountLabel">0 / 800 chars</span>
-        </div>
-      </div>
-
-      <!-- Tab 2: Audio File Upload Panel -->
-      <div class="input-panel hidden" id="panelUpload">
-        <div class="dropzone" id="dropzoneBox" tabindex="0" role="button"
-          aria-label="Drop audio file here or click to browse">
-          <div class="dropzone-icon">
-            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path d="M9 18V5l12-2v13" />
-              <circle cx="6" cy="18" r="3" />
-              <circle cx="18" cy="16" r="3" />
-            </svg>
-          </div>
-          <div class="dropzone-title">Upload News Audio Broadcast</div>
-          <div class="dropzone-desc">Drag and drop any .mp3 or .wav news broadcast audio, or click to browse</div>
-          <span class="btn-choose-file">Select Audio File</span>
-          <input type="file" id="audioFileInput" class="file-input-hidden" accept="audio/mp3,audio/wav,audio/*">
-          <div class="file-selected-badge" id="fileSelectedBadge">
-            <span id="fileNameLabel">custom-audio.mp3</span>
-            <span style="cursor:pointer;" id="clearFileBtn" title="Remove file">✕</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Target Language Dropdown -->
-      <div class="form-group-lang">
-        <div class="section-mini-label">Target Translation Language (mBART NMT)</div>
-        <select class="custom-select" id="targetLangSelect" aria-label="Select target language">
-          <option value="ml" selected>Malayalam (മലയാളം)</option>
-          <option value="hi">Hindi (हिन्दी)</option>
-          <option value="ta">Tamil (தமிழ்)</option>
-          <option value="te">Telugu (తెలుగు)</option>
-          <option value="fr">French (Français)</option>
-          <option value="es">Spanish (Español)</option>
-          <option value="de">German (Deutsch)</option>
-          <option value="ar">Arabic (العربية)</option>
-          <option value="it">Italian (Italiano)</option>
-          <option value="ja">Japanese (日本語)</option>
-          <option value="ko">Korean (한국어)</option>
-        </select>
-      </div>
-
-      <!-- Action Buttons Row -->
-      <div class="action-btn-row">
-        <button type="button" class="btn-primary" id="btnTranslate">
-          <span>Translate &amp; Synthesize ▶</span>
-        </button>
-        <button type="button" class="btn-secondary" id="btnResetInput" title="Return to Portfolio" aria-label="Cancel and return to Portfolio">
-          <span>Cancel</span>
-        </button>
-      </div>
-
-    </section>
-
-
-    <!-- ═══════════════════════════════════════
-         2. PROCESSING PIPELINE LOADER
-    ═══════════════════════════════════════ -->
-    <section class="pipeline-loader-panel" id="loaderSection" aria-live="polite">
-
-      <!-- Hourglass Loader -->
-      <div class="hourglass-loader-wrap">
-        <svg class="hourglass-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
-          <path d="M5 22h14" />
-          <path d="M5 2h14" />
-          <path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" />
-          <path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" />
-        </svg>
-      </div>
-
-      <h2 class="pipeline-status-text" id="pipelineStatusText">
-        Transcribing speech with Wav2Vec 2.0...
-      </h2>
-      <p class="pipeline-detail-text" id="pipelineDetailText">
-        Acoustic feature extraction &amp; phoneme decoding
-      </p>
-
-      <!-- Gradient Progress Bar -->
-      <div class="progress-bar-track">
-        <div class="progress-bar-fill" id="progressBarFill"></div>
-      </div>
-
-      <!-- Pipeline Stage Stepper -->
-      <div class="pipeline-stepper">
-        <div class="step-card active" id="step1Card">
-          <div>1. Wav2Vec 2.0 ASR</div>
-          <div>Speech Recognition</div>
-        </div>
-        <div class="step-card" id="step2Card">
-          <div>2. mBART NMT</div>
-          <div>Neural Translation</div>
-        </div>
-        <div class="step-card" id="step3Card">
-          <div>3. FastSpeech 2 TTS</div>
-          <div>Voice Synthesis</div>
-        </div>
-      </div>
-
-      <!-- Cancel Process Button (matches Flask /cancel route in app.py) -->
-      <div style="margin-top: 22px; text-align: center;">
-        <button type="button" class="btn-secondary" id="btnCancelProcessing"
-          style="display: inline-flex; align-items: center; gap: 6px; padding: 7px 18px; font-size: 0.82rem; border-radius: var(--radius-full); cursor: pointer;">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-          <span>Cancel Process</span>
-        </button>
-      </div>
-    </section>
-
-
-    <!-- ═══════════════════════════════════════
-         3. RESULTS VIEW
-    ═══════════════════════════════════════ -->
-    <section class="results-panel" id="resultsSection" aria-live="polite">
-
-      <div class="result-box-group">
-
-        <!-- Original Transcribed Text (Wav2Vec 2.0 ASR) -->
-        <div class="result-box">
-          <div class="result-box-header">
-            <span class="result-box-tag">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
-                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
-              </svg>
-              <span>Original Transcribed News (Wav2Vec 2.0 ASR)</span>
-            </span>
-            <button type="button" class="btn-copy-mini" id="copyOriginalBtn" title="Copy original transcript">
-              <span>Copy</span>
-            </button>
-          </div>
-          <div class="result-box-content" id="originalTranscriptText">
-            (Transcribed speech / input news text will appear here)
-          </div>
-        </div>
-
-        <!-- Translated Output (mBART NMT) -->
-        <div class="result-box">
-          <div class="result-box-header">
-            <span class="result-box-tag" style="color:#66bb6a;">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="10" />
-                <line x1="2" y1="12" x2="22" y2="12" />
-                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-              </svg>
-              <span id="targetLangBadge">Translated News (mBART NMT)</span>
-            </span>
-            <button type="button" class="btn-copy-mini" id="copyTranslatedBtn" title="Copy translated text">
-              <span>Copy</span>
-            </button>
-          </div>
-          <div class="result-box-content" id="translatedNewsText" style="font-weight:500;">
-            (Translated news broadcast will appear here)
-          </div>
-        </div>
-
-      </div>
-
-      <!-- HTML5 / Web Speech Synthesized Audio Player -->
-      <div class="audio-player-card">
-        <audio id="synthesizedAudioPlayer" preload="auto" style="display:none;"></audio>
-        <div class="audio-player-header">
-          <span class="audio-player-title">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-              <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" />
-            </svg>
-            <span>Synthesized News Broadcast</span>
+      <!-- ═══════════════════════════════════════
+           LEFT COLUMN: INPUT CONSOLE & TELEMETRY
+      ═══════════════════════════════════════ -->
+      <div class="studio-col studio-col-input">
+        <div class="col-telemetry-header">
+          <span class="col-telemetry-title">
+            <span class="col-telemetry-led"></span>
+            <span>INPUT CONSOLE // AUDIO &amp; TEXT TELEMETRY</span>
           </span>
-          <span class="tts-model-tag">FastSpeech 2 TTS</span>
+          <span class="col-telemetry-status">PORT: 01 / LIVE</span>
         </div>
 
-        <div class="audio-controls-row">
-          <button type="button" class="btn-audio-play" id="audioPlayToggleBtn" aria-label="Play synthesized speech">
-            <span id="playIcon">▶</span>
-          </button>
-          <div class="waveform-visualizer" id="waveVisualizer">
-            <span class="wave-bar"></span>
-            <span class="wave-bar"></span>
-            <span class="wave-bar"></span>
-            <span class="wave-bar"></span>
-            <span class="wave-bar"></span>
-            <span class="wave-bar"></span>
-            <span class="wave-bar"></span>
-            <span class="wave-bar"></span>
-            <span class="wave-bar"></span>
-            <span class="wave-bar"></span>
-            <span class="wave-bar"></span>
-            <span class="wave-bar"></span>
+        <section id="inputSection">
+
+          <!-- Mode Switcher Tabs -->
+          <div class="tab-switcher" role="tablist">
+            <button type="button" class="tab-btn active" id="tabTextBtn" role="tab" aria-selected="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+              </svg>
+              <span>Live Text / Voice Input</span>
+            </button>
+            <button type="button" class="tab-btn" id="tabUploadBtn" role="tab" aria-selected="false">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+              <span>Upload Audio Broadcast</span>
+            </button>
           </div>
-          <span class="audio-time-label" id="audioTimeLabel">0:00 / 0:08</span>
+
+          <!-- Tab 1: Live Text & Voice Input (Default Active) -->
+          <div class="input-panel" id="panelText">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <span class="section-mini-label" style="margin-bottom:0;">Real-Time English News Input</span>
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="btn-mic-record" id="micRecordBtn">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                    <line x1="12" y1="19" x2="12" y2="22" />
+                  </svg>
+                  <span id="micBtnText">🎙 Speak Live Mic</span>
+                </button>
+                <button type="button" class="btn-secondary" id="btnClearText" title="Clear entered text">
+                  Clear
+                </button>
+              </div>
+            </div>
+
+            <textarea class="text-input-area" id="newsTextInput" rows="5"
+              placeholder="Type or paste any English news broadcast text here in real time, or click '🎙 Speak Live Mic' above to dictate with your microphone..."></textarea>
+
+            <div class="text-counter">
+              <span id="micStatusText">Ready for real-time typing or voice input</span>
+              <span id="charCountLabel">0 / 800 chars</span>
+            </div>
+          </div>
+
+          <!-- Tab 2: Audio File Upload Panel -->
+          <div class="input-panel hidden" id="panelUpload">
+            <div class="dropzone" id="dropzoneBox" tabindex="0" role="button"
+              aria-label="Drop audio file here or click to browse">
+              <div class="dropzone-icon">
+                <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M9 18V5l12-2v13" />
+                  <circle cx="6" cy="18" r="3" />
+                  <circle cx="18" cy="16" r="3" />
+                </svg>
+              </div>
+              <div class="dropzone-title">Upload News Audio Broadcast</div>
+              <div class="dropzone-desc">Drag and drop any .mp3 or .wav news broadcast audio, or click to browse</div>
+              <span class="btn-choose-file">Select Audio File</span>
+              <input type="file" id="audioFileInput" class="file-input-hidden" accept="audio/mp3,audio/wav,audio/*">
+              <div class="file-selected-badge" id="fileSelectedBadge">
+                <span id="fileNameLabel">custom-audio.mp3</span>
+                <span style="cursor:pointer;" id="clearFileBtn" title="Remove file">✕</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Target Language Dropdown -->
+          <div class="form-group-lang">
+            <div class="section-mini-label">Target Translation Language (mBART NMT)</div>
+            <select class="custom-select" id="targetLangSelect" aria-label="Select target language">
+              <option value="ml" selected>Malayalam (മലയാളം)</option>
+              <option value="hi">Hindi (हिन्दी)</option>
+              <option value="ta">Tamil (தமிழ்)</option>
+              <option value="te">Telugu (తెలుగు)</option>
+              <option value="fr">French (Français)</option>
+              <option value="es">Spanish (Español)</option>
+              <option value="de">German (Deutsch)</option>
+              <option value="ar">Arabic (العربية)</option>
+              <option value="it">Italian (Italiano)</option>
+              <option value="ja">Japanese (日本語)</option>
+              <option value="ko">Korean (한국어)</option>
+            </select>
+          </div>
+
+          <!-- Action Buttons Row -->
+          <div class="action-btn-row">
+            <button type="button" class="btn-primary" id="btnTranslate">
+              <span>Translate &amp; Synthesize ▶</span>
+            </button>
+            <button type="button" class="btn-secondary" id="btnResetInput" title="Return to Portfolio" aria-label="Cancel and return to Portfolio">
+              <span>Cancel</span>
+            </button>
+          </div>
+
+        </section>
+
+        <!-- Processing Pipeline Loader Section -->
+        <section class="pipeline-loader-panel" id="loaderSection" aria-live="polite">
+
+          <!-- Hourglass Loader -->
+          <div class="hourglass-loader-wrap">
+            <svg class="hourglass-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 22h14" />
+              <path d="M5 2h14" />
+              <path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" />
+              <path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" />
+            </svg>
+          </div>
+
+          <h2 class="pipeline-status-text" id="pipelineStatusText">
+            Transcribing speech with Wav2Vec 2.0...
+          </h2>
+          <p class="pipeline-detail-text" id="pipelineDetailText">
+            Acoustic feature extraction &amp; phoneme decoding
+          </p>
+
+          <!-- Gradient Progress Bar -->
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill" id="progressBarFill"></div>
+          </div>
+
+          <!-- Pipeline Stage Stepper with Illuminated Circuit Progress -->
+          <div class="pipeline-stepper">
+            <div class="step-card active" id="step1Card">
+              <div style="font-weight:700;">1. Wav2Vec 2.0 ASR</div>
+              <div>Speech Recognition</div>
+            </div>
+            <div class="step-card" id="step2Card">
+              <div style="font-weight:700;">2. mBART NMT</div>
+              <div>Neural Translation</div>
+            </div>
+            <div class="step-card" id="step3Card">
+              <div style="font-weight:700;">3. FastSpeech 2 TTS</div>
+              <div>Voice Synthesis</div>
+            </div>
+          </div>
+
+          <!-- Cancel Process Button -->
+          <div style="margin-top: 20px; text-align: center;">
+            <button type="button" class="btn-secondary" id="btnCancelProcessing"
+              style="padding: 7px 18px; border-radius: var(--radius-full);">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+              <span>Cancel Process</span>
+            </button>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- ═══════════════════════════════════════
+           RIGHT COLUMN: DUAL ASR & NMT OUTPUT CONSOLE
+      ═══════════════════════════════════════ -->
+      <div class="studio-col studio-col-output">
+        <div class="col-telemetry-header">
+          <span class="col-telemetry-title">
+            <span class="col-telemetry-led led-emerald"></span>
+            <span>OUTPUT CONSOLE // DUAL ASR &amp; NMT SYNTHESIS</span>
+          </span>
+          <span class="col-telemetry-status">DUAL MONITOR: ACTIVE</span>
         </div>
+
+        <section class="results-panel" id="resultsSection" aria-live="polite">
+
+          <div class="result-box-group">
+
+            <!-- Original Transcribed Text (Wav2Vec 2.0 ASR) -->
+            <div class="result-box">
+              <div class="result-box-header">
+                <span class="result-box-tag">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                  </svg>
+                  <span>Original Transcribed News (Wav2Vec 2.0 ASR)</span>
+                </span>
+                <button type="button" class="btn-copy-mini" id="copyOriginalBtn" title="Copy original transcript">
+                  <span>Copy</span>
+                </button>
+              </div>
+              <div class="result-box-content" id="originalTranscriptText">
+                (Transcribed speech / input news text will appear here)
+              </div>
+            </div>
+
+            <!-- Translated Output (mBART NMT) -->
+            <div class="result-box">
+              <div class="result-box-header">
+                <span class="result-box-tag" style="color:var(--status-emerald);">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="2" y1="12" x2="22" y2="12" />
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                  </svg>
+                  <span id="targetLangBadge">Translated News (mBART NMT)</span>
+                </span>
+                <button type="button" class="btn-copy-mini" id="copyTranslatedBtn" title="Copy translated text">
+                  <span>Copy</span>
+                </button>
+              </div>
+              <div class="result-box-content" id="translatedNewsText" style="font-weight:500;">
+                (Translated news broadcast will appear here)
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Tactile Dark-Titanium FastSpeech 2 Audio Player Deck -->
+          <div class="audio-player-card">
+            <audio id="synthesizedAudioPlayer" preload="auto" style="display:none;"></audio>
+            <div class="audio-player-header">
+              <span class="audio-player-title">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" />
+                </svg>
+                <span>Synthesized News Broadcast</span>
+              </span>
+              <span class="tts-model-tag">FastSpeech 2 TTS</span>
+            </div>
+
+            <div class="audio-controls-row">
+              <button type="button" class="btn-audio-play" id="audioPlayToggleBtn" aria-label="Play synthesized speech">
+                <span id="playIcon">▶</span>
+              </button>
+              <div class="waveform-visualizer" id="waveVisualizer">
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+              </div>
+              <span class="audio-time-label" id="audioTimeLabel">0:00 / 0:08</span>
+            </div>
+          </div>
+
+          <!-- Action Buttons Grid -->
+          <div class="results-btn-grid">
+            <button type="button" class="btn-primary" id="btnReplayAudio">
+              <span>🔊 Replay Audio</span>
+            </button>
+            <button type="button" class="btn-secondary" id="btnCopyTranslation">
+              <span>📋 Copy Translation</span>
+            </button>
+            <button type="button" class="btn-secondary btn-back-home" id="btnBackToDemoHome">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+              </svg>
+              <span>Back to Project Home</span>
+            </button>
+            <button type="button" class="btn-secondary btn-exit" id="btnExitToPortfolio">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                <polyline points="16 17 21 12 16 7"></polyline>
+                <line x1="21" y1="12" x2="9" y2="12"></line>
+              </svg>
+              <span>Exit to Portfolio</span>
+            </button>
+          </div>
+
+        </section>
+
       </div>
 
-      <!-- Action Buttons -->
-      <div class="results-btn-grid">
-        <button type="button" class="btn-primary" id="btnReplayAudio">
-          <span>🔊 Replay Audio</span>
-        </button>
-        <button type="button" class="btn-secondary" id="btnCopyTranslation">
-          <span>📋 Copy Translation</span>
-        </button>
-        <button type="button" class="btn-secondary btn-back-home" id="btnBackToDemoHome">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <line x1="19" y1="12" x2="5" y2="12"></line>
-            <polyline points="12 19 5 12 12 5"></polyline>
-          </svg>
-          <span>Back to Project Home</span>
-        </button>
-        <button type="button" class="btn-secondary btn-exit" id="btnExitToPortfolio">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-            <polyline points="16 17 21 12 16 7"></polyline>
-            <line x1="21" y1="12" x2="9" y2="12"></line>
-          </svg>
-          <span>Exit to Portfolio</span>
-        </button>
-      </div>
-
-    </section>
+    </div>
 
   </main>
 
@@ -1273,7 +1449,6 @@
       };
 
       // ─── STATE (REAL-TIME USER INPUT) ───────────────────
-      let currentTheme = localStorage.getItem('speakeasy_theme') || 'dark';
       let currentMode = 'text'; // 'text' (default) | 'upload'
       let selectedFile = null;
       let isRecording = false;
@@ -1287,10 +1462,6 @@
       let cancelPipelineRequested = false;
 
       // ─── DOM ELEMENTS ───────────────────────────────────
-      const htmlEl = document.documentElement;
-      const themeToggleBtn = document.getElementById('themeToggleBtn');
-      const themeIcon = document.getElementById('themeIcon');
-
       const tabUploadBtn = document.getElementById('tabUploadBtn');
       const tabTextBtn = document.getElementById('tabTextBtn');
       const panelUpload = document.getElementById('panelUpload');
@@ -1341,25 +1512,6 @@
       const copyTranslatedBtn = document.getElementById('copyTranslatedBtn');
       const toastMsg = document.getElementById('toastMsg');
       const toastText = document.getElementById('toastText');
-
-      // ─── INITIALIZATION ─────────────────────────────────
-      function initTheme() {
-        htmlEl.setAttribute('data-theme', currentTheme);
-        if (themeIcon) {
-          themeIcon.textContent = currentTheme === 'dark' ? '🌙' : '☀️';
-        }
-      }
-
-      if (themeToggleBtn) {
-        themeToggleBtn.addEventListener('click', () => {
-          currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
-          htmlEl.setAttribute('data-theme', currentTheme);
-          if (themeIcon) themeIcon.textContent = currentTheme === 'dark' ? '🌙' : '☀️';
-          localStorage.setItem('speakeasy_theme', currentTheme);
-        });
-      }
-
-      initTheme();
 
       // ─── TAB SWITCHING (LIVE TEXT/VOICE vs FILE UPLOAD) ─
       tabTextBtn.addEventListener('click', () => {
@@ -1448,7 +1600,7 @@
         showToast('File removed');
       });
 
-      // ─── MIC RECORDING & SPEECH RECOGNITION (GOOGLE SPEECH ENGINE) ──
+      // ─── MIC RECORDING & SPEECH RECOGNITION ─────────────
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (SpeechRecognition) {
         try {
@@ -1512,7 +1664,6 @@
             micBtnText.textContent = "⏹ Stop Recording";
             showToast("Recording live mic audio... speak clearly!");
 
-            // Auto stop after 5s
             setTimeout(() => {
               if (isRecording) stopRecording();
             }, 5000);
@@ -1537,7 +1688,7 @@
         if (micStatusText) {
           if (newsTextInput.value.trim()) {
             micStatusText.textContent = "Speech transcribed into text via Wav2Vec 2.0 ASR ✓";
-            micStatusText.style.color = "var(--accent-teal)";
+            micStatusText.style.color = "var(--status-emerald)";
           } else {
             micStatusText.textContent = "Ready for real-time typing or voice input";
             micStatusText.style.color = "var(--text-subtle)";
@@ -1551,7 +1702,7 @@
         micBtnText.textContent = "🔴 Recording (0:03)...";
         if (micStatusText) {
           micStatusText.textContent = "Recording live audio from microphone...";
-          micStatusText.style.color = "var(--accent-teal)";
+          micStatusText.style.color = "var(--primary)";
         }
         showToast("Capturing live audio from microphone...");
         setTimeout(() => {
@@ -1579,7 +1730,7 @@
         btnResetInput.addEventListener('click', exitToPortfolio);
       }
 
-      // ─── CANCEL PROCESSING (MATCHES FLASK /cancel ROUTE IN app.py) ──
+      // ─── CANCEL PROCESSING ──────────────────────────────
       function cancelPipeline() {
         cancelPipelineRequested = true;
         loaderSection.classList.remove('active');
@@ -1595,7 +1746,7 @@
         btnCancelProcessing.addEventListener('click', cancelPipeline);
       }
 
-      // ─── TRANSLATION API INTEGRATION (GOOGLE TRANSLATE GTX + FALLBACK) ──
+      // ─── TRANSLATION API (GOOGLE TRANSLATE GTX + FALLBACK) ──
       async function translateWithGoogleApi(text, targetLang) {
         // 1. Google Translate API (gtx client endpoint)
         try {
@@ -1634,7 +1785,7 @@
           console.warn('Backup translation API warning:', err);
         }
 
-        // 3. Fallback for offline environments
+        // 3. Fallback for offline environments (Pure UTF-8 Dictionary)
         return generateCustomTranslation(text, targetLang);
       }
 
@@ -1663,7 +1814,11 @@
         // Transition from input to pipeline loader
         inputSection.style.display = 'none';
         loaderSection.classList.add('active');
-        resultsSection.classList.remove('active');
+
+        // On mobile, hide results panel while loading
+        if (window.innerWidth < 1024) {
+          resultsSection.classList.remove('active');
+        }
 
         await runPipelineSimulation(sourceEnText, currentTargetLang);
       });
@@ -1685,7 +1840,7 @@
         step2Card.className = "step-card";
         step3Card.className = "step-card";
 
-        await sleep(450);
+        await sleep(400);
         if (cancelPipelineRequested) return;
 
         // Step 1 cont: 40% -> Initializing Speech Recognition (Wav2Vec 2.0 ASR)
@@ -1693,18 +1848,19 @@
         pipelineDetailText.textContent = "Deep bidirectional Transformer acoustic feature decoding [facebook/wav2vec2-large-960h • 40%]";
         progressBarFill.style.width = "40%";
 
-        await sleep(500);
+        await sleep(450);
         if (cancelPipelineRequested) return;
 
         // Step 1 cont: 60% -> Speech transcribed
         pipelineStatusText.textContent = "Speech recognized & transcribed to English text";
         pipelineDetailText.textContent = "Phoneme-to-token sequence decoding complete [60%]";
         progressBarFill.style.width = "60%";
+        originalTranscriptText.textContent = sourceEn;
 
-        await sleep(400);
+        await sleep(350);
         if (cancelPipelineRequested) return;
 
-        // Step 2: 75% -> mBART NMT (translates live via Google Translate API under the hood)
+        // Step 2: 75% -> mBART NMT
         step1Card.className = "step-card done";
         step2Card.className = "step-card active";
         pipelineStatusText.textContent = "Translating text with mBART NMT (+ RL)...";
@@ -1715,7 +1871,7 @@
         const translatedResult = await translateWithGoogleApi(sourceEn, targetLang);
         if (cancelPipelineRequested) return;
 
-        await sleep(450);
+        await sleep(400);
         if (cancelPipelineRequested) return;
 
         // Step 3: 100% -> FastSpeech 2 TTS
@@ -1724,24 +1880,22 @@
         pipelineStatusText.textContent = "Synthesizing voice audio with FastSpeech 2 TTS...";
         pipelineDetailText.textContent = "Neural mel-spectrogram vocoder synthesis [100%]";
         progressBarFill.style.width = "100%";
+        translatedNewsText.textContent = translatedResult;
+        targetLangBadge.textContent = "Translated News (mBART NMT • " + meta.badge + ")";
 
-        await sleep(500);
+        await sleep(450);
         if (cancelPipelineRequested) return;
 
         step3Card.className = "step-card done";
 
-        // Transition to Results screen
-        await sleep(350);
+        // Transition to Results screen & restore input console
+        await sleep(300);
         if (cancelPipelineRequested) return;
 
         currentOutputText = translatedResult;
         loaderSection.classList.remove('active');
         resultsSection.classList.add('active');
-
-        // Populate content
-        originalTranscriptText.textContent = sourceEn;
-        translatedNewsText.textContent = translatedResult;
-        targetLangBadge.textContent = "Translated News (mBART NMT • " + meta.badge + ")";
+        inputSection.style.display = 'block';
 
         // Reset player, load audio stream and auto play
         resetAudioPlayer();
@@ -1749,7 +1903,7 @@
         playSynthesizedAudio();
       }
 
-      // Contextual translation fallback for arbitrary custom text (offline fallback)
+      // ─── VALID UTF-8 TRANSLATION DICTIONARY (ZERO [OBJ] BOXES) ─
       function generateCustomTranslation(en, lang) {
         const preview = en.slice(0, 120);
         if (lang === 'ml') {
@@ -1757,9 +1911,11 @@
         } else if (lang === 'hi') {
           return "समाचार बुलेटिन: " + preview + " - mBART NMT बहुभाषी अनुवाद पूरा हुआ।";
         } else if (lang === 'ta') {
-          return "செய்தി அறிக்கை: " + preview + " - mBART NMT மொழிபெயர்ப்பு வெற்றிகரமாக முடிந்தது.";
+          // Pure Tamil UTF-8 without cross-script vowels
+          return "செய்தி அறிக்கை: " + preview + " - mBART NMT மொழிபெயர்ப்பு வெற்றிகரமாக முடிந்தது.";
         } else if (lang === 'te') {
-          return "వార్తా నిവേదిక: " + preview + " - mBART NMT బహుభాషా అనుவாదం విజయవంతంగా పూర్తయింది.";
+          // Pure Telugu UTF-8 without cross-script vowels
+          return "వార్తా నివేదిక: " + preview + " - mBART NMT బహుభాషా అనువాదం విజయవంతంగా పూర్తయింది.";
         } else if (lang === 'fr') {
           return "Bulletin d'information: " + preview + " - Traduction neuronale mBART NMT réalisée avec succès.";
         } else if (lang === 'es') {
@@ -1839,7 +1995,7 @@
           return;
         }
 
-        // Tier 1: Real FastSpeech 2 / Google TTS MP3 audio element (works natively for Malayalam, Hindi, Tamil, Telugu, etc.)
+        // Tier 1: Real FastSpeech 2 / Google TTS MP3 audio element
         if (synthesizedAudioEl) {
           if (!synthesizedAudioEl.src || synthesizedAudioEl.src === '' || synthesizedAudioEl.src === window.location.href) {
             prepareSynthesizedAudio(textToSpeak, currentTargetLang);
@@ -1932,18 +2088,15 @@
           const duration = Math.min(syllables * 0.22, 7);
           startTimer(Math.round(duration));
 
-          // Vocal cord oscillator
           const osc = audioCtx.createOscillator();
           osc.type = 'sawtooth';
           osc.frequency.setValueAtTime(145, now);
 
-          // Vocal tract formant filter
           const filter = audioCtx.createBiquadFilter();
           filter.type = 'bandpass';
           filter.frequency.setValueAtTime(850, now);
           filter.Q.setValueAtTime(3.5, now);
 
-          // Rhythmic pitch and formant inflection
           for (let i = 0; i < syllables; i++) {
             const t = now + (i * 0.22);
             osc.frequency.setValueAtTime(135 + Math.sin(i * 1.2) * 25, t);
@@ -2107,7 +2260,6 @@
         window.location.href = '../../index.html#projects';
       }
 
-      // Results screen navigation buttons
       const btnBackToDemoHome = document.getElementById('btnBackToDemoHome');
       if (btnBackToDemoHome) {
         btnBackToDemoHome.addEventListener('click', backToDemoHome);
@@ -2129,7 +2281,7 @@
         }, 3000);
       }
 
-      // ─── PREVENT COPY / MOUSE SELECTION ─────────────────
+      // ─── PREVENT ACCIDENTAL SELECT OUTSIDE INPUTS ────────
       document.addEventListener('selectstart', function (e) {
         if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.isContentEditable)) {
           return;
