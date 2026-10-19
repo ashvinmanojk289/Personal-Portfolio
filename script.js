@@ -441,7 +441,7 @@ function initStatCounters() {
 
     const statMap = {
         'stat-projects': 15,
-        'stat-pubs': 1,
+        'stat-pubs': 2,
         'stat-exp': 2
     };
 
@@ -1739,9 +1739,15 @@ function buildKnowledgeBase() {
         },
         {
             topic: 'publication',
-            keywords: ['publication', 'published', 'paper', 'ieee', 'journal', 'conference', 'weed detection', 'hybrid transformer', 'access conference', 'doi', 'research paper', 'author'],
-            answer: "**IEEE Research Publication:**\n\n*A Hybrid Transformer Model Approach for Precision Weed Detection*\n\n**Authors:** S. Krishnan, M. Karuppasamypandiyan, and **A. Manoj**\n\n**Published at:** 2025 4th International Conference on Advances in Computing, Communication, Embedded and Secure Systems (ACCESS), Ernakulam, India, 2025, pp. 1-7\n\n**DOI:** [10.1109/ACCESS65134.2025.11135583](https://doi.org/10.1109/ACCESS65134.2025.11135583)\n\nThis paper describes the transformer-based vision model developed for the **Weed Detection Robot** project.",
-            followUps: ["Tell me about the Weed Detection Robot", "What other projects has he built?", "What are his research interests?"]
+            keywords: ['publication', 'publications', 'published', 'paper', 'papers', 'ieee', 'journal', 'conference', 'weed detection', 'hybrid transformer', 'access conference', 'doi', 'research paper', 'author', 'halluchain', 'hallucination', 'icimrbe', 'multi-agent'],
+            answer: "**Ashvin's IEEE Research Publications:**\n\n1. **HalluChain: Measuring and Controlling Cascade Hallucination Propagation in Multi-Agent LLM Pipelines** (IEEE · ICIMRBE 2026)\n   - **Authors:** Amrutah Muralidharan Nair, Sharon Susan Jacob, Anusha P S, Aswathy Jayakrishnan, **Ashvin Manoj**, and Shreya V Nathan\n   - **Published at:** In 2026 2nd International Conference on Innovations in Mechanical, Robotics, Computing and Biomedical Engineering (ICIMRBE), Ernakulam, India, August 4–6, 2026. IEEE.\n   - **DOI:** [10.1109/ICIMRBE70745.2026.11709899](https://doi.org/10.1109/ICIMRBE70745.2026.11709899)\n   - [IEEE Xplore Record](https://ieeexplore.ieee.org/document/11709899)\n\n2. **A Hybrid Transformer Model Approach for Precision Weed Detection** (IEEE ACCESS 2025)\n   - **Authors:** S. Krishnan, M. Karuppasamypandiyan, and **A. Manoj**\n   - **Published at:** 2025 4th International Conference on Advances in Computing, Communication, Embedded and Secure Systems (ACCESS), Ernakulam, India, 2025, pp. 1-7\n   - **DOI:** [10.1109/ACCESS65134.2025.11135583](https://doi.org/10.1109/ACCESS65134.2025.11135583)\n   - Connected Project: **Weed Detection Robot**",
+            followUps: ["Tell me about HalluChain", "Tell me about the Weed Detection Robot", "What other projects has he built?"]
+        },
+        {
+            topic: 'HalluChain',
+            keywords: ['halluchain', 'hallucination', 'cascade hallucination', 'multi-agent', 'multi agent', 'agent pipeline', 'icimrbe', 'llm pipeline', 'agentic llm'],
+            answer: "**HalluChain: Measuring and Controlling Cascade Hallucination Propagation in Multi-Agent LLM Pipelines** (IEEE · ICIMRBE 2026)\n\nAn IEEE-published research paper introducing empirical measurement and control frameworks for mitigating cascading hallucination propagation across multi-agent LLM reasoning chains.\n\n**Authors:** Amrutah Muralidharan Nair, Sharon Susan Jacob, Anusha P S, Aswathy Jayakrishnan, **Ashvin Manoj**, and Shreya V Nathan\n\n**Conference:** 2026 2nd International Conference on Innovations in Mechanical, Robotics, Computing and Biomedical Engineering (ICIMRBE), Ernakulam, India, August 4–6, 2026. IEEE.\n\n**DOI:** [10.1109/ICIMRBE70745.2026.11709899](https://doi.org/10.1109/ICIMRBE70745.2026.11709899)\n**IEEE Xplore:** [ieeexplore.ieee.org/document/11709899](https://ieeexplore.ieee.org/document/11709899)",
+            followUps: ["Tell me about his other publications", "Tell me about his LLM experience", "What are his research interests?"]
         },
         {
             topic: 'Weed Detection Robot',
@@ -1782,7 +1788,7 @@ function buildKnowledgeBase() {
         {
             topic: 'resume',
             keywords: ['resume', 'cv', 'curriculum vitae', 'download', 'pdf', 'download resume'],
-            answer: "You can **[download Ashvin's Resume (PDF)](assets/Ashvin%20Manoj%20Resume.pdf)** directly.\n\nThe resume covers his:\n- AI/ML research and projects\n- Work experience (Professor, Software Developer, Internships)\n- Education (M.Tech CGPA 9.71, B.Tech CGPA 9.54)\n- Technical skills and certifications\n- IEEE publication",
+            answer: "You can **[download Ashvin's Resume (PDF)](assets/Ashvin%20Manoj%20Resume.pdf)** directly.\n\nThe resume covers his:\n- AI/ML research and projects\n- Work experience (Professor, Software Developer, Internships)\n- Education (M.Tech CGPA 9.71, B.Tech CGPA 9.54)\n- Technical skills and certifications\n- IEEE publications (HalluChain & Weed Detection)",
             followUps: ["Tell me about his experience", "What projects has he built?", "How can I contact Ashvin?"]
         },
         {

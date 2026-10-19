@@ -3551,6 +3551,11 @@ body::-webkit-scrollbar {
   margin-bottom: 8px;
 }
 
+.pub-authors strong {
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
 .pub-venue {
   font-family: var(--ff-body);
   font-size: var(--fs-detail);
