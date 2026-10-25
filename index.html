@@ -16,20 +16,23 @@
     content="Premium AI/ML research engineer portfolio focused on multimodal intelligent systems, graph learning, medical AI, and transformer architectures.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ashvinmanojk.vercel.app/">
-  <meta property="og:image" content="assets/profile.png">
+  <meta property="og:image" content="https://ashvinmanojk.vercel.app/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ashvin Manoj | AI/ML Engineer &amp; Researcher">
+  <meta name="twitter:image" content="https://ashvinmanojk.vercel.app/assets/og-image.png">
   <link rel="canonical" href="https://ashvinmanojk.vercel.app/">
   <meta name="theme-color" content="#0F1013">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="dns-prefetch" href="https://api.github.com">
+
   <link rel="dns-prefetch" href="https://getform.io">
   <link rel="dns-prefetch" href="https://unpkg.com">
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap"
     rel="stylesheet">
-  <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js" crossorigin="anonymous"></script>
   <script defer src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
 </head>
 
@@ -75,7 +78,7 @@
 
       <div class="nav-menu" id="navMenu" role="navigation" aria-label="Primary navigation">
         <ul class="nav-list">
-          <div class="nav-active-pill" id="navActivePill" aria-hidden="true"></div>
+          <li class="nav-active-pill" id="navActivePill" aria-hidden="true" role="presentation"></li>
           <li><a href="#home" class="nav-link active" data-nav-link="home">Home</a></li>
           <li><a href="#about" class="nav-link" data-nav-link="about">About</a></li>
           <li><a href="#projects" class="nav-link" data-nav-link="projects">Projects</a></li>
@@ -117,22 +120,6 @@
         <div class="console-corner corner-br" aria-hidden="true">
           <span class="corner-coord">STAT // OPTIMAL</span>
           <span class="corner-cross">+</span>
-        </div>
-
-        <!-- Telemetry Status Ribbon -->
-        <div class="console-status-ribbon" aria-hidden="true">
-          <div class="ribbon-col ribbon-left">
-            <span class="status-indicator-led"></span>
-            <span class="ribbon-text">CORE TELEMETRY DECK // ONLINE</span>
-          </div>
-          <div class="ribbon-col ribbon-center">
-            <span class="ribbon-meta">INTERACTIVE 2D ARCHITECTURAL CANVAS ACTIVE</span>
-          </div>
-          <div class="ribbon-col ribbon-right">
-            <span class="ribbon-meta">SEC // ANODIZED TITANIUM DECK</span>
-            <span class="ribbon-sep">|</span>
-            <span class="ribbon-meta">SIGNAL AMBER CALIBRATED</span>
-          </div>
         </div>
 
         <div class="hero-container">
@@ -270,7 +257,8 @@
                     <circle cx="165" cy="140" r="5" fill="#f97316" class="pulse-node node-hub" />
                   </svg>
                 </div>
-                <img src="assets/profile.png" alt="Ashvin Manoj" class="profile-cutout" />
+                <img src="assets/profile.png" alt="Ashvin Manoj" class="profile-cutout" width="330" height="330"
+                  fetchpriority="high" />
                 <div class="bottom-gradient-fade"></div>
               </div>
 
@@ -536,38 +524,37 @@
         </div>
 
         <!-- Live Category Filter Bar -->
-        <div class="stack-filter-bar" role="tablist" aria-label="Filter tech stack categories">
-          <button type="button" class="stack-filter-btn active" data-stack-filter="all" role="tab" aria-selected="true">
+        <div class="stack-filter-bar" role="group" aria-label="Filter tech stack categories">
+          <button type="button" class="stack-filter-btn active" data-stack-filter="all" aria-pressed="true">
             <span>All Elements</span>
             <span class="filter-count">28</span>
           </button>
-          <button type="button" class="stack-filter-btn" data-stack-filter="core-ai" role="tab" aria-selected="false">
+          <button type="button" class="stack-filter-btn" data-stack-filter="core-ai" aria-pressed="false">
             <span class="filter-dot"></span>
             <span>Core AI &amp; ML</span>
             <span class="filter-count">08</span>
           </button>
-          <button type="button" class="stack-filter-btn" data-stack-filter="game-dev" role="tab" aria-selected="false">
+          <button type="button" class="stack-filter-btn" data-stack-filter="game-dev" aria-pressed="false">
             <span class="filter-dot"></span>
             <span>Game Development</span>
             <span class="filter-count">04</span>
           </button>
-          <button type="button" class="stack-filter-btn" data-stack-filter="nlp-llm" role="tab" aria-selected="false">
+          <button type="button" class="stack-filter-btn" data-stack-filter="nlp-llm" aria-pressed="false">
             <span class="filter-dot"></span>
             <span>NLP &amp; LLMs</span>
             <span class="filter-count">04</span>
           </button>
-          <button type="button" class="stack-filter-btn" data-stack-filter="systems-robotics" role="tab"
-            aria-selected="false">
+          <button type="button" class="stack-filter-btn" data-stack-filter="systems-robotics" aria-pressed="false">
             <span class="filter-dot"></span>
             <span>Robotics &amp; Systems</span>
             <span class="filter-count">04</span>
           </button>
-          <button type="button" class="stack-filter-btn" data-stack-filter="tool" role="tab" aria-selected="false">
+          <button type="button" class="stack-filter-btn" data-stack-filter="tool" aria-pressed="false">
             <span class="filter-dot"></span>
             <span>Tool</span>
             <span class="filter-count">03</span>
           </button>
-          <button type="button" class="stack-filter-btn" data-stack-filter="web-dev" role="tab" aria-selected="false">
+          <button type="button" class="stack-filter-btn" data-stack-filter="web-dev" aria-pressed="false">
             <span class="filter-dot"></span>
             <span>Web Development</span>
             <span class="filter-count">05</span>
@@ -580,7 +567,7 @@
           <div class="periodic-grid-col">
             <div class="periodic-grid" id="periodicGrid">
               <!-- Element 01: 3D Math & Shaders -->
-              <button type="button" class="periodic-tile visible" data-id="3d" data-category="game-dev"
+              <div class="periodic-tile visible" data-id="3d" data-category="game-dev"
                 aria-label="3D Math &amp; Shaders (58% Confidence · Novice)"
                 style="--tile-pct: 58%; --tile-conf: 0.58;">
                 <div class="tile-header">
@@ -593,10 +580,10 @@
                   <div class="tile-tier tier-novice">Novice</div>
                 </div>
                 <div class="tile-indicator"></div>
-              </button>
+              </div>
 
               <!-- Element 02: Arduino & Firmware -->
-              <button type="button" class="periodic-tile visible" data-id="ar" data-category="systems-robotics"
+              <div class="periodic-tile visible" data-id="ar" data-category="systems-robotics"
                 aria-label="Arduino &amp; Firmware (93% Confidence · Mastery)"
                 style="--tile-pct: 93%; --tile-conf: 0.93;">
                 <div class="tile-header">
@@ -609,10 +596,10 @@
                   <div class="tile-tier tier-mastery">Mastery</div>
                 </div>
                 <div class="tile-indicator"></div>
-              </button>
+              </div>
 
               <!-- Element 03: C & C++ -->
-              <button type="button" class="periodic-tile visible" data-id="cp" data-category="systems-robotics"
+              <div class="periodic-tile visible" data-id="cp" data-category="systems-robotics"
                 aria-label="C &amp; C++ (97% Confidence · Mastery)" style="--tile-pct: 97%; --tile-conf: 0.97;">
                 <div class="tile-header">
                   <span class="tile-number">03</span>
@@ -624,10 +611,10 @@
                   <div class="tile-tier tier-mastery">Mastery</div>
                 </div>
                 <div class="tile-indicator"></div>
-              </button>
+              </div>
 
               <!-- Element 04: ChromaDB & FAISS -->
-              <button type="button" class="periodic-tile visible" data-id="cd" data-category="nlp-llm"
+              <div class="periodic-tile visible" data-id="cd" data-category="nlp-llm"
                 aria-label="ChromaDB &amp; FAISS (78% Confidence · Proficient)"
                 style="--tile-pct: 78%; --tile-conf: 0.78;">
                 <div class="tile-header">
@@ -640,10 +627,10 @@
                   <div class="tile-tier tier-proficient">Proficient</div>
                 </div>
                 <div class="tile-indicator"></div>
-              </button>
+              </div>
 
               <!-- Element 05: Computer Vision -->
-              <button type="button" class="periodic-tile visible" data-id="cv" data-category="core-ai"
+              <div class="periodic-tile visible" data-id="cv" data-category="core-ai"
                 aria-label="Computer Vision (93% Confidence · Mastery)" style="--tile-pct: 93%; --tile-conf: 0.93;">
                 <div class="tile-header">
                   <span class="tile-number">05</span>
@@ -655,10 +642,10 @@
                   <div class="tile-tier tier-mastery">Mastery</div>
                 </div>
                 <div class="tile-indicator"></div>
-              </button>
+              </div>
 
               <!-- Element 06: Edge AI -->
-              <button type="button" class="periodic-tile visible" data-id="ed" data-category="systems-robotics"
+              <div class="periodic-tile visible" data-id="ed" data-category="systems-robotics"
                 aria-label="Edge AI (68% Confidence · Novice)" style="--tile-pct: 68%; --tile-conf: 0.68;">
                 <div class="tile-header">
                   <span class="tile-number">06</span>
@@ -670,10 +657,10 @@
                   <div class="tile-tier tier-novice">Novice</div>
                 </div>
                 <div class="tile-indicator"></div>
-              </button>
+              </div>
 
               <!-- Element 07: Explainable AI -->
-              <button type="button" class="periodic-tile visible" data-id="xa" data-category="core-ai"
+              <div class="periodic-tile visible" data-id="xa" data-category="core-ai"
                 aria-label="Explainable AI (87% Confidence · Advanced)" style="--tile-pct: 87%; --tile-conf: 0.87;">
                 <div class="tile-header">
                   <span class="tile-number">07</span>
@@ -685,10 +672,10 @@
                   <div class="tile-tier tier-advanced">Advanced</div>
                 </div>
                 <div class="tile-indicator"></div>
-              </button>
+              </div>
 
               <!-- Element 08: FastAPI -->
-              <button type="button" class="periodic-tile visible" data-id="fa" data-category="web-dev"
+              <div class="periodic-tile visible" data-id="fa" data-category="web-dev"
                 aria-label="FastAPI (94% Confidence · Mastery)" style="--tile-pct: 94%; --tile-conf: 0.94;">
                 <div class="tile-header">
                   <span class="tile-number">08</span>
@@ -700,10 +687,10 @@
                   <div class="tile-tier tier-mastery">Mastery</div>
                 </div>
                 <div class="tile-indicator"></div>
-              </button>
+              </div>
 
               <!-- Element 09: Game AI -->
-              <button type="button" class="periodic-tile visible" data-id="ga" data-category="game-dev"
+              <div class="periodic-tile visible" data-id="ga" data-category="game-dev"
                 aria-label="Game AI (82% Confidence · Advanced)" style="--tile-pct: 82%; --tile-conf: 0.82;">
                 <div class="tile-header">
                   <span class="tile-number">09</span>
@@ -715,10 +702,10 @@
                   <div class="tile-tier tier-advanced">Advanced</div>
                 </div>
                 <div class="tile-indicator"></div>
-              </button>
+              </div>
 
               <!-- Element 10: Git -->
-              <button type="button" class="periodic-tile visible" data-id="gt" data-category="tool"
+              <div class="periodic-tile visible" data-id="gt" data-category="tool"
                 aria-label="Git (85% Confidence · Advanced)" style="--tile-pct: 85%; --tile-conf: 0.85;">
                 <div class="tile-header">
                   <span class="tile-number">10</span>
@@ -730,10 +717,10 @@
                   <div class="tile-tier tier-advanced">Advanced</div>
                 </div>
                 <div class="tile-indicator"></div>
-              </button>
+              </div>
 
               <!-- Element 11: Grad-CAM Saliency -->
-              <button type="button" class="periodic-tile visible" data-id="gc" data-category="core-ai"
+              <div class="periodic-tile visible" data-id="gc" data-category="core-ai"
                 aria-label="Grad-CAM Saliency (80% Confidence · Advanced)" style="--tile-pct: 80%; --tile-conf: 0.80;">
                 <div class="tile-header">
                   <span class="tile-number">11</span>
@@ -745,10 +732,10 @@
                   <div class="tile-tier tier-advanced">Advanced</div>
                 </div>
                 <div class="tile-indicator"></div>
-              </button>
+              </div>
 
               <!-- Element 12: Graph Learning -->
-              <button type="button" class="periodic-tile visible" data-id="gl" data-category="core-ai"
+              <div class="periodic-tile visible" data-id="gl" data-category="core-ai"
                 aria-label="Graph Learning (83% Confidence · Advanced)" style="--tile-pct: 83%; --tile-conf: 0.83;">
                 <div class="tile-header">
                   <span class="tile-number">12</span>
@@ -760,10 +747,10 @@
                   <div class="tile-tier tier-advanced">Advanced</div>
                 </div>
                 <div class="tile-indicator"></div>
-              </button>
+              </div>
 
               <!-- Element 13: HTML · CSS · JavaScript -->
-              <button type="button" class="periodic-tile visible" data-id="hc" data-category="web-dev"
+              <div class="periodic-tile visible" data-id="hc" data-category="web-dev"
                 aria-label="HTML · CSS · JavaScript (89% Confidence · Advanced)"
                 style="--tile-pct: 89%; --tile-conf: 0.89;">
                 <div class="tile-header">
@@ -776,10 +763,10 @@
                   <div class="tile-tier tier-advanced">Advanced</div>
                 </div>
                 <div class="tile-indicator"></div>
-              </button>
+              </div>
 
               <!-- Element 14: LangChain -->
-              <button type="button" class="periodic-tile visible" data-id="lc" data-category="nlp-llm"
+              <div class="periodic-tile visible" data-id="lc" data-category="nlp-llm"
                 aria-label="LangChain (64% Confidence · Novice)" style="--tile-pct: 64%; --tile-conf: 0.64;">
                 <div class="tile-header">
                   <span class="tile-number">14</span>
@@ -791,10 +778,10 @@
                   <div class="tile-tier tier-novice">Novice</div>
                 </div>
                 <div class="tile-indicator"></div>
-              </button>
+              </div>
 
               <!-- Element 15: NetworkX -->
-              <button type="button" class="periodic-tile visible" data-id="nx" data-category="core-ai"
+              <div class="periodic-tile visible" data-id="nx" data-category="core-ai"
                 aria-label="NetworkX (72% Confidence · Proficient)" style="--tile-pct: 72%; --tile-conf: 0.72;">
                 <div class="tile-header">
                   <span class="tile-number">15</span>
@@ -806,10 +793,10 @@
                   <div class="tile-tier tier-proficient">Proficient</div>
                 </div>
                 <div class="tile-indicator"></div>
-              </button>
+              </div>
 
               <!-- Element 16: NLP -->
-              <button type="button" class="periodic-tile visible" data-id="nl" data-category="nlp-llm"
+              <div class="periodic-tile visible" data-id="nl" data-category="nlp-llm"
                 aria-label="NLP (82% Confidence · Advanced)" style="--tile-pct: 82%; --tile-conf: 0.82;">
                 <div class="tile-header">
                   <span class="tile-number">16</span>
@@ -821,10 +808,10 @@
                   <div class="tile-tier tier-advanced">Advanced</div>
                 </div>
                 <div class="tile-indicator"></div>
-              </button>
+              </div>
 
               <!-- Element 17: Python -->
-              <button type="button" class="periodic-tile visible" data-id="py" data-category="core-ai"
+              <div class="periodic-tile visible" data-id="py" data-category="core-ai"
                 aria-label="Python (96% Confidence · Mastery)" style="--tile-pct: 96%; --tile-conf: 0.96;">
                 <div class="tile-header">
                   <span class="tile-number">17</span>
@@ -836,10 +823,10 @@
                   <div class="tile-tier tier-mastery">Mastery</div>
                 </div>
                 <div class="tile-indicator"></div>
-              </button>
+              </div>
 
               <!-- Element 18: PyTorch -->
-              <button type="button" class="periodic-tile visible" data-id="pt" data-category="core-ai"
+              <div class="periodic-tile visible" data-id="pt" data-category="core-ai"
                 aria-label="PyTorch (86% Confidence · Advanced)" style="--tile-pct: 86%; --tile-conf: 0.86;">
                 <div class="tile-header">
                   <span class="tile-number">18</span>
@@ -851,10 +838,10 @@
                   <div class="tile-tier tier-advanced">Advanced</div>
                 </div>
                 <div class="tile-indicator"></div>
-              </button>
+              </div>
 
               <!-- Element 19: RabbitMQ -->
-              <button type="button" class="periodic-tile visible" data-id="rm" data-category="tool"
+              <div class="periodic-tile visible" data-id="rm" data-category="tool"
                 aria-label="RabbitMQ (73% Confidence · Proficient)" style="--tile-pct: 73%; --tile-conf: 0.73;">
                 <div class="tile-header">
                   <span class="tile-number">19</span>
@@ -866,10 +853,10 @@
                   <div class="tile-tier tier-proficient">Proficient</div>
                 </div>
                 <div class="tile-indicator"></div>
-              </button>
+              </div>
 
               <!-- Element 20: React & Next.js -->
-              <button type="button" class="periodic-tile visible" data-id="rc" data-category="web-dev"
+              <div class="periodic-tile visible" data-id="rc" data-category="web-dev"
                 aria-label="React &amp; Next.js (70% Confidence · Proficient)"
                 style="--tile-pct: 70%; --tile-conf: 0.70;">
                 <div class="tile-header">
@@ -882,10 +869,10 @@
                   <div class="tile-tier tier-proficient">Proficient</div>
                 </div>
                 <div class="tile-indicator"></div>
-              </button>
+              </div>
 
               <!-- Element 21: ROS -->
-              <button type="button" class="periodic-tile visible" data-id="ro" data-category="systems-robotics"
+              <div class="periodic-tile visible" data-id="ro" data-category="systems-robotics"
                 aria-label="ROS (72% Confidence · Proficient)" style="--tile-pct: 72%; --tile-conf: 0.72;">
                 <div class="tile-header">
                   <span class="tile-number">21</span>
@@ -897,10 +884,10 @@
                   <div class="tile-tier tier-proficient">Proficient</div>
                 </div>
                 <div class="tile-indicator"></div>
-              </button>
+              </div>
 
               <!-- Element 22: Scikit-Learn -->
-              <button type="button" class="periodic-tile visible" data-id="sk" data-category="core-ai"
+              <div class="periodic-tile visible" data-id="sk" data-category="core-ai"
                 aria-label="Scikit-Learn (85% Confidence · Advanced)" style="--tile-pct: 85%; --tile-conf: 0.85;">
                 <div class="tile-header">
                   <span class="tile-number">22</span>
@@ -912,10 +899,10 @@
                   <div class="tile-tier tier-advanced">Advanced</div>
                 </div>
                 <div class="tile-indicator"></div>
-              </button>
+              </div>
 
               <!-- Element 23: Spring Boot -->
-              <button type="button" class="periodic-tile visible" data-id="sb" data-category="web-dev"
+              <div class="periodic-tile visible" data-id="sb" data-category="web-dev"
                 aria-label="Spring Boot (64% Confidence · Novice)" style="--tile-pct: 64%; --tile-conf: 0.64;">
                 <div class="tile-header">
                   <span class="tile-number">23</span>
@@ -927,10 +914,10 @@
                   <div class="tile-tier tier-novice">Novice</div>
                 </div>
                 <div class="tile-indicator"></div>
-              </button>
+              </div>
 
               <!-- Element 24: SQL & PostgreSQL -->
-              <button type="button" class="periodic-tile visible" data-id="db" data-category="web-dev"
+              <div class="periodic-tile visible" data-id="db" data-category="web-dev"
                 aria-label="SQL &amp; PostgreSQL (82% Confidence · Advanced)"
                 style="--tile-pct: 82%; --tile-conf: 0.82;">
                 <div class="tile-header">
@@ -943,10 +930,10 @@
                   <div class="tile-tier tier-advanced">Advanced</div>
                 </div>
                 <div class="tile-indicator"></div>
-              </button>
+              </div>
 
               <!-- Element 25: Supabase -->
-              <button type="button" class="periodic-tile visible" data-id="su" data-category="tool"
+              <div class="periodic-tile visible" data-id="su" data-category="tool"
                 aria-label="Supabase (80% Confidence · Advanced)" style="--tile-pct: 80%; --tile-conf: 0.80;">
                 <div class="tile-header">
                   <span class="tile-number">25</span>
@@ -958,10 +945,10 @@
                   <div class="tile-tier tier-advanced">Advanced</div>
                 </div>
                 <div class="tile-indicator"></div>
-              </button>
+              </div>
 
               <!-- Element 26: Unity & C# -->
-              <button type="button" class="periodic-tile visible" data-id="un" data-category="game-dev"
+              <div class="periodic-tile visible" data-id="un" data-category="game-dev"
                 aria-label="Unity &amp; C# (60% Confidence · Novice)" style="--tile-pct: 60%; --tile-conf: 0.60;">
                 <div class="tile-header">
                   <span class="tile-number">26</span>
@@ -973,10 +960,10 @@
                   <div class="tile-tier tier-novice">Novice</div>
                 </div>
                 <div class="tile-indicator"></div>
-              </button>
+              </div>
 
               <!-- Element 27: Unreal Engine -->
-              <button type="button" class="periodic-tile visible" data-id="ue" data-category="game-dev"
+              <div class="periodic-tile visible" data-id="ue" data-category="game-dev"
                 aria-label="Unreal Engine (40% Confidence · Novice)" style="--tile-pct: 40%; --tile-conf: 0.40;">
                 <div class="tile-header">
                   <span class="tile-number">27</span>
@@ -988,10 +975,10 @@
                   <div class="tile-tier tier-novice">Novice</div>
                 </div>
                 <div class="tile-indicator"></div>
-              </button>
+              </div>
 
               <!-- Element 28: Vector RAG -->
-              <button type="button" class="periodic-tile visible" data-id="rg" data-category="nlp-llm"
+              <div class="periodic-tile visible" data-id="rg" data-category="nlp-llm"
                 aria-label="Vector RAG (75% Confidence · Proficient)" style="--tile-pct: 75%; --tile-conf: 0.75;">
                 <div class="tile-header">
                   <span class="tile-number">28</span>
@@ -1003,7 +990,7 @@
                   <div class="tile-tier tier-proficient">Proficient</div>
                 </div>
                 <div class="tile-indicator"></div>
-              </button>
+              </div>
             </div>
           </div>
 
@@ -1030,7 +1017,7 @@
                   <div class="msk-symbol">Cv</div>
                   <div class="msk-info">
                     <div class="msk-name">Computer Vision</div>
-                    <div class="msk-tier">Expert Level</div>
+                    <div class="msk-tier">Mastery</div>
                   </div>
                 </div>
                 <div class="msk-bar-track">
@@ -1046,7 +1033,7 @@
                   <div class="msk-symbol">Xa</div>
                   <div class="msk-info">
                     <div class="msk-name">Explainable AI</div>
-                    <div class="msk-tier">Specialist</div>
+                    <div class="msk-tier">Advanced</div>
                   </div>
                 </div>
                 <div class="msk-bar-track">
@@ -1062,7 +1049,7 @@
                   <div class="msk-symbol">Gc</div>
                   <div class="msk-info">
                     <div class="msk-name">Grad-CAM</div>
-                    <div class="msk-tier">Proficient</div>
+                    <div class="msk-tier">Advanced</div>
                   </div>
                 </div>
                 <div class="msk-bar-track">
@@ -1325,7 +1312,7 @@
                   <div class="msk-symbol">Ar</div>
                   <div class="msk-info">
                     <div class="msk-name">Arduino &amp; Firmware</div>
-                    <div class="msk-tier">Expert Level</div>
+                    <div class="msk-tier">Mastery</div>
                   </div>
                 </div>
                 <div class="msk-bar-track">
@@ -1434,7 +1421,7 @@
                   <div class="msk-symbol">Su</div>
                   <div class="msk-info">
                     <div class="msk-name">Supabase</div>
-                    <div class="msk-tier">Proficient</div>
+                    <div class="msk-tier">Advanced</div>
                   </div>
                 </div>
                 <div class="msk-bar-track">
@@ -1463,7 +1450,7 @@
                   <div class="msk-symbol">Fa</div>
                   <div class="msk-info">
                     <div class="msk-name">FastAPI</div>
-                    <div class="msk-tier">Specialist</div>
+                    <div class="msk-tier">Mastery</div>
                   </div>
                 </div>
                 <div class="msk-bar-track">
@@ -1692,10 +1679,12 @@
           </div>
 
           <div class="project-metric-row">
+            <!-- Live Demo badge: uncomment when demo codebase is ready
             <span class="metric-pill metric-pill-live">
               <span class="pulse-dot-green"></span>
               <span>LIVE DEMO</span>
             </span>
+            -->
             <span class="metric-pill metric-pill-highlight">Wav2Vec 2.0 ASR</span>
             <span class="metric-pill">mBART + RL</span>
             <span class="metric-pill">FastSpeech 2 TTS</span>
@@ -1715,11 +1704,13 @@
             </div>
 
             <div class="project-actions-row">
+              <!-- Live Demo button: uncomment when demo codebase is ready
               <a href="demos/news-audio-translator/index.html" class="project-btn-live">
                 <span class="pulse-dot-green"></span>
                 <span>Live Demo</span>
                 <ion-icon name="arrow-forward-outline"></ion-icon>
               </a>
+              -->
               <a href="https://github.com/ashvinmanojk289/FLASK_UI_FOR_MULTILINGUAL_NEWS_AUDIO_TRANSLATOR"
                 target="_blank" rel="noopener noreferrer" class="project-btn-ghost">
                 <span>GitHub</span>
@@ -1736,16 +1727,18 @@
           <div class="project-card-header">
             <div class="project-meta-top">
               <span class="project-category-tag">NLP Systems &amp; Document Intelligence</span>
-              <span class="project-date-tag">Jan 2024 – Present</span>
+              <span class="project-date-tag">Jan 2024 – Aug 2024</span>
             </div>
             <h4 class="project-card-title">PDF Query Application (DocuQuery AI Studio)</h4>
           </div>
 
           <div class="project-metric-row">
+            <!-- Live Demo badge: uncomment when demo codebase is ready
             <span class="metric-pill metric-pill-live">
               <span class="pulse-dot-green"></span>
               <span>LIVE DEMO</span>
             </span>
+            -->
             <span class="metric-pill metric-pill-highlight">FAISS Vector Store</span>
             <span class="metric-pill">LangChain RAG</span>
             <span class="metric-pill">Zero Hallucination</span>
@@ -1765,11 +1758,13 @@
             </div>
 
             <div class="project-actions-row">
+              <!-- Live Demo button: uncomment when demo codebase is ready
               <a href="demos/pdf-query-application/index.html" class="project-btn-live">
                 <span class="pulse-dot-green"></span>
                 <span>Live Demo</span>
                 <ion-icon name="arrow-forward-outline"></ion-icon>
               </a>
+              -->
               <a href="https://github.com/ashvinmanojk289/PDF-Query-Application" target="_blank"
                 rel="noopener noreferrer" class="project-btn-ghost">
                 <span>GitHub</span>
@@ -1963,61 +1958,52 @@
                   <span class="skill-pill">Data Science</span>
                 </div>
 
-                <!-- Expandable Details: Houses Teaching Portfolio (Hidden by Default) -->
-                <div class="exp-expandable">
-                  <button class="exp-expand-btn" type="button" aria-expanded="false">
-                    <span>Show Details</span>
-                    <ion-icon name="chevron-down-outline"></ion-icon>
-                  </button>
-                  <div class="exp-details-panel">
-                    <!-- Teaching Portfolio Container -->
-                    <div class="teaching-portfolio-container">
-                      <div class="teaching-portfolio-header">
-                        <ion-icon name="school-outline" aria-hidden="true"></ion-icon>
-                        <span>Teaching Portfolio</span>
+                <!-- Teaching Portfolio Container -->
+                <div class="teaching-portfolio-container">
+                  <div class="teaching-portfolio-header">
+                    <ion-icon name="school-outline" aria-hidden="true"></ion-icon>
+                    <span>Teaching Portfolio</span>
+                  </div>
+
+                  <!-- 2026-27 Academic Year Semester Card with Collapsible View More Accordion -->
+                  <div class="teaching-semester-card current-semester">
+                    <div class="semester-card-header">
+                      <div class="semester-header-left">
+                        <h4 class="semester-name">2026-27 Academic Year</h4>
+                        <span class="semester-badge">Current Semester</span>
+                        <span class="semester-meta-pill">3 Subjects / Roles</span>
                       </div>
+                      <button type="button" class="semester-view-more-btn" aria-expanded="false">
+                        <span>View More</span>
+                        <ion-icon name="chevron-down-outline"></ion-icon>
+                      </button>
+                    </div>
 
-                      <!-- 2026-27 Academic Year Semester Card with Collapsible View More Accordion -->
-                      <div class="teaching-semester-card current-semester">
-                        <div class="semester-card-header">
-                          <div class="semester-header-left">
-                            <h4 class="semester-name">2026-27 Academic Year</h4>
-                            <span class="semester-badge">Current Semester</span>
-                            <span class="semester-meta-pill">3 Subjects / Roles</span>
+                    <div class="semester-courses-collapse">
+                      <div class="courses-grid">
+                        <div class="course-card">
+                          <div class="course-header">
+                            <ion-icon name="code-slash-outline"></ion-icon>
+                            <span class="program-tag">S1 ME</span>
                           </div>
-                          <button type="button" class="semester-view-more-btn" aria-expanded="false">
-                            <span>View More</span>
-                            <ion-icon name="chevron-down-outline"></ion-icon>
-                          </button>
+                          <h5>Algorithmic Thinking with Python</h5>
+                          <p>Program: S1 Mechanical Engineering</p>
                         </div>
-
-                        <div class="semester-courses-collapse">
-                          <div class="courses-grid">
-                            <div class="course-card">
-                              <div class="course-header">
-                                <ion-icon name="code-slash-outline"></ion-icon>
-                                <span class="program-tag">S1 ME</span>
-                              </div>
-                              <h5>Algorithmic Thinking with Python</h5>
-                              <p>Program: S1 Mechanical Engineering</p>
-                            </div>
-                            <div class="course-card">
-                              <div class="course-header">
-                                <ion-icon name="briefcase-outline"></ion-icon>
-                                <span class="program-tag">S1/S3/S7</span>
-                              </div>
-                              <h5>Placement Training</h5>
-                              <p>Programs: S1 Data Science, S3 AI, S7 Data Science, S7 AI</p>
-                            </div>
-                            <div class="course-card">
-                              <div class="course-header">
-                                <ion-icon name="people-outline"></ion-icon>
-                                <span class="program-tag">Coordination</span>
-                              </div>
-                              <h5>Seminar Coordinator</h5>
-                              <p>Student presentations &amp; reviews</p>
-                            </div>
+                        <div class="course-card">
+                          <div class="course-header">
+                            <ion-icon name="briefcase-outline"></ion-icon>
+                            <span class="program-tag">S1/S3/S7</span>
                           </div>
+                          <h5>Placement Training</h5>
+                          <p>Programs: S1 Data Science, S3 AI, S7 Data Science, S7 AI</p>
+                        </div>
+                        <div class="course-card">
+                          <div class="course-header">
+                            <ion-icon name="people-outline"></ion-icon>
+                            <span class="program-tag">Coordination</span>
+                          </div>
+                          <h5>Seminar Coordinator</h5>
+                          <p>Student presentations & reviews</p>
                         </div>
                       </div>
                     </div>
@@ -2371,10 +2357,13 @@
         </div>
         <div class="pub-content">
           <span class="pub-label">IEEE Research Publication</span>
-          <h3 class="pub-title">HalluChain: Measuring and Controlling Cascade Hallucination Propagation in Multi-Agent LLM Pipelines</h3>
-          <p class="pub-authors">Amrutah Muralidharan Nair, Sharon Susan Jacob, Anusha P S, Aswathy Jayakrishnan, <strong>Ashvin Manoj</strong>, and Shreya V Nathan</p>
+          <h3 class="pub-title">HalluChain: Measuring and Controlling Cascade Hallucination Propagation in Multi-Agent
+            LLM Pipelines</h3>
+          <p class="pub-authors">Amrutah Muralidharan Nair, Sharon Susan Jacob, Anusha P S, Aswathy Jayakrishnan,
+            <strong>Ashvin Manoj</strong>, and Shreya V Nathan</p>
           <p class="pub-venue">
-            <em>2026 2nd International Conference on Innovations in Mechanical, Robotics, Computing and Biomedical Engineering (ICIMRBE)</em>, Ernakulam, India, August 4–6, 2026. IEEE.
+            <em>2026 2nd International Conference on Innovations in Mechanical, Robotics, Computing and Biomedical
+              Engineering (ICIMRBE)</em>, Ernakulam, India, August 4–6, 2026. IEEE.
           </p>
           <div class="pub-doi-row">
             <span class="pub-doi"><ion-icon name="finger-print-outline"></ion-icon> DOI:
@@ -2588,7 +2577,7 @@
             </div>
             <span class="console-telemetry-pill">PORT: 443 / SSL</span>
           </div>
-          <form class="contact-form" id="contactForm" method="POST" action="https://getform.io/f/adrddnka" novalidate>
+          <form class="contact-form" id="contactForm" method="POST" action="https://getform.io/f/adrddnka">
             <div class="form-row">
               <div class="form-group">
                 <label for="contact-name" class="form-label">Your Name</label>
@@ -2631,21 +2620,7 @@
     </div>
   </footer>
 
-  <!-- ═══════════════════════════════════════
-       MODAL
-  ═══════════════════════════════════════ -->
-  <div class="modal-container" data-modal-container data-overlay>
-    <div class="modal-content">
-      <button class="modal-close-btn" data-modal-close-btn aria-label="Close modal">
-        <ion-icon name="close-outline"></ion-icon>
-      </button>
-      <div class="modal-body">
-        <h3 class="modal-title">Project Title</h3>
-        <p class="modal-category">Category</p>
-        <div class="modal-text-content"></div>
-      </div>
-    </div>
-  </div>
+
 
   <!-- ═══════════════════════════════════════
        AI PORTFOLIO ASSISTANT

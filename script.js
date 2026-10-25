@@ -15,16 +15,12 @@ document.addEventListener('DOMContentLoaded', () => {
     initAvatarInteraction();
     initPeriodicStack();
     initProjectFilter();
-    initBentoGlow();
-    initMoreCertsToggle();
     initPortfolioAssistant();
     initAIBg();
     initContactForm();
-    fetchGitHubStats();
     initExperienceExpandables();
     initTeachingPortfolioAccordions();
     initCircuitTimelines();
-    disableRightClickAndSelection();
 });
 
 /* ─────────────────────────────────────────
@@ -116,25 +112,15 @@ function initScrollNavigation() {
         });
     }
 
-    // Dynamically inject top scroll-progress laser bar
-    let laserBar = document.querySelector('.scroll-laser-bar');
-    if (!laserBar) {
-        laserBar = document.createElement('div');
-        laserBar.className = 'scroll-laser-bar';
-        laserBar.setAttribute('aria-hidden', 'true');
-        document.body.appendChild(laserBar);
-    }
+    // Remove scroll-laser-bar if present in DOM
+    const existingLaserBar = document.querySelector('.scroll-laser-bar');
+    if (existingLaserBar) existingLaserBar.remove();
 
-    // Navbar scroll state & scroll progress
+    // Navbar scroll state
     const updateNavbar = () => {
         if (navbarEl) {
             navbarEl.classList.toggle('scrolled', window.scrollY > 20);
             navbarEl.classList.toggle('is-scrolled', window.scrollY > 40);
-        }
-        if (laserBar) {
-            const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-            const progress = totalHeight > 0 ? Math.min(Math.max(window.scrollY / totalHeight, 0), 1) : 0;
-            laserBar.style.setProperty('--scroll-progress', progress.toFixed(4));
         }
     };
 
@@ -296,68 +282,8 @@ function initRevealOnScroll() {
    AVATAR / HERO 3D MULTI-PLANE PARALLAX INTERACTION
 ───────────────────────────────────────── */
 function initAvatarInteraction() {
-    const heroVisual = document.querySelector('.cyber-hero-visual');
-    if (!heroVisual) return;
-
-    // Only activate for fine pointer devices that support hover
-    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-
-    const portraitFrame = heroVisual.querySelector('.cutout-wrapper, .portrait-ring-frame');
-    const glowCore = heroVisual.querySelector('.glow-core');
-
-    let rafId = null;
-
-    const reset = () => {
-        if (portraitFrame) {
-            portraitFrame.style.transition = 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)';
-            portraitFrame.style.transform = '';
-            setTimeout(() => { if (portraitFrame) portraitFrame.style.transition = ''; }, 500);
-        }
-        if (glowCore) {
-            glowCore.style.transition = 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)';
-            glowCore.style.transform = '';
-            setTimeout(() => { if (glowCore) glowCore.style.transition = ''; }, 500);
-        }
-        heroVisual.style.setProperty('--chip-px', '0px');
-        heroVisual.style.setProperty('--chip-py', '0px');
-    };
-
-    const onMove = (e) => {
-        if (rafId) cancelAnimationFrame(rafId);
-        rafId = requestAnimationFrame(() => {
-            const rect = heroVisual.getBoundingClientRect();
-            const cx = rect.left + rect.width / 2;
-            const cy = rect.top + rect.height / 2;
-            const dx = Math.max(-1, Math.min(1, (e.clientX - cx) / (rect.width / 2)));
-            const dy = Math.max(-1, Math.min(1, (e.clientY - cy) / (rect.height / 2)));
-
-            if (portraitFrame) {
-                portraitFrame.style.transform = `perspective(900px) rotateX(${-dy * 9}deg) rotateY(${dx * 11}deg) translate3d(${dx * 6}px, ${dy * 6}px, 12px)`;
-            }
-            if (glowCore) {
-                glowCore.style.transform = `translate3d(${-dx * 14}px, ${-dy * 14}px, 0) scale(1.06)`;
-            }
-            heroVisual.style.setProperty('--chip-px', `${(dx * 12).toFixed(2)}px`);
-            heroVisual.style.setProperty('--chip-py', `${(dy * 9).toFixed(2)}px`);
-        });
-    };
-
-    const onEnter = () => {
-        heroVisual.addEventListener('mousemove', onMove, { passive: true });
-    };
-
-    const onLeave = () => {
-        heroVisual.removeEventListener('mousemove', onMove);
-        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
-        reset();
-    };
-
-    heroVisual.addEventListener('mouseenter', onEnter);
-    heroVisual.addEventListener('mouseleave', onLeave);
-
-    document.addEventListener('visibilitychange', () => {
-        if (document.hidden) onLeave();
-    });
+    // Disabled: profile image remains completely static
+    return;
 }
 
 /* ─────────────────────────────────────────
@@ -563,10 +489,6 @@ function initPeriodicStack() {
                 tile.style.setProperty('--tile-ry', '0deg');
             });
         }
-
-        tile.addEventListener('click', function () {
-            this.classList.toggle('selected');
-        });
     });
 
     // Category Filter Bar Actions
@@ -574,10 +496,10 @@ function initPeriodicStack() {
         btn.addEventListener('click', function () {
             filterBtns.forEach(b => {
                 b.classList.remove('active');
-                b.setAttribute('aria-selected', 'false');
+                b.setAttribute('aria-pressed', 'false');
             });
             this.classList.add('active');
-            this.setAttribute('aria-selected', 'true');
+            this.setAttribute('aria-pressed', 'true');
 
             const filterCat = this.dataset.stackFilter;
 
@@ -701,72 +623,6 @@ function initProjectFilter() {
     });
 }
 
-/* ─────────────────────────────────────────
-   BENTO GRID MOUSE-PROXIMITY BORDER GLOW
-───────────────────────────────────────── */
-function initBentoGlow() {
-    const cards = document.querySelectorAll('.featured-projects-grid .project-item-no-img, .compact-projects-grid .project-item-no-img');
-    if (!cards.length) return;
-
-    cards.forEach(card => {
-        card.addEventListener('mousemove', (e) => {
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            card.style.setProperty('--mouse-x', `${x}px`);
-            card.style.setProperty('--mouse-y', `${y}px`);
-        });
-
-        card.addEventListener('mouseleave', () => {
-            card.style.setProperty('--mouse-x', '-500px');
-            card.style.setProperty('--mouse-y', '-500px');
-        });
-    });
-
-    const grids = document.querySelectorAll('.featured-projects-grid, .compact-projects-grid');
-    grids.forEach(grid => {
-        grid.addEventListener('mousemove', (e) => {
-            const gridCards = grid.querySelectorAll('.project-item-no-img');
-            gridCards.forEach(card => {
-                const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-                if (x >= -140 && x <= rect.width + 140 && y >= -140 && y <= rect.height + 140) {
-                    card.style.setProperty('--mouse-x', `${x}px`);
-                    card.style.setProperty('--mouse-y', `${y}px`);
-                }
-            });
-        });
-    });
-}
-
-/* ─────────────────────────────────────────
-   MORE CERTS TOGGLE
-───────────────────────────────────────── */
-function initMoreCertsToggle() {
-    const btn = document.getElementById('more-certs-btn');
-    const list = document.getElementById('additional-moocs');
-    if (!btn || !list) return;
-
-    btn.addEventListener('click', () => {
-        const isHidden = list.classList.contains('hidden');
-        const spanEl = btn.querySelector('span');
-
-        if (isHidden) {
-            list.classList.remove('hidden');
-            btn.classList.add('expanded');
-            if (spanEl) spanEl.textContent = 'Hide Additional MOOCs';
-            list.setAttribute('aria-hidden', 'false');
-            btn.setAttribute('aria-expanded', 'true');
-        } else {
-            list.classList.add('hidden');
-            btn.classList.remove('expanded');
-            if (spanEl) spanEl.textContent = 'Show Additional MOOCs';
-            list.setAttribute('aria-hidden', 'true');
-            btn.setAttribute('aria-expanded', 'false');
-        }
-    });
-}
 
 
 /* ─────────────────────────────────────────
@@ -782,6 +638,27 @@ function initContactForm() {
         const action = form.getAttribute('action');
         if (!action || action.includes('YOUR_FORM_ID')) {
             showContactPopup('Please configure your Getform endpoint first.', 'error');
+            return;
+        }
+
+        // Validate all fields before submitting
+        const nameVal = (form.querySelector('#contact-name') || {}).value || '';
+        const emailVal = (form.querySelector('#contact-email') || {}).value || '';
+        const subjectVal = (form.querySelector('#contact-subject') || {}).value || '';
+        const messageVal = (form.querySelector('#contact-message') || {}).value || '';
+
+        if (!nameVal.trim() || !emailVal.trim() || !subjectVal.trim() || !messageVal.trim()) {
+            showContactPopup('Please fill in all required fields with a valid email address.', 'error');
+            const firstEmpty = [form.querySelector('#contact-name'), form.querySelector('#contact-email'), form.querySelector('#contact-subject'), form.querySelector('#contact-message')].find(el => el && !el.value.trim());
+            if (firstEmpty) firstEmpty.focus();
+            return;
+        }
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(emailVal.trim())) {
+            showContactPopup('Please fill in all required fields with a valid email address.', 'error');
+            const emailEl = form.querySelector('#contact-email');
+            if (emailEl) emailEl.focus();
             return;
         }
 
@@ -849,47 +726,15 @@ function showContactPopup(message, type = 'success') {
 }
 
 /* ─────────────────────────────────────────
-   GITHUB STATS (fetch live)
+   HTML ESCAPE HELPER
 ───────────────────────────────────────── */
-function fetchGitHubStats() {
-    const username = 'ashvinmanojk289';
-    const reposCountEl = document.getElementById('github-repos');
-    const starsCountEl = document.getElementById('github-stars');
-    const activityListEl = document.getElementById('github-activity');
-
-    if (!reposCountEl && !starsCountEl && !activityListEl) return;
-
-    if (reposCountEl) {
-        fetch(`https://api.github.com/users/${username}`)
-            .then(res => res.json())
-            .then(data => {
-                if (typeof data.public_repos === 'number') {
-                    animateCount(reposCountEl, data.public_repos);
-                }
-            })
-            .catch(() => { if (reposCountEl) reposCountEl.textContent = '15'; });
-    }
-
-    if (starsCountEl || activityListEl) {
-        fetch(`https://api.github.com/users/${username}/repos?sort=pushed&per_page=5`)
-            .then(res => res.json())
-            .then(repos => {
-                if (!Array.isArray(repos)) return;
-                const stars = repos.reduce((acc, r) => acc + (r.stargazers_count || 0), 0);
-                if (starsCountEl) animateCount(starsCountEl, stars);
-
-                if (activityListEl) {
-                    activityListEl.innerHTML = '';
-                    repos.slice(0, 3).forEach(repo => {
-                        const li = document.createElement('li');
-                        const date = repo.pushed_at ? new Date(repo.pushed_at).toLocaleDateString() : '–';
-                        li.innerHTML = `<strong>${repo.name}</strong><span>Updated on ${date}</span>`;
-                        activityListEl.appendChild(li);
-                    });
-                }
-            })
-            .catch(() => { if (starsCountEl) starsCountEl.textContent = '0'; });
-    }
+function escapeHtml(str) {
+    return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
 }
 
 /* ─────────────────────────────────────────
@@ -906,10 +751,8 @@ function initAIBg() {
     let targetMouse = { x: window.innerWidth * 0.5, y: window.innerHeight * 0.35 };
     let mouseActive = false;
 
-    // Background Mode State: 'grid' (Architectural Coordinate Grid) or 'connectome' (Neural Connectome Mesh)
-    let fxMode = localStorage.getItem('portfolio_bg_fx') || 'grid';
-    let gridAlpha = fxMode === 'grid' ? 1 : 0;
-    let targetGridAlpha = fxMode === 'grid' ? 1 : 0;
+    // Background Mode State: Architectural Coordinate Grid
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // Interactive radar click waves
     const radarWaves = [];
@@ -982,6 +825,7 @@ function initAIBg() {
         // Smooth mouse lerp
         smoothMouse.x += (targetMouse.x - smoothMouse.x) * 0.08;
         smoothMouse.y += (targetMouse.y - smoothMouse.y) * 0.08;
+
 
         // Clear canvas
         ctx.clearRect(0, 0, width, height);
@@ -1183,11 +1027,17 @@ function initAIBg() {
             ctx.stroke();
         }
 
-        rafId = requestAnimationFrame(draw);
+        if (!prefersReducedMotion) {
+            rafId = requestAnimationFrame(draw);
+        }
     }
 
     resize();
-    rafId = requestAnimationFrame(draw);
+    if (prefersReducedMotion) {
+        draw(); // single static frame only
+    } else {
+        rafId = requestAnimationFrame(draw);
+    }
 
     document.addEventListener('visibilitychange', () => {
         if (document.hidden) {
@@ -1413,7 +1263,9 @@ function initPortfolioAssistant() {
         // Render marked HTML inside a block-level container for valid semantic layout
         const contentDiv = document.createElement('div');
         contentDiv.className = 'assistant-markdown-content';
-        if (typeof marked !== 'undefined') {
+        if (role === 'user') {
+            contentDiv.textContent = text;
+        } else if (typeof marked !== 'undefined') {
             contentDiv.innerHTML = marked.parse(text);
         } else {
             contentDiv.textContent = text;
@@ -1585,7 +1437,7 @@ function initPortfolioAssistant() {
 
         // 7. Fallback
         return {
-            reply: "I did not find a specific answer for \"" + query + "\". Here is what I can help with:\n\n**Research:** MAGMF-Net (Alzheimer's AI), XAI-JackNet, IndiaAI Fellowship\n**Projects:** Health-Mind-AI, PDF Query App, Multilingual Translator, Weed Robot\n**Experience:** Assistant Professor (ASIET), Software Developer (Mastermine)\n**Education:** M.Tech AI/ML (CGPA 9.71), B.Tech Robotics (CGPA 9.54)\n**Skills & Stack:** 28 Periodic Stack skills across Core AI & ML, Web Dev, Robotics, NLP & LLMs, Tools (Git, Supabase, RabbitMQ), Game Dev\n\nTry rephrasing, or pick a suggested topic above!",
+            reply: "I did not find a specific answer for \"" + escapeHtml(query) + "\". Here is what I can help with:\n\n**Research:** MAGMF-Net (Alzheimer's AI), XAI-JackNet, IndiaAI Fellowship\n**Projects:** Health-Mind-AI, PDF Query App, Multilingual Translator, Weed Robot\n**Experience:** Assistant Professor (ASIET), Software Developer (Mastermine)\n**Education:** M.Tech AI/ML (CGPA 9.71), B.Tech Robotics (CGPA 9.54)\n**Skills & Stack:** 28 Periodic Stack skills across Core AI & ML, Web Dev, Robotics, NLP & LLMs, Tools (Git, Supabase, RabbitMQ), Game Dev\n\nTry rephrasing, or pick a suggested topic above!",
             followUps: ["Tell me about MAGMF-Net", "What projects has he built?", "How can I contact Ashvin?"]
         };
     }
@@ -1621,7 +1473,7 @@ function initPortfolioAssistant() {
         if (highestScore >= 2 && bestMatch) {
             let text = bestMatch.textContent.replace(/\s+/g, ' ').trim();
             if (text.length > 400) text = text.substring(0, 400) + '...';
-            return 'Here is what I found in Ashvin\'s portfolio:\n\n> ' + text;
+            return 'Here is what I found in Ashvin\'s portfolio:\n\n> ' + escapeHtml(text);
         }
         return null;
     }
@@ -1674,31 +1526,31 @@ function buildKnowledgeBase() {
         {
             topic: 'skills',
             keywords: ['skill', 'skills', 'technical skills', 'stack', 'tech stack', 'technologies', 'knows', 'proficient', 'what can he do', 'competencies', 'languages', 'programming languages'],
-            answer: "**Ashvin's Technical Skills (Periodic Table of My Stack - 28 Skills):**\n\n**1. Core AI & ML (8 skills):**\n- Python (96% • Mastery)\n- Computer Vision (93% • Mastery)\n- Explainable AI / XAI (87% • Advanced)\n- PyTorch (86% • Advanced)\n- Scikit-Learn (85% • Advanced)\n- Graph Learning / GNNs (83% • Advanced)\n- Grad-CAM Saliency (80% • Advanced)\n- NetworkX (72% • Intermediate)\n\n**2. Web Development (5 skills):**\n- FastAPI (94% • Mastery)\n- HTML · CSS · JavaScript (89% • Advanced)\n- SQL & Databases (82% • Advanced)\n- React & Next.js (70% • Intermediate)\n- Spring Boot (64% • Novice)\n\n**3. Robotics & Systems (4 skills):**\n- C & C++ (97% • Mastery)\n- Arduino & Firmware (93% • Mastery)\n- ROS (72% • Intermediate)\n- Edge AI (68% • Intermediate)\n\n**4. NLP & LLMs (4 skills):**\n- NLP (82% • Advanced)\n- ChromaDB (78% • Intermediate)\n- Vector RAG (75% • Intermediate)\n- LangChain (64% • Novice)\n\n**5. Game Development (4 skills):**\n- Game AI (82% • Advanced)\n- Unity & C# (60% • Novice)\n- 3D Math & Shaders (58% • Novice)\n- Unreal Engine & C++ (40% • Novice)\n\n**6. Tool (3 skills):**\n- Git (85% • Advanced)\n- Supabase (80% • Advanced)\n- RabbitMQ (73% • Intermediate)",
+            answer: "**Ashvin's Technical Skills (Periodic Table of My Stack - 28 Skills):**\n\n**1. Core AI & ML (8 skills):**\n- Python (96% • Mastery)\n- Computer Vision (93% • Mastery)\n- Explainable AI / XAI (87% • Advanced)\n- PyTorch (86% • Advanced)\n- Scikit-Learn (85% • Advanced)\n- Graph Learning / GNNs (83% • Advanced)\n- Grad-CAM Saliency (80% • Advanced)\n- NetworkX (72% • Proficient)\n\n**2. Web Development (5 skills):**\n- FastAPI (94% • Mastery)\n- HTML · CSS · JavaScript (89% • Advanced)\n- SQL & Databases (82% • Advanced)\n- React & Next.js (70% • Proficient)\n- Spring Boot (64% • Novice)\n\n**3. Robotics & Systems (4 skills):**\n- C & C++ (97% • Mastery)\n- Arduino & Firmware (93% • Mastery)\n- ROS (72% • Proficient)\n- Edge AI (68% • Novice)\n\n**4. NLP & LLMs (4 skills):**\n- NLP (82% • Advanced)\n- ChromaDB (78% • Proficient)\n- Vector RAG (75% • Proficient)\n- LangChain (64% • Novice)\n\n**5. Game Development (4 skills):**\n- Game AI (82% • Advanced)\n- Unity & C# (60% • Novice)\n- 3D Math & Shaders (58% • Novice)\n- Unreal Engine & C++ (40% • Novice)\n\n**6. Tool (3 skills):**\n- Git (85% • Advanced)\n- Supabase (80% • Advanced)\n- RabbitMQ (73% • Proficient)",
             followUps: ["Tell me about the Periodic Table", "What tools does he use?", "Tell me about his game dev skills"]
         },
         {
             topic: 'periodic table',
             keywords: ['periodic table', 'periodic stack', 'my stack', 'atomic', 'confidence level', 'confidence levels', 'confidence percentage', 'confidence', 'proficiency', 'skill tiers', 'skill ratings', 'mastery tier', 'tier', 'tiers', 'mastery'],
-            answer: "**The Periodic Table of My Stack** organizes Ashvin's **28 core competencies** into 6 scientific domains and 4 proficiency tiers:\n\n**Proficiency Tiers:**\n- **Mastery (90%+):** C & C++ (97%), Python (96%), FastAPI (94%), Computer Vision (93%), Arduino & Firmware (93%)\n- **Advanced (80–89%):** HTML · CSS · JS (89%), Explainable AI (87%), PyTorch (86%), Scikit-Learn (85%), Git (85%), Graph Learning (83%), Game AI (82%), NLP (82%), SQL & Databases (82%), Supabase (80%), Grad-CAM (80%)\n- **Intermediate (65–79%):** ChromaDB (78%), Vector RAG (75%), RabbitMQ (73%), ROS (72%), NetworkX (72%), React & Next.js (70%), Edge AI (68%)\n- **Novice (<65%):** LangChain (64%), Spring Boot (64%), Unity & C# (60%), 3D Math & Shaders (58%), Unreal Engine & C++ (40%)\n\nExplore the interactive table and filter by category directly in the Skills section of this portfolio!",
+            answer: "**The Periodic Table of My Stack** organizes Ashvin's **28 core competencies** into 6 scientific domains and 4 proficiency tiers:\n\n**Proficiency Tiers:**\n- **Mastery (90%+):** C & C++ (97%), Python (96%), FastAPI (94%), Computer Vision (93%), Arduino & Firmware (93%)\n- **Advanced (80–89%):** HTML · CSS · JS (89%), Explainable AI (87%), PyTorch (86%), Scikit-Learn (85%), Git (85%), Graph Learning (83%), Game AI (82%), NLP (82%), SQL & Databases (82%), Supabase (80%), Grad-CAM (80%)\n- **Proficient (70–79%):** ChromaDB (78%), Vector RAG (75%), RabbitMQ (73%), ROS (72%), NetworkX (72%), React & Next.js (70%)\n- **Novice (<70%):** Edge AI (68%), LangChain (64%), Spring Boot (64%), Unity & C# (60%), 3D Math & Shaders (58%), Unreal Engine & C++ (40%)\n\nExplore the interactive table and filter by category directly in the Skills section of this portfolio!",
             followUps: ["What are his Core AI skills?", "What tools does he use?", "Tell me about Game AI"]
         },
         {
             topic: 'tools',
             keywords: ['tool', 'tools', 'dev tools', 'developer tools', 'version control', 'message broker', 'cloud database', 'tool stack'],
-            answer: "**Ashvin's Developer Tools & Infrastructure:**\n\n- **Git (85% • Advanced):** Distributed version control, branching strategies, collaborative PR workflows, Git CLI, and GitHub integration.\n- **Supabase (80% • Advanced):** Cloud PostgreSQL database backend, authentication, Row Level Security (RLS), and vector extensions in **Health-Mind-AI**.\n- **RabbitMQ (73% • Intermediate):** Distributed message broker enabling asynchronous queues, worker decoupling, and event pipelines at **Mastermine Technologies**.\n- **Additional Utilities:** Docker, Linux / Bash, Streamlit, Electron, Postman, VS Code.",
+            answer: "**Ashvin's Developer Tools & Infrastructure:**\n\n- **Git (85% • Advanced):** Distributed version control, branching strategies, collaborative PR workflows, Git CLI, and GitHub integration.\n- **Supabase (80% • Advanced):** Cloud PostgreSQL database backend, authentication, Row Level Security (RLS), and vector extensions in **Health-Mind-AI**.\n- **RabbitMQ (73% • Proficient):** Distributed message broker enabling asynchronous queues, worker decoupling, and event pipelines at **Mastermine Technologies**.\n- **Additional Utilities:** Docker, Linux / Bash, Streamlit, Electron, Postman, VS Code.",
             followUps: ["Tell me about Git", "Tell me about Supabase", "Tell me about RabbitMQ"]
         },
         {
             topic: 'robotics',
             keywords: ['robotics skills', 'robotics skill', 'robotics and systems', 'robotics', 'robot', 'robots', 'autonomous systems', 'embedded', 'firmware', 'quadrobot', 'weed robot'],
-            answer: "**Ashvin's Robotics & Embedded Systems Expertise:**\n\nAshvin graduated with a **B.Tech (Honours) in Robotics and Automation** from ASIET (CGPA **9.54**, University Rank Holder).\n\n**Core Skills:**\n- **C & C++ (97% • Mastery):** High-performance embedded firmware, algorithm implementation, and systems programming.\n- **Arduino & Firmware (93% • Mastery):** Microcontrollers, sensor integration, hardware-software interfacing, and actuator drivers.\n- **ROS (72% • Intermediate):** Robot Operating System nodes, publishers/subscribers, navigation stacks, and sensor fusion.\n- **Edge AI (68% • Intermediate):** Deploying lightweight computer vision and deep learning models onto embedded hardware (Raspberry Pi).\n\n**Key Projects:**\n- **Weed Detection Robot:** Autonomous ROS robot with precision herbicide sprayer (IEEE published).\n- **4-Legged Emoji Bot (Quadrobot):** Arduino Nano quadruped with OLED emotions and Bluetooth app.",
+            answer: "**Ashvin's Robotics & Embedded Systems Expertise:**\n\nAshvin graduated with a **B.Tech (Honours) in Robotics and Automation** from ASIET (CGPA **9.54**, University Rank Holder).\n\n**Core Skills:**\n- **C & C++ (97% • Mastery):** High-performance embedded firmware, algorithm implementation, and systems programming.\n- **Arduino & Firmware (93% • Mastery):** Microcontrollers, sensor integration, hardware-software interfacing, and actuator drivers.\n- **ROS (72% • Proficient):** Robot Operating System nodes, publishers/subscribers, navigation stacks, and sensor fusion.\n- **Edge AI (68% • Novice):** Deploying lightweight computer vision and deep learning models onto embedded hardware (Raspberry Pi).\n\n**Key Projects:**\n- **Weed Detection Robot:** Autonomous ROS robot with precision herbicide sprayer (IEEE published).\n- **4-Legged Emoji Bot (Quadrobot):** Arduino Nano quadruped with OLED emotions and Bluetooth app.",
             followUps: ["Tell me about the Weed Detection Robot", "Tell me about the Quadrobot", "What are his other skills?"]
         },
         {
             topic: 'web development',
             keywords: ['web dev skills', 'web dev skill', 'web skills', 'web skill', 'web development skills', 'web', 'web dev', 'web development', 'frontend', 'backend', 'fullstack', 'react', 'next.js', 'fastapi', 'spring boot', 'html', 'css', 'javascript', 'sql', 'postgresql', 'rest api'],
-            answer: "**Ashvin's Web & Full-Stack Development Expertise:**\n\n- **FastAPI (94% • Mastery):** High-throughput asynchronous Python microservices, REST APIs, and ML model serving.\n- **HTML · CSS · JavaScript (89% • Advanced):** Modern responsive web interfaces, ES6+, animations, and glassmorphic UI design.\n- **SQL & Databases (82% • Advanced):** Relational schema design, PostgreSQL, SQLite, Supabase, and ChromaDB vector store.\n- **React & Next.js (70% • Intermediate):** Modern component-based web applications and server-side rendering.\n- **Spring Boot (64% • Novice):** Enterprise Java microservices, scheduling, and RabbitMQ message broker pipelines at **Mastermine Technologies**.\n- **Desktop:** Cross-platform desktop apps built with Electron (**Health-Mind-AI**).",
+            answer: "**Ashvin's Web & Full-Stack Development Expertise:**\n\n- **FastAPI (94% • Mastery):** High-throughput asynchronous Python microservices, REST APIs, and ML model serving.\n- **HTML · CSS · JavaScript (89% • Advanced):** Modern responsive web interfaces, ES6+, animations, and glassmorphic UI design.\n- **SQL & Databases (82% • Advanced):** Relational schema design, PostgreSQL, SQLite, Supabase, and ChromaDB vector store.\n- **React & Next.js (70% • Proficient):** Modern component-based web applications and server-side rendering.\n- **Spring Boot (64% • Novice):** Enterprise Java microservices, scheduling, and RabbitMQ message broker pipelines at **Mastermine Technologies**.\n- **Desktop:** Cross-platform desktop apps built with Electron (**Health-Mind-AI**).",
             followUps: ["Tell me about Health-Mind-AI", "What tools does he use?", "Show me his projects"]
         },
         {
@@ -1782,7 +1634,7 @@ function buildKnowledgeBase() {
         {
             topic: 'contact',
             keywords: ['contact', 'email', 'phone', 'linkedin', 'github', 'reach', 'hire', 'collaborate', 'social', 'get in touch', 'message', 'connect'],
-            answer: "You can reach Ashvin through multiple channels:\n\n**Email:** ashvinmanojk@gmail.com\n**Phone:** (+91) 88482 36253\n**LinkedIn:** [ashvinmanojk289](https://www.linkedin.com/in/ashvinmanojk289)\n**GitHub:** [ashvinmanojk289](https://github.com/ashvinmanojk289)\n\nOr use the **Contact Form** at the bottom of this page to send him a direct message! He is open to:\n- Research collaborations\n- AI/ML engineering projects\n- Academic opportunities",
+            answer: "You can reach Ashvin through multiple channels:\n\n**Email:** ashvinmanojk@gmail.com\n**LinkedIn:** [ashvinmanojk289](https://www.linkedin.com/in/ashvinmanojk289)\n**GitHub:** [ashvinmanojk289](https://github.com/ashvinmanojk289)\n\nOr use the **Contact Form** at the bottom of this page to send him a direct message! He is open to:\n- Research collaborations\n- AI/ML engineering projects\n- Academic opportunities",
             followUps: ["Download his resume", "What is he currently working on?", "Tell me about his experience"]
         },
         {
@@ -1824,7 +1676,7 @@ function buildGlossary() {
         },
         {
             keywords: ['ros', 'robot operating system', 'autonomous robot', 'navigation', 'actuator', 'sensor'],
-            answer: "**ROS (Robot Operating System)** is a flexible framework for writing robot software (72% confidence • Intermediate):\n\n- ROS perception nodes for real-time weed detection\n- Navigation and actuator control nodes\n- Herbicide sprayer actuation integration\n- Edge deployment on Raspberry Pi in the **Weed Detection Robot** project\n\nAshvin also holds a B.Tech (Hons) in Robotics and Automation.",
+            answer: "**ROS (Robot Operating System)** is a flexible framework for writing robot software (72% confidence • Proficient):\n\n- ROS perception nodes for real-time weed detection\n- Navigation and actuator control nodes\n- Herbicide sprayer actuation integration\n- Edge deployment on Raspberry Pi in the **Weed Detection Robot** project\n\nAshvin also holds a B.Tech (Hons) in Robotics and Automation.",
             followUps: ["Tell me about the Weed Detection Robot", "What are his robotics skills?", "Tell me about Edge AI"]
         },
         {
@@ -1849,7 +1701,7 @@ function buildGlossary() {
         },
         {
             keywords: ['rabbitmq', 'message broker', 'amqp', 'task queue', 'message queue'],
-            answer: "**RabbitMQ** is a distributed message broker (**73% confidence • Intermediate**):\n\n- Utilized in production at **Mastermine Technologies**.\n- Engineered asynchronous photo-matching queues that decoupled the Java Spring Boot backend from heavy background Python processing workers.\n- Ensured high throughput, fault tolerance, and message durability under heavy payloads.",
+            answer: "**RabbitMQ** is a distributed message broker (**73% confidence • Proficient**):\n\n- Utilized in production at **Mastermine Technologies**.\n- Engineered asynchronous photo-matching queues that decoupled the Java Spring Boot backend from heavy background Python processing workers.\n- Ensured high throughput, fault tolerance, and message durability under heavy payloads.",
             followUps: ["Tell me about Mastermine Technologies", "What tools does he use?", "What are his backend skills?"]
         },
         {
@@ -1864,12 +1716,12 @@ function buildGlossary() {
         },
         {
             keywords: ['edge ai', 'embedded ai', 'raspberry pi', 'jetson', 'tinyml', 'tiny ml'],
-            answer: "**Edge AI** involves deploying lightweight deep learning models directly on edge devices (**68% confidence • Intermediate**):\n\n- Deployed real-time transformer and CNN vision models onto embedded hardware (Raspberry Pi) for the **Weed Detection Robot**.\n- Optimizes model latency, memory footprint, and low-power inference for autonomous agricultural robotics.",
+            answer: "**Edge AI** involves deploying lightweight deep learning models directly on edge devices (**68% confidence • Novice**):\n\n- Deployed real-time transformer and CNN vision models onto embedded hardware (Raspberry Pi) for the **Weed Detection Robot**.\n- Optimizes model latency, memory footprint, and low-power inference for autonomous agricultural robotics.",
             followUps: ["Tell me about the Weed Detection Robot", "What are his robotics skills?", "Show me his projects"]
         },
         {
             keywords: ['networkx', 'graph analysis', 'graph algorithms', 'pagerank algorithm'],
-            answer: "**NetworkX** is a Python library for studying the structure, dynamics, and functions of complex networks (**72% confidence • Intermediate**):\n\n- Used in Ashvin's **Simple Google PageRank Algorithm** implementation for graph generation, damping iteration, and node authority visualization.\n- Complements his research in Graph Neural Networks (GNNs) and topological brain network analysis in **MAGMF-Net**.",
+            answer: "**NetworkX** is a Python library for studying the structure, dynamics, and functions of complex networks (**72% confidence • Proficient**):\n\n- Used in Ashvin's **Simple Google PageRank Algorithm** implementation for graph generation, damping iteration, and node authority visualization.\n- Complements his research in Graph Neural Networks (GNNs) and topological brain network analysis in **MAGMF-Net**.",
             followUps: ["Tell me about the PageRank project", "Tell me about MAGMF-Net", "What are GNNs?"]
         },
         {
@@ -2015,31 +1867,6 @@ function initTeachingPortfolioAccordions() {
             }
         });
     });
-
-    const triggers = document.querySelectorAll('.teaching-accordion-trigger');
-    triggers.forEach(trigger => {
-        trigger.addEventListener('click', () => {
-            const content = trigger.nextElementSibling;
-            if (!content) return;
-            const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
-            const shouldExpand = !isExpanded;
-
-            trigger.setAttribute('aria-expanded', String(shouldExpand));
-            content.classList.toggle('open', shouldExpand);
-
-            const parentPanel = trigger.closest('.exp-details-panel');
-            if (parentPanel) {
-                parentPanel.style.maxHeight = 'none';
-                parentPanel.style.overflow = 'visible';
-            }
-
-            if (shouldExpand) {
-                content.style.maxHeight = `${content.scrollHeight + 30}px`;
-            } else {
-                content.style.maxHeight = '0px';
-            }
-        });
-    });
 }
 
 /* ─────────────────────────────────────────
@@ -2118,25 +1945,6 @@ function initCircuitTimelines() {
 }
 
 /* ─────────────────────────────────────────
-   SECURITY / PREVENT COPY
-   ───────────────────────────────────────── */
-function disableRightClickAndSelection() {
-    // Disable right click context menu
-    document.addEventListener('contextmenu', (e) => {
-        e.preventDefault();
-    }, false);
-
-    document.addEventListener('selectstart', (e) => {
-        if (e.target.closest('input, textarea, [contenteditable="true"], .pub-doi, .contact-section, .assistant-panel')) return;
-        e.preventDefault();
-    });
-    document.addEventListener('copy', (e) => {
-        if (e.target.closest('input, textarea, [contenteditable="true"], .pub-doi, .contact-section, .assistant-panel')) return;
-        e.preventDefault();
-    });
-}
-
-/* ─────────────────────────────────────────
    LENIS SMOOTH SCROLL
    ───────────────────────────────────────── */
 function initLenis() {
@@ -2161,16 +1969,27 @@ function initLenis() {
    MOUSE SPOTLIGHT GLOW
    ───────────────────────────────────────── */
 function initMouseSpotlight() {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    const cards = Array.from(document.querySelectorAll('.project-item-no-img, .about-highlight-card, .cert-card, .pub-feature, .course-card, .exp-body, .edu-body, .assistant-message-body'));
+    let rafPending = false;
+    let lastX = 0, lastY = 0;
+
     document.addEventListener('mousemove', (e) => {
-        const cards = document.querySelectorAll('.project-item-no-img, .about-highlight-card, .cert-card, .pub-feature, .course-card, .exp-body, .edu-body, .assistant-message-body');
-        for (const card of cards) {
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            card.style.setProperty('--mouse-x', `${x}px`);
-            card.style.setProperty('--mouse-y', `${y}px`);
-        }
-    });
+        lastX = e.clientX;
+        lastY = e.clientY;
+        if (rafPending) return;
+        rafPending = true;
+        requestAnimationFrame(() => {
+            rafPending = false;
+            const viewH = window.innerHeight;
+            for (const card of cards) {
+                const rect = card.getBoundingClientRect();
+                if (rect.bottom < 0 || rect.top > viewH) continue;
+                card.style.setProperty('--mouse-x', `${lastX - rect.left}px`);
+                card.style.setProperty('--mouse-y', `${lastY - rect.top}px`);
+            }
+        });
+    }, { passive: true });
 }
 
 /* ─────────────────────────────────────────
@@ -2188,7 +2007,7 @@ function initCurtainWipe() {
     }, 100);
 
     // Apply curtain wipe on internal navigation links
-    const links = document.querySelectorAll('a[href^="/"], a[href^="http"]:not([target="_blank"])');
+    const links = document.querySelectorAll('a[href^="/"], a[href^="demos/"], a[href^="http"]:not([target="_blank"])');
     links.forEach(link => {
         link.addEventListener('click', (e) => {
             const href = link.getAttribute('href');
@@ -2201,3 +2020,15 @@ function initCurtainWipe() {
         });
     });
 }
+// ─── DISABLE TEXT SELECTION ──────────────────────────────────
+document.addEventListener('copy', (e) => {
+  if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA' && !e.target.isContentEditable) {
+    e.preventDefault();
+  }
+});
+
+document.addEventListener('selectstart', (e) => {
+  if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA' && !e.target.isContentEditable) {
+    e.preventDefault();
+  }
+});
