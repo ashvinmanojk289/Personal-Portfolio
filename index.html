@@ -525,39 +525,27 @@
 
         <!-- Live Category Filter Bar -->
         <div class="stack-filter-bar" role="group" aria-label="Filter tech stack categories">
+          <div class="filter-active-pill" id="stackActivePill" aria-hidden="true"></div>
           <button type="button" class="stack-filter-btn active" data-stack-filter="all" aria-pressed="true">
-            <span>All Elements</span>
-            <span class="filter-count">28</span>
+            <span>All</span>
           </button>
           <button type="button" class="stack-filter-btn" data-stack-filter="core-ai" aria-pressed="false">
-            <span class="filter-dot"></span>
             <span>Core AI &amp; ML</span>
-            <span class="filter-count">08</span>
           </button>
           <button type="button" class="stack-filter-btn" data-stack-filter="game-dev" aria-pressed="false">
-            <span class="filter-dot"></span>
-            <span>Game Development</span>
-            <span class="filter-count">04</span>
+            <span>Game Dev</span>
           </button>
           <button type="button" class="stack-filter-btn" data-stack-filter="nlp-llm" aria-pressed="false">
-            <span class="filter-dot"></span>
             <span>NLP &amp; LLMs</span>
-            <span class="filter-count">04</span>
           </button>
           <button type="button" class="stack-filter-btn" data-stack-filter="systems-robotics" aria-pressed="false">
-            <span class="filter-dot"></span>
-            <span>Robotics &amp; Systems</span>
-            <span class="filter-count">04</span>
+            <span>Robotics</span>
           </button>
           <button type="button" class="stack-filter-btn" data-stack-filter="tool" aria-pressed="false">
-            <span class="filter-dot"></span>
-            <span>Tool</span>
-            <span class="filter-count">03</span>
+            <span>Tools</span>
           </button>
           <button type="button" class="stack-filter-btn" data-stack-filter="web-dev" aria-pressed="false">
-            <span class="filter-dot"></span>
-            <span>Web Development</span>
-            <span class="filter-count">05</span>
+            <span>Web Dev</span>
           </button>
         </div>
 
@@ -1545,6 +1533,7 @@
 
       <!-- Filter -->
       <ul class="filter-list" data-reveal>
+        <li class="filter-active-pill" id="projectActivePill" aria-hidden="true" role="presentation"></li>
         <li class="filter-item">
           <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
         </li>
@@ -1679,12 +1668,10 @@
           </div>
 
           <div class="project-metric-row">
-            <!-- Live Demo badge: uncomment when demo codebase is ready
             <span class="metric-pill metric-pill-live">
               <span class="pulse-dot-green"></span>
               <span>LIVE DEMO</span>
             </span>
-            -->
             <span class="metric-pill metric-pill-highlight">Wav2Vec 2.0 ASR</span>
             <span class="metric-pill">mBART + RL</span>
             <span class="metric-pill">FastSpeech 2 TTS</span>
@@ -1704,13 +1691,11 @@
             </div>
 
             <div class="project-actions-row">
-              <!-- Live Demo button: uncomment when demo codebase is ready
               <a href="demos/news-audio-translator/index.html" class="project-btn-live">
                 <span class="pulse-dot-green"></span>
                 <span>Live Demo</span>
                 <ion-icon name="arrow-forward-outline"></ion-icon>
               </a>
-              -->
               <a href="https://github.com/ashvinmanojk289/FLASK_UI_FOR_MULTILINGUAL_NEWS_AUDIO_TRANSLATOR"
                 target="_blank" rel="noopener noreferrer" class="project-btn-ghost">
                 <span>GitHub</span>
@@ -1733,12 +1718,10 @@
           </div>
 
           <div class="project-metric-row">
-            <!-- Live Demo badge: uncomment when demo codebase is ready
             <span class="metric-pill metric-pill-live">
               <span class="pulse-dot-green"></span>
               <span>LIVE DEMO</span>
             </span>
-            -->
             <span class="metric-pill metric-pill-highlight">FAISS Vector Store</span>
             <span class="metric-pill">LangChain RAG</span>
             <span class="metric-pill">Zero Hallucination</span>
@@ -1758,13 +1741,11 @@
             </div>
 
             <div class="project-actions-row">
-              <!-- Live Demo button: uncomment when demo codebase is ready
               <a href="demos/pdf-query-application/index.html" class="project-btn-live">
                 <span class="pulse-dot-green"></span>
                 <span>Live Demo</span>
                 <ion-icon name="arrow-forward-outline"></ion-icon>
               </a>
-              -->
               <a href="https://github.com/ashvinmanojk289/PDF-Query-Application" target="_blank"
                 rel="noopener noreferrer" class="project-btn-ghost">
                 <span>GitHub</span>
@@ -2039,27 +2020,18 @@
                   <span class="skill-pill">Multi-Agent LLMs</span>
                 </div>
 
-                <!-- Expandable Details -->
-                <div class="exp-expandable">
-                  <button class="exp-expand-btn" type="button" aria-expanded="false">
-                    <span>Show Details</span>
-                    <ion-icon name="chevron-down-outline"></ion-icon>
-                  </button>
-                  <div class="exp-details-panel">
-                    <ul class="exp-bullets">
-                      <li>Implemented an asynchronous photo-matching pipeline with Spring Scheduler, RabbitMQ, and
+                <ul class="exp-bullets">
+                  <li>Implemented an asynchronous photo-matching pipeline with Spring Scheduler, RabbitMQ, and
                         Python
                         workers to keep processing resilient and scalable.</li>
-                      <li>Developed a multi-agent LLM analytics assistant for automated insight generation and decision
+                  <li>Developed a multi-agent LLM analytics assistant for automated insight generation and decision
                         support.</li>
-                      <li>Implemented safe cascading deletion and database integrity controls to maintain data
+                  <li>Implemented safe cascading deletion and database integrity controls to maintain data
                         consistency
                         and prevent orphaned records.</li>
-                      <li>Collaborated on improving application performance, reliability, and user experience for
+                  <li>Collaborated on improving application performance, reliability, and user experience for
                         large-scale photo management workflows.</li>
-                    </ul>
-                  </div>
-                </div>
+                </ul>
               </div>
             </li>
 
@@ -2088,22 +2060,13 @@
                   <span class="skill-pill">Academic Mentoring</span>
                 </div>
 
-                <!-- Expandable Details -->
-                <div class="exp-expandable">
-                  <button class="exp-expand-btn" type="button" aria-expanded="false">
-                    <span>Show Details</span>
-                    <ion-icon name="chevron-down-outline"></ion-icon>
-                  </button>
-                  <div class="exp-details-panel">
-                    <ul class="exp-bullets">
-                      <li>Supported viva evaluation, experiment verification, and practical assessments with clear
+                <ul class="exp-bullets">
+                  <li>Supported viva evaluation, experiment verification, and practical assessments with clear
                         academic
                         and technical documentation.</li>
-                      <li>Mentored students on project architecture, debugging strategy, and concise technical
+                  <li>Mentored students on project architecture, debugging strategy, and concise technical
                         communication.</li>
-                    </ul>
-                  </div>
-                </div>
+                </ul>
               </div>
             </li>
 
@@ -2130,19 +2093,10 @@
                   <span class="skill-pill">Hardware Co-design</span>
                 </div>
 
-                <!-- Expandable Details -->
-                <div class="exp-expandable">
-                  <button class="exp-expand-btn" type="button" aria-expanded="false">
-                    <span>Show Details</span>
-                    <ion-icon name="chevron-down-outline"></ion-icon>
-                  </button>
-                  <div class="exp-details-panel">
-                    <ul class="exp-bullets">
-                      <li>Collaborated on hardware-software co-design tasks and strengthened system-level implementation
+                <ul class="exp-bullets">
+                  <li>Collaborated on hardware-software co-design tasks and strengthened system-level implementation
                         discipline.</li>
-                    </ul>
-                  </div>
-                </div>
+                </ul>
               </div>
             </li>
 
@@ -2171,20 +2125,11 @@
                   <span class="skill-pill">Process Control</span>
                 </div>
 
-                <!-- Expandable Details -->
-                <div class="exp-expandable">
-                  <button class="exp-expand-btn" type="button" aria-expanded="false">
-                    <span>Show Details</span>
-                    <ion-icon name="chevron-down-outline"></ion-icon>
-                  </button>
-                  <div class="exp-details-panel">
-                    <ul class="exp-bullets">
-                      <li>Gained hands-on exposure to PLCs, HMI configuration, and SCADA-based process monitoring
+                <ul class="exp-bullets">
+                  <li>Gained hands-on exposure to PLCs, HMI configuration, and SCADA-based process monitoring
                         workflows.
                       </li>
-                    </ul>
-                  </div>
-                </div>
+                </ul>
               </div>
             </li>
 
@@ -2212,19 +2157,10 @@
                   <span class="skill-pill">Robotic Locomotion</span>
                 </div>
 
-                <!-- Expandable Details -->
-                <div class="exp-expandable">
-                  <button class="exp-expand-btn" type="button" aria-expanded="false">
-                    <span>Show Details</span>
-                    <ion-icon name="chevron-down-outline"></ion-icon>
-                  </button>
-                  <div class="exp-details-panel">
-                    <ul class="exp-bullets">
-                      <li>Built robotic prototypes with Arduino-based control and implemented line-following and
+                <ul class="exp-bullets">
+                  <li>Built robotic prototypes with Arduino-based control and implemented line-following and
                         obstacle-avoidance logic.</li>
-                    </ul>
-                  </div>
-                </div>
+                </ul>
               </div>
             </li>
           </ol>
@@ -2345,69 +2281,54 @@
         </p>
       </div>
 
-      <!-- Publication 1: HalluChain (IEEE ICIMRBE 2026) -->
-      <div class="pub-feature reveal-card">
-        <div class="pub-monograph-badge">
-          <span class="pub-monograph-dot"></span>
-          <span>PUBLISHED RESEARCH PAPER // IEEE ICIMRBE 2026</span>
-        </div>
-        <div class="recognition-glow-indicator"></div>
-        <div class="pub-icon-wrap">
-          <ion-icon name="newspaper-outline" aria-hidden="true"></ion-icon>
-        </div>
-        <div class="pub-content">
-          <span class="pub-label">IEEE Research Publication</span>
-          <h3 class="pub-title">HalluChain: Measuring and Controlling Cascade Hallucination Propagation in Multi-Agent
-            LLM Pipelines</h3>
-          <p class="pub-authors">Amrutha Muralidharan Nair, Sharon Susan Jacob, Anusha P S, Aswathy Jayakrishnan,
-            <strong>Ashvin Manoj</strong>, and Shreya V Nathan</p>
-          <p class="pub-venue">
-            <em>2026 2nd International Conference on Innovations in Mechanical, Robotics, Computing and Biomedical
-              Engineering (ICIMRBE)</em>, Ernakulam, India, August 4–6, 2026. IEEE.
-          </p>
-          <div class="pub-doi-row">
-            <span class="pub-doi"><ion-icon name="finger-print-outline"></ion-icon> DOI:
-              10.1109/ICIMRBE70745.2026.11709899</span>
+            <!-- Publications Bento Grid -->
+      <div class="pub-grid">
+        <!-- Publication 1: HalluChain (IEEE ICIMRBE 2026) -->
+        <article class="pub-feature reveal-card">
+          <div class="pub-monograph-badge">
+            <span class="pub-monograph-dot"></span>
+            <span>PUBLISHED RESEARCH PAPER // IEEE ICIMRBE 2026</span>
           </div>
-          <a href="https://ieeexplore.ieee.org/document/11709899" target="_blank" rel="noopener noreferrer"
-            class="pub-link-btn" id="pub-view-link-halluchain">
-            <span>View Publication</span>
-            <ion-icon name="open-outline" aria-hidden="true"></ion-icon>
-          </a>
-        </div>
+          <div class="pub-content">
+            <h3 class="pub-title">HalluChain: Measuring and Controlling Cascade Hallucination Propagation in Multi-Agent LLM Pipelines</h3>
+            <p class="pub-authors">Amrutha Muralidharan Nair, Sharon Susan Jacob, Anusha P S, Aswathy Jayakrishnan, <strong>Ashvin Manoj</strong>, and Shreya V Nathan</p>
+            <p class="pub-venue">
+              <em>2026 2nd International Conference on Innovations in Mechanical, Robotics, Computing and Biomedical Engineering (ICIMRBE)</em>, Ernakulam, India, August 4–6, 2026. IEEE.
+            </p>
+            <div class="pub-actions-row">
+              <span class="pub-doi"><ion-icon name="finger-print-outline"></ion-icon> DOI: 10.1109/ICIMRBE70745.2026.11709899</span>
+              <a href="https://ieeexplore.ieee.org/document/11709899" target="_blank" rel="noopener noreferrer" class="pub-link-btn" id="pub-view-link-halluchain">
+                <span>View Publication</span>
+                <ion-icon name="open-outline" aria-hidden="true"></ion-icon>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Publication 2: Weed Detection (IEEE ACCESS 2025) -->
+        <article class="pub-feature reveal-card">
+          <div class="pub-monograph-badge">
+            <span class="pub-monograph-dot"></span>
+            <span>PUBLISHED RESEARCH MONOGRAPH // IEEE ACCESS 2025</span>
+          </div>
+          <div class="pub-content">
+            <h3 class="pub-title">A Hybrid Transformer Model Approach for Precision Weed Detection</h3>
+            <p class="pub-authors">S. Krishnan, M. Karuppasamypandiyan, and <strong>Ashvin Manoj</strong></p>
+            <p class="pub-venue">
+              <em>2025 4th International Conference on Advances in Computing, Communication, Embedded and Secure Systems (ACCESS)</em>, Ernakulam, India, 2025, pp. 1-7.
+            </p>
+            <div class="pub-actions-row">
+              <span class="pub-doi"><ion-icon name="finger-print-outline"></ion-icon> DOI: 10.1109/ACCESS65134.2025.11135583</span>
+              <a href="https://doi.org/10.1109/ACCESS65134.2025.11135583" target="_blank" rel="noopener noreferrer" class="pub-link-btn" id="pub-view-link">
+                <span>View Publication</span>
+                <ion-icon name="open-outline" aria-hidden="true"></ion-icon>
+              </a>
+            </div>
+          </div>
+        </article>
       </div>
 
-      <!-- Publication 2: Weed Detection (IEEE ACCESS 2025) -->
-      <div class="pub-feature reveal-card">
-        <div class="pub-monograph-badge">
-          <span class="pub-monograph-dot"></span>
-          <span>PUBLISHED RESEARCH MONOGRAPH // IEEE ACCESS 2025</span>
-        </div>
-        <div class="recognition-glow-indicator"></div>
-        <div class="pub-icon-wrap">
-          <ion-icon name="newspaper-outline" aria-hidden="true"></ion-icon>
-        </div>
-        <div class="pub-content">
-          <span class="pub-label">IEEE Research Publication</span>
-          <h3 class="pub-title">A Hybrid Transformer Model Approach for Precision Weed Detection</h3>
-          <p class="pub-authors">S. Krishnan, M. Karuppasamypandiyan, and <strong>Ashvin Manoj</strong></p>
-          <p class="pub-venue">
-            <em>2025 4th International Conference on Advances in Computing, Communication, Embedded and Secure
-              Systems (ACCESS)</em>, Ernakulam, India, 2025, pp. 1-7.
-          </p>
-          <div class="pub-doi-row">
-            <span class="pub-doi"><ion-icon name="finger-print-outline"></ion-icon> DOI:
-              10.1109/ACCESS65134.2025.11135583</span>
-          </div>
-          <a href="https://doi.org/10.1109/ACCESS65134.2025.11135583" target="_blank" rel="noopener noreferrer"
-            class="pub-link-btn" id="pub-view-link">
-            <span>View Publication</span>
-            <ion-icon name="open-outline" aria-hidden="true"></ion-icon>
-          </a>
-        </div>
-      </div>
-
-      <div class="section-header subsection-header" data-reveal style="margin-top: 56px; margin-bottom: 28px;">
+<div class="section-header subsection-header" data-reveal style="margin-top: 56px; margin-bottom: 28px;">
         <div class="section-label">Continuous Learning</div>
         <h3 class="subsection-heading">Professional Certifications</h3>
         <p class="section-sub">

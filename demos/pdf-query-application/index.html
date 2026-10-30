@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DocuQuery AI Studio | Interactive RAG &amp; PDF Intelligence</title>
   <meta name="description"
-    content="Real-time client-side PDF Query Application: Ingest any PDF in real time, extract text, build FAISS dense vector store, and chat with LLM in a NotebookLM-style AI studio.">
+    content="Interactive client-side PDF Query Application: Ingest any PDF in real time, extract text, build in-memory vector space, and query with grounded citations.">
   <link rel="icon" type="image/png" href="../../assets/doc.png">
   <link rel="apple-touch-icon" href="../../assets/doc.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,9 +22,14 @@
 
 <body class="mobile-view-chat">
 
+  <!-- Interactive Architectural Ambient Canvas & Atmospheric Glow Orbs -->
+  <canvas id="ai-bg" aria-hidden="true"></canvas>
+  <div class="ambient-glow ambient-glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow-2" aria-hidden="true"></div>
+
   <!-- Studio Top Navigation Bar -->
   <header class="studio-navbar">
-    <a href="#" class="nav-brand" id="navBrandLogo">
+    <a href="index.html" class="nav-brand" id="navBrandLogo" title="Reload Demo Workspace">
       <div class="brand-icon-box">
         <img src="../../assets/doc.png" alt="DocuQuery AI Studio" style="width: 28px; height: 28px; border-radius: 50%; object-fit: cover;">
       </div>
@@ -40,10 +45,10 @@
         <span class="pulse-dot"></span>
         <span>Local In-Memory RAG</span>
       </span>
-      <span class="pipeline-badge">PDF.js + Flate</span>
-      <span class="pipeline-badge">FAISS Vector Store</span>
-      <span class="pipeline-badge">LangChain</span>
-      <span class="pipeline-badge">LLM Synthesis</span>
+      <span class="pipeline-badge">PDF.js Extraction</span>
+      <span class="pipeline-badge">Vector Space (Cosine Sim)</span>
+      <span class="pipeline-badge">Context Retrieval</span>
+      <span class="pipeline-badge">Grounded Citations</span>
     </div>
 
     <!-- Quick Action Controls -->
@@ -128,7 +133,7 @@
         <div class="extraction-spinner"></div>
         <div class="extraction-text-wrap">
           <div class="extraction-title" id="extractionTitle">Extracting document streams...</div>
-          <div class="extraction-sub" id="extractionSub">Parsing pages • Recursive chunking • Building FAISS vector store</div>
+          <div class="extraction-sub" id="extractionSub">Parsing pages • Recursive chunking • Building vector index</div>
         </div>
       </div>
 
@@ -172,7 +177,7 @@
             <span class="stat-badge-val" id="statWords">0 Words</span>
           </div>
           <div class="stat-badge">
-            <span class="stat-badge-label">FAISS Chunks</span>
+            <span class="stat-badge-label">Indexed Chunks</span>
             <span class="stat-badge-val" id="statChunks">0 Chunks</span>
           </div>
         </div>
@@ -181,7 +186,7 @@
         <div class="raw-text-drawer" id="rawTextDrawer"></div>
       </div>
 
-      <!-- FAISS Dense Vector Chunks Explorer -->
+      <!-- Document Vector Chunks Explorer -->
       <div class="chunks-explorer-wrap">
         <div class="sidebar-header" style="border: none; padding-bottom: 4px;">
           <span class="panel-section-title" style="font-size: 0.78rem;">
@@ -190,7 +195,7 @@
               <polyline points="2 17 12 22 22 17" />
               <polyline points="2 12 12 17 22 12" />
             </svg>
-            <span>FAISS Vector Chunks</span>
+            <span>Document Vector Chunks</span>
           </span>
           <span style="font-size: 0.68rem; color: var(--text-subtle); font-family: var(--font-mono);">Top-k Indexed</span>
         </div>
@@ -224,7 +229,7 @@
           </svg>
           <div>
             <h1 class="workspace-heading">AI Query Studio</h1>
-            <div class="workspace-sub">LangChain RAG Context Assembly • Grounded LLM Answers</div>
+            <div class="workspace-sub">In-Memory Vector RAG Context Assembly • Grounded Extractive Answers</div>
           </div>
         </div>
         <div class="workspace-header-actions">
@@ -251,7 +256,7 @@
         </div>
         <h2 class="hero-title">Ask Anything Against Your Document</h2>
         <p class="hero-subtitle">
-          Query contracts, research publications, technical reports, or single-page notes. The in-memory FAISS engine retrieves relevant context and synthesizes grounded answers with citations.
+          Query contracts, research publications, technical reports, or single-page notes. The in-memory vector engine retrieves relevant context and synthesizes grounded answers with citations.
         </p>
 
         <!-- Quick Action Buttons -->
@@ -311,6 +316,9 @@
       <!-- Active Conversational Stream (User Query + LLM Answer) -->
       <div class="chat-feed-stream hidden" id="chatFeedStream">
 
+        <!-- Dynamic Query & Answer Cards are rendered here -->
+        <div id="chatHistoryList" style="display: flex; flex-direction: column; gap: 18px;"></div>
+
         <!-- Illuminated 3-Step Neural Pipeline Stepper Loader -->
         <div class="pipeline-loader-panel" id="pipelineLoaderPanel">
           <div class="hourglass-loader-wrap">
@@ -321,7 +329,7 @@
               <path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" />
             </svg>
           </div>
-          <div class="pipeline-status-text" id="pipelineStatusText">Searching FAISS vector space...</div>
+          <div class="pipeline-status-text" id="pipelineStatusText">Searching in-memory vector space...</div>
           <div class="pipeline-detail-text" id="pipelineDetailText">Dense cosine similarity ranking • [35%]</div>
 
           <div class="progress-bar-track">
@@ -330,22 +338,19 @@
 
           <div class="pipeline-stepper">
             <div class="step-card" id="step1Card">
-              <div>Step 1: FAISS Search</div>
+              <div>Step 1: Vector Search</div>
               <div>Cosine Similarity</div>
             </div>
             <div class="step-card" id="step2Card">
-              <div>Step 2: LangChain RAG</div>
-              <div>Context Assembly</div>
+              <div>Step 2: Context Assembly</div>
+              <div>Evidence Injection</div>
             </div>
             <div class="step-card" id="step3Card">
-              <div>Step 3: LLM Synthesis</div>
-              <div>Grounded Answer</div>
+              <div>Step 3: Grounded Answer</div>
+              <div>Verified Citations</div>
             </div>
           </div>
         </div>
-
-        <!-- Dynamic Query & Answer Cards are rendered here -->
-        <div id="chatHistoryList" style="display: flex; flex-direction: column; gap: 18px;"></div>
       </div>
 
       <!-- Docked Bottom Query Input Bar -->
@@ -363,7 +368,7 @@
           <div class="query-actions-right">
             <button type="button" class="btn-clear-ghost" id="btnClearQuery">Clear</button>
             <button type="button" class="btn-run-query" id="btnRunQuery" disabled>
-              <span>Ask LLM ▶</span>
+              <span>Ask Assistant ▶</span>
             </button>
           </div>
         </div>

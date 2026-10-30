@@ -84,18 +84,24 @@ html {
   --transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* ─── COMPLETELY REMOVE SCROLLBAR (ZERO SCROLL ARTIFACTS) ── */
-html,
-body,
-* {
-  scrollbar-width: none !important;
-  -ms-overflow-style: none !important;
+/* ─── CUSTOM MODERN SCROLLBAR ────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
 }
 
-::-webkit-scrollbar {
-  display: none !important;
-  width: 0 !important;
-  height: 0 !important;
+::-webkit-scrollbar-track {
+  background: #08090D;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(249, 115, 22, 0.35);
+  border-radius: 9999px;
+  transition: background var(--t-spring);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(249, 115, 22, 0.65);
 }
 
 /* ─── FONT DECLARATIONS ──────────────────────────────────── */
@@ -187,6 +193,7 @@ body {
 
 input,
 textarea,
+.result-box-content,
 [contenteditable="true"] {
   -webkit-user-select: text;
   -moz-user-select: text;
@@ -372,6 +379,12 @@ textarea,
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.3s ease;
+  z-index: 0;
+}
+
+.result-box > *,
+.audio-player-card > * {
+  position: relative;
   z-index: 1;
 }
 
@@ -784,6 +797,32 @@ textarea,
   transform: scale(0.98);
 }
 
+.sample-presets-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-subtle);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.btn-sample-preset.active {
+  background: rgba(249, 115, 22, 0.16);
+  border-color: var(--primary);
+  color: var(--primary);
+  font-weight: 600;
+  box-shadow: 0 0 12px rgba(249, 115, 22, 0.2);
+}
+
+.input-toolbar-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
 /* Textarea / Recessed Input Area */
 .text-input-wrap {
   position: relative;
@@ -840,6 +879,7 @@ textarea,
 }
 
 /* Audio Dropzone Box */
+.dropzone,
 .dropzone-box {
   border: 1.5px dashed rgba(249, 115, 22, 0.35);
   border-radius: var(--radius-md);
@@ -853,6 +893,8 @@ textarea,
   box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.4);
 }
 
+.dropzone:hover,
+.dropzone.drag-over,
 .dropzone-box:hover,
 .dropzone-box.drag-over {
   border-color: var(--primary);
@@ -876,11 +918,26 @@ textarea,
   transition: transform var(--t-spring), background var(--t-spring);
 }
 
+.dropzone:hover .dropzone-icon,
 .dropzone-box:hover .dropzone-icon {
   transform: scale(1.08);
   background: var(--primary);
   color: #ffffff;
   box-shadow: 0 0 20px var(--primary-glow-strong);
+}
+
+.btn-choose-file {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--panel-border);
+  color: var(--text-main);
+  padding: 8px 18px;
+  border-radius: var(--radius-sm);
+  font-size: 0.76rem;
+  font-weight: 600;
+  pointer-events: none;
 }
 
 .dropzone-title {
@@ -1268,6 +1325,32 @@ textarea,
   transform: scale(0.96);
 }
 
+.btn-audio-stop {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--bg-surface-elevated, #1a2234);
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.btn-audio-stop:hover {
+  background: rgba(244, 63, 94, 0.15);
+  color: var(--status-rose, #f43f5e);
+  border-color: rgba(244, 63, 94, 0.4);
+  transform: scale(1.05);
+}
+
+.btn-audio-stop:active {
+  transform: scale(0.95);
+}
+
 /* Equalizer Bars with Signal Amber & Emerald Glow */
 .waveform-visualizer {
   flex: 1;
@@ -1443,9 +1526,7 @@ textarea,
     gap: 6px;
   }
   .schematic-connector {
-    width: 2px;
-    height: 12px;
-    margin: 0 auto;
+    display: none;
   }
   .schematic-node {
     width: 100%;
@@ -1457,8 +1538,10 @@ textarea,
     grid-template-columns: 1fr;
     gap: 10px;
   }
-  .btn-primary,
-  .btn-secondary {
+  .action-btn-row .btn-primary,
+  .action-btn-row .btn-secondary,
+  .results-btn-grid .btn-primary,
+  .results-btn-grid .btn-secondary {
     width: 100%;
     min-height: 44px; /* Accessible touch target */
     justify-content: center;

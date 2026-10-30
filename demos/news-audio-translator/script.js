@@ -2,6 +2,8 @@
     (function () {
       'use strict';
 
+window.TARGET_FPS = 60;
+
       // ─── LANGUAGE METADATA (NMT TARGETS) ───────────────
       const LANG_META = {
         'ml': { name: "Malayalam (ml-IN)", bcp47: "ml-IN", badge: "Malayalam NMT" },
@@ -33,8 +35,10 @@
       let mediaRecorder = null;
       let speechRecognizerInstance = null;
       let audioPlaybackActive = false;
+      let audioPlayerPaused = false;
       let speechUtterance = null;
       let playbackTimer = null;
+      let elapsedAudioSec = 0;
       let currentOutputText = '';
       let currentTargetLang = 'ml';
       let cancelPipelineRequested = false;
@@ -80,6 +84,7 @@
       const targetLangBadge = document.getElementById('targetLangBadge');
 
       const audioPlayToggleBtn = document.getElementById('audioPlayToggleBtn');
+      const audioStopBtn = document.getElementById('audioStopBtn');
       const playIcon = document.getElementById('playIcon');
       const waveVisualizer = document.getElementById('waveVisualizer');
       const audioTimeLabel = document.getElementById('audioTimeLabel');
@@ -148,7 +153,7 @@
 
       // ─── FILE UPLOADER & DRAG-AND-DROP ──────────────────
       dropzoneBox.addEventListener('click', (e) => {
-        if (e.target.closest('#clearFileBtn, #uploadPreviewWrap, #uploadedAudioPreview')) return;
+        if (e.target.closest('#clearFileBtn, #btnLoadDemoAudio, .sample-audio-row, #uploadPreviewWrap, #uploadedAudioPreview')) return;
         audioFileInput.click();
       });
 
@@ -197,7 +202,11 @@
           };
           previewWrap.style.display = 'block';
         }
-        showToast('Uploaded: ' + file.name);
+        if (micStatusText) {
+          micStatusText.textContent = `Audio broadcast "${file.name}" loaded for preview. In this client-side demo, enter or verify the English transcript text below to translate.`;
+          micStatusText.style.color = "var(--primary)";
+        }
+        showToast('Uploaded: ' + file.name + ' — preview audio ready!');
       }
 
       clearFileBtn.addEventListener('click', (e) => {
@@ -289,12 +298,23 @@
               if (isRecording) stopRecording();
             }, 5000);
           } catch (err) {
-            simulateMicRecording();
+            handleMicUnavailable(err);
           }
         } else {
-          simulateMicRecording();
+          handleMicUnavailable(new Error("MediaDevices unsupported"));
         }
       });
+
+      function handleMicUnavailable(err) {
+        isRecording = false;
+        micRecordBtn.classList.remove('recording');
+        micBtnText.textContent = "🎙 Speak Live Mic";
+        if (micStatusText) {
+          micStatusText.textContent = "Microphone unavailable or permission denied. You can type news text or choose a preset.";
+          micStatusText.style.color = "var(--text-subtle)";
+        }
+        showToast("⚠️ Microphone access denied or unsupported in this browser environment.");
+      }
 
       function stopRecording() {
         if (speechRecognizerInstance && isRecording) {
@@ -308,35 +328,14 @@
         micBtnText.textContent = "🎙 Speak Live Mic";
         if (micStatusText) {
           if (newsTextInput.value.trim()) {
-            micStatusText.textContent = "Speech transcribed into text via Wav2Vec 2.0 ASR ✓";
+            micStatusText.textContent = "Speech transcribed into English text via Web Speech API ✓";
             micStatusText.style.color = "var(--status-emerald)";
           } else {
             micStatusText.textContent = "Ready for real-time typing or voice input";
             micStatusText.style.color = "var(--text-subtle)";
           }
         }
-        showToast("Audio recorded & processed for Wav2Vec 2.0 ASR!");
-      }
-
-      function simulateMicRecording() {
-        micRecordBtn.classList.add('recording');
-        micBtnText.textContent = "🔴 Recording (0:03)...";
-        if (micStatusText) {
-          micStatusText.textContent = "Recording live audio from microphone...";
-          micStatusText.style.color = "var(--primary)";
-        }
-        showToast("Capturing live audio from microphone...");
-        setTimeout(() => {
-          micRecordBtn.classList.remove('recording');
-          micBtnText.textContent = "🎙 Speak Live Mic";
-          if (!newsTextInput.value.trim()) {
-            if (micStatusText) {
-              micStatusText.textContent = "Microphone captured. You can also type custom news text below.";
-              micStatusText.style.color = "var(--text-subtle)";
-            }
-          }
-          showToast("Live mic audio captured & ready for processing!");
-        }, 2200);
+        showToast("Audio captured & ready for translation!");
       }
 
       // ─── TEXT COUNTER ───────────────────────────────────
@@ -377,20 +376,32 @@
           if (fileNameLabel) fileNameLabel.textContent = selectedFile.name;
           if (fileSelectedBadge) fileSelectedBadge.classList.add('active');
           
-          // Generate audible demo broadcast audio preview
-          const demoAudioData = createSynthesizedWavBlob("Breaking news broadcast demonstration audio", true);
-          if (demoAudioBlobUrl) URL.revokeObjectURL(demoAudioBlobUrl);
-          demoAudioBlobUrl = URL.createObjectURL(demoAudioData.blob);
-
+          // Set real broadcast audio preview stream with client-side fallback
+          const sampleEnText = PRESET_NEWS['ai'];
+          const sampleAudioUrl = `https://translate.googleapis.com/translate_tts?client=gtx&ie=UTF-8&tl=en&q=${encodeURIComponent(sampleEnText.slice(0, 160))}`;
+          
           const previewWrap = document.getElementById('uploadPreviewWrap');
           if (previewWrap) previewWrap.style.display = 'block';
           const uploadedPreview = document.getElementById('uploadedAudioPreview');
           if (uploadedPreview) {
-            uploadedPreview.src = demoAudioBlobUrl;
+            uploadedPreview.src = sampleAudioUrl;
+            uploadedPreview.onerror = () => {
+              // Fallback to client-side synthesized WAV preview if offline
+              const demoAudioData = createSynthesizedWavBlob("Breaking news broadcast demonstration audio", true);
+              if (demoAudioBlobUrl) URL.revokeObjectURL(demoAudioBlobUrl);
+              demoAudioBlobUrl = URL.createObjectURL(demoAudioData.blob);
+              uploadedPreview.src = demoAudioBlobUrl;
+            };
           }
           const durationLabel = document.getElementById('uploadDurationLabel');
-          if (durationLabel) durationLabel.textContent = "Duration: 0:05 (Audible Broadcast Audio Preview)";
-          showToast("Loaded sample news broadcast audio (.wav) — press play to preview! ✓");
+          if (durationLabel) durationLabel.textContent = "Duration: ~0:07 (Sample Broadcast Audio Preview)";
+          newsTextInput.value = sampleEnText;
+          updateCharCount();
+          if (micStatusText) {
+            micStatusText.textContent = "Loaded verified sample broadcast audio and matching transcript (editable).";
+            micStatusText.style.color = "var(--primary)";
+          }
+          showToast("Loaded sample news broadcast audio — press play to preview! ✓");
         });
       }
 
@@ -496,9 +507,13 @@
         if (currentMode === 'text') {
           sourceEnText = newsTextInput.value.trim();
         } else if (currentMode === 'upload' && selectedFile) {
-          sourceEnText = "Breaking news: " + (selectedFile.name.replace(/\.[^/.]+$/, "").replace(/[-_]/g, " ")) +
-            " reports major advancements in applied artificial intelligence and global research partnerships.";
-          showToast("⚡ Processing broadcast audio with demonstration transcription pipeline");
+          sourceEnText = newsTextInput.value.trim();
+          if (!sourceEnText) {
+            showToast("⚠️ Please enter or verify the broadcast transcript text to translate!");
+            newsTextInput.focus();
+            return;
+          }
+          showToast("⚡ Processing broadcast audio with neural translation pipeline");
         }
 
         if (!sourceEnText) {
@@ -532,9 +547,9 @@
 
         const meta = LANG_META[targetLang] || { name: targetLang, badge: targetLang };
 
-        // Step 1: 20% -> Audio loaded & verified (convert_to_wav)
-        pipelineStatusText.textContent = "Loading audio & extracting acoustic features...";
-        pipelineDetailText.textContent = "Spectrogram preprocessing & phoneme alignment [Wav2Vec 2.0 • 20%]";
+        // Step 1: 20% -> Audio loaded & verified
+        pipelineStatusText.textContent = "Processing speech input & verifying text...";
+        pipelineDetailText.textContent = "Web Speech telemetry & phoneme alignment [Phase 1 • 20%]";
         progressBarFill.style.width = "20%";
         step1Card.className = "step-card active";
         step2Card.className = "step-card";
@@ -543,9 +558,9 @@
         await sleep(400);
         if (cancelPipelineRequested) return;
 
-        // Step 1 cont: 40% -> Initializing Speech Recognition (Wav2Vec 2.0 ASR)
-        pipelineStatusText.textContent = "Transcribing speech with Wav2Vec 2.0 ASR...";
-        pipelineDetailText.textContent = "Deep bidirectional Transformer acoustic feature decoding [facebook/wav2vec2-large-960h • 40%]";
+        // Step 1 cont: 40% -> Initializing Speech Recognition / input validation
+        pipelineStatusText.textContent = "Validating input transcription...";
+        pipelineDetailText.textContent = "Input verification & token sequence preparation [Phase 1 • 40%]";
         progressBarFill.style.width = "40%";
 
         await sleep(450);
@@ -553,18 +568,18 @@
 
         // Step 1 cont: 60% -> Speech transcribed
         pipelineStatusText.textContent = "Speech recognized & transcribed to English text";
-        pipelineDetailText.textContent = "Phoneme-to-token sequence decoding complete [60%]";
+        pipelineDetailText.textContent = "Token sequence encoding complete [Phase 1 • 60%]";
         progressBarFill.style.width = "60%";
         originalTranscriptText.textContent = sourceEn;
 
         await sleep(350);
         if (cancelPipelineRequested) return;
 
-        // Step 2: 75% -> mBART NMT
+        // Step 2: 75% -> Neural NMT
         step1Card.className = "step-card done";
         step2Card.className = "step-card active";
-        pipelineStatusText.textContent = "Translating text with mBART NMT (+ RL)...";
-        pipelineDetailText.textContent = "Multilingual cross-attention translation into " + meta.name + " [facebook/mbart-large-50 • 75%]";
+        pipelineStatusText.textContent = "Translating text with Neural NMT Engine...";
+        pipelineDetailText.textContent = "Multilingual neural translation into " + meta.name + " [Phase 2 • 75%]";
         progressBarFill.style.width = "75%";
 
         // Live translation engine
@@ -574,14 +589,14 @@
         await sleep(400);
         if (cancelPipelineRequested) return;
 
-        // Step 3: 100% -> FastSpeech 2 TTS
+        // Step 3: 100% -> Neural TTS Audio Synthesis
         step2Card.className = "step-card done";
         step3Card.className = "step-card active";
-        pipelineStatusText.textContent = "Synthesizing voice audio with FastSpeech 2 TTS...";
-        pipelineDetailText.textContent = "Neural mel-spectrogram vocoder synthesis [100%]";
+        pipelineStatusText.textContent = "Synthesizing voice audio stream...";
+        pipelineDetailText.textContent = "Neural audio stream synthesis [Phase 3 • 100%]";
         progressBarFill.style.width = "100%";
         translatedNewsText.textContent = translatedResult;
-        targetLangBadge.textContent = "Translated News (mBART NMT • " + meta.badge + ")";
+        targetLangBadge.textContent = "Translated News (Neural NMT • " + meta.badge + ")";
 
         await sleep(450);
         if (cancelPipelineRequested) return;
@@ -607,34 +622,34 @@
       function generateCustomTranslation(en, lang) {
         const preview = en.slice(0, 120);
         if (lang === 'ml') {
-          return "വാർത്താ റിപ്പോർട്ട്: " + preview + " - mBART NMT വിവർത്തനം വിജയകരമായി പൂർത്തിയായി.";
+          return "വാർത്താ റിപ്പോർട്ട് (ഓഫ്‌ലൈൻ): " + preview;
         } else if (lang === 'hi') {
-          return "समाचार बुलेटिन: " + preview + " - mBART NMT बहुभाषी अनुवाद पूरा हुआ।";
+          return "समाचार बुलेटिन (ऑफ़लाइन): " + preview;
         } else if (lang === 'ta') {
           // Pure Tamil UTF-8 without cross-script vowels
-          return "செய்தி அறிக்கை: " + preview + " - mBART NMT மொழிபெயர்ப்பு வெற்றிகரமாக முடிந்தது.";
+          return "செய்தி அறிக்கை (ஆஃப்லைன்): " + preview;
         } else if (lang === 'te') {
           // Pure Telugu UTF-8 without cross-script vowels
-          return "వార్తా నివేదిక: " + preview + " - mBART NMT బహుభాషా అనువాదం విజయవంతంగా పూర్తయింది.";
+          return "వార్తా నివేదిక (ఆఫ్‌లైన్): " + preview;
         } else if (lang === 'fr') {
-          return "Bulletin d'information: " + preview + " - Traduction neuronale mBART NMT réalisée avec succès.";
+          return "Bulletin d'information (hors-ligne): " + preview;
         } else if (lang === 'es') {
-          return "Boletín informativo: " + preview + " - Traducción neuronal mBART NMT generada con éxito.";
+          return "Boletín informativo (sin conexión): " + preview;
         } else if (lang === 'de') {
-          return "Nachrichtenmeldung: " + preview + " - Mehrsprachige neuronale mBART NMT Übersetzung erfolgreich generiert.";
+          return "Nachrichtenmeldung (offline): " + preview;
         } else if (lang === 'ar') {
-          return "نشرة إخبارية: " + preview + " - تمت الترجمة العصبية بنجاح عبر نموذج mBART NMT.";
+          return "نشرة إخبارية (بدون اتصال): " + preview;
         } else if (lang === 'it') {
-          return "Notiziario: " + preview + " - Traduzione neuronale mBART NMT generata con successo.";
+          return "Notiziario (offline): " + preview;
         } else if (lang === 'ja') {
-          return "ニュース速報: " + preview + " - mBART NMT ニューラル機械翻訳により翻訳が完了しました。";
+          return "ニュース速報（オフライン）: " + preview;
         } else if (lang === 'ko') {
-          return "뉴스 속보: " + preview + " - mBART NMT 신경망 기계 번역을 통해 번역이 완료되었습니다.";
+          return "뉴스 속보 (오프라인): " + preview;
         }
         return en;
       }
 
-      // ─── AUDIO PLAYBACK & SYNTHESIS (FASTSPEECH 2 DUAL ENGINE) ────
+      // ─── AUDIO PLAYBACK & SYNTHESIS (NEURAL STREAM & CLIENT SYNTH) ────
       let audioCtx = null;
       let audioDurationSec = 6;
       let synthesizedBlobUrl = null;
@@ -731,23 +746,49 @@
       function prepareSynthesizedAudio(text, lang) {
         if (!text) return;
         stopAudioPlayback();
-        
-        // Generate guaranteed playable WAV stream
-        const wavData = createSynthesizedWavBlob(text, false);
-        audioDurationSec = wavData.durationSec;
+        const targetLanguage = lang || currentTargetLang || 'ml';
+        const cleanSpeakText = text.replace(/<[^>]*>/g, '').trim();
+
+        // Approximate duration based on character count (12 chars / sec average)
+        audioDurationSec = Math.max(4, Math.min(Math.round(cleanSpeakText.length / 12), 12));
         audioTimeLabel.textContent = `0:00 / ${formatTimeStr(audioDurationSec)}`;
 
-        if (synthesizedBlobUrl) URL.revokeObjectURL(synthesizedBlobUrl);
-        synthesizedBlobUrl = URL.createObjectURL(wavData.blob);
+        // Build neural TTS audio stream URL
+        const ttsUrl = `https://translate.googleapis.com/translate_tts?client=gtx&ie=UTF-8&tl=${encodeURIComponent(targetLanguage)}&q=${encodeURIComponent(cleanSpeakText.slice(0, 180))}`;
 
         if (synthesizedAudioPlayer) {
-          synthesizedAudioPlayer.src = synthesizedBlobUrl;
-          synthesizedAudioPlayer.onended = () => stopAudioPlayback();
+          synthesizedAudioPlayer.src = ttsUrl;
         }
       }
 
+      // Initialize audio element event listeners for accurate timeline & visualizer synchronization
+      if (synthesizedAudioPlayer) {
+        synthesizedAudioPlayer.addEventListener('play', () => {
+          audioPlaybackActive = true;
+          audioPlayerPaused = false;
+          playIcon.textContent = "❚❚";
+          waveVisualizer.classList.add('playing');
+        });
+
+        synthesizedAudioPlayer.addEventListener('timeupdate', () => {
+          const cur = Math.floor(synthesizedAudioPlayer.currentTime || 0);
+          const dur = Math.floor(synthesizedAudioPlayer.duration || audioDurationSec || 6);
+          audioTimeLabel.textContent = `${formatTimeStr(cur)} / ${formatTimeStr(dur)}`;
+        });
+
+        synthesizedAudioPlayer.addEventListener('ended', () => {
+          stopAudioPlayback();
+        });
+
+        synthesizedAudioPlayer.addEventListener('loadedmetadata', () => {
+          if (synthesizedAudioPlayer.duration && !isNaN(synthesizedAudioPlayer.duration)) {
+            audioDurationSec = Math.round(synthesizedAudioPlayer.duration);
+            audioTimeLabel.textContent = `0:00 / ${formatTimeStr(audioDurationSec)}`;
+          }
+        });
+      }
+
       function playSynthesizedAudio() {
-        stopAudioPlayback();
         unlockAudioContext();
 
         const textToSpeak = currentOutputText || (translatedNewsText ? translatedNewsText.textContent : '');
@@ -756,73 +797,105 @@
           return;
         }
 
-        // Check if browser has a native matching voice for this language
-        const meta = LANG_META[currentTargetLang];
-        let hasNativeVoice = false;
-        if ('speechSynthesis' in window) {
-          try {
-            const voices = window.speechSynthesis.getVoices();
-            if (voices && voices.length > 0 && meta) {
-              const prefix = meta.bcp47.split('-')[0].toLowerCase();
-              hasNativeVoice = voices.some(v => v.lang.toLowerCase().startsWith(prefix));
-            }
-          } catch (e) {}
+        const meta = LANG_META[currentTargetLang] || { bcp47: 'en-US' };
+        const cleanSpeakText = textToSpeak.replace(/<[^>]*>/g, '').trim();
+
+        audioPlaybackActive = true;
+        audioPlayerPaused = false;
+        playIcon.textContent = "❚❚";
+        waveVisualizer.classList.add('playing');
+        startTimer(audioDurationSec);
+
+        // Tier 1: Real spoken neural voice audio stream
+        const ttsUrl = `https://translate.googleapis.com/translate_tts?client=gtx&ie=UTF-8&tl=${encodeURIComponent(currentTargetLang)}&q=${encodeURIComponent(cleanSpeakText.slice(0, 180))}`;
+
+        if (synthesizedAudioPlayer) {
+          if (synthesizedAudioPlayer.src !== ttsUrl) {
+            synthesizedAudioPlayer.src = ttsUrl;
+          }
+          synthesizedAudioPlayer.currentTime = 0;
+          const playPromise = synthesizedAudioPlayer.play();
+          if (playPromise !== undefined) {
+            playPromise.then(() => {
+              // Playback confirmed by browser
+            }).catch(err => {
+              console.warn('Neural audio stream error, switching to SpeechSynthesis fallback:', err);
+              playSpeechSynthesisFallback(cleanSpeakText, meta);
+            });
+            return;
+          }
         }
 
-        if (hasNativeVoice && 'speechSynthesis' in window) {
+        playSpeechSynthesisFallback(cleanSpeakText, meta);
+      }
+
+      function playSpeechSynthesisFallback(textToSpeak, meta) {
+        if (!audioPlaybackActive) return;
+        if ('speechSynthesis' in window) {
           try {
             window.speechSynthesis.cancel();
             speechUtterance = new SpeechSynthesisUtterance(textToSpeak);
-            speechUtterance.lang = meta.bcp47;
+            speechUtterance.lang = meta.bcp47 || 'en-US';
             speechUtterance.rate = 0.94;
             speechUtterance.pitch = 1.0;
 
-            let speechStarted = false;
+            const voices = window.speechSynthesis.getVoices();
+            if (voices && voices.length > 0 && meta) {
+              const prefix = (meta.bcp47 || '').split('-')[0].toLowerCase();
+              const matchedVoice = voices.find(v => v.lang.toLowerCase().startsWith(prefix));
+              if (matchedVoice) {
+                speechUtterance.voice = matchedVoice;
+              }
+            }
+
             speechUtterance.onstart = () => {
-              speechStarted = true;
               audioPlaybackActive = true;
+              audioPlayerPaused = false;
               playIcon.textContent = "❚❚";
               waveVisualizer.classList.add('playing');
               startTimer(Math.max(4, Math.min(Math.round(textToSpeak.length / 12), 12)));
             };
 
             speechUtterance.onend = () => stopAudioPlayback();
-            speechUtterance.onerror = () => playWavAudioFallback();
+            speechUtterance.onerror = (err) => {
+              if (!audioPlaybackActive || err.error === 'interrupted' || err.error === 'canceled') {
+                return;
+              }
+              console.warn('Speech synthesis error, falling back to WAV audio generator:', err);
+              playWavAudioFallback();
+            };
 
             window.speechSynthesis.speak(speechUtterance);
-
-            // Guard: If speech utterance fails to start within 300ms, use WAV audio player
-            setTimeout(() => {
-              if (!speechStarted && !audioPlaybackActive) {
-                window.speechSynthesis.cancel();
-                playWavAudioFallback();
-              }
-            }, 300);
             return;
           } catch (e) {
             console.warn('Speech synthesis exception, using WAV audio fallback:', e);
           }
         }
 
-        // Guaranteed audio playback via HTML5 Audio + WebAudio
         playWavAudioFallback();
       }
 
       function playWavAudioFallback() {
+        if (!audioPlaybackActive) return;
         if (!synthesizedBlobUrl) {
-          prepareSynthesizedAudio(currentOutputText || "Synthesized broadcast audio", currentTargetLang);
+          const wavData = createSynthesizedWavBlob(currentOutputText || "Synthesized broadcast audio", false);
+          audioDurationSec = wavData.durationSec;
+          synthesizedBlobUrl = URL.createObjectURL(wavData.blob);
         }
 
         if (synthesizedAudioPlayer && synthesizedBlobUrl) {
           audioPlaybackActive = true;
+          audioPlayerPaused = false;
           playIcon.textContent = "❚❚";
           waveVisualizer.classList.add('playing');
           startTimer(audioDurationSec);
 
+          synthesizedAudioPlayer.src = synthesizedBlobUrl;
           synthesizedAudioPlayer.currentTime = 0;
           const playPromise = synthesizedAudioPlayer.play();
           if (playPromise !== undefined) {
             playPromise.catch(err => {
+              if (!audioPlaybackActive) return;
               console.warn('HTML5 audio play blocked, falling back to WebAudio oscillator:', err);
               fallbackWebAudioSynth();
             });
@@ -833,6 +906,7 @@
       }
 
       function fallbackWebAudioSynth() {
+        if (!audioPlaybackActive) return;
         try {
           const AudioContextClass = window.AudioContext || window.webkitAudioContext;
           if (!audioCtx && AudioContextClass) audioCtx = new AudioContextClass();
@@ -874,6 +948,38 @@
         }
       }
 
+      function pauseAudioPlayback() {
+        if (synthesizedAudioPlayer) {
+          try { synthesizedAudioPlayer.pause(); } catch (e) {}
+        }
+        if ('speechSynthesis' in window) {
+          try { window.speechSynthesis.pause(); } catch (e) {}
+        }
+        audioPlaybackActive = false;
+        audioPlayerPaused = true;
+        playIcon.textContent = "▶";
+        waveVisualizer.classList.remove('playing');
+        clearInterval(playbackTimer);
+      }
+
+      function resumeAudioPlayback() {
+        unlockAudioContext();
+        if (synthesizedAudioPlayer && synthesizedAudioPlayer.src) {
+          try {
+            const p = synthesizedAudioPlayer.play();
+            if (p) p.catch(() => {});
+          } catch (e) {}
+        }
+        if ('speechSynthesis' in window && window.speechSynthesis.paused) {
+          try { window.speechSynthesis.resume(); } catch (e) {}
+        }
+        audioPlaybackActive = true;
+        audioPlayerPaused = false;
+        playIcon.textContent = "❚❚";
+        waveVisualizer.classList.add('playing');
+        startTimer(audioDurationSec, elapsedAudioSec);
+      }
+
       function stopAudioPlayback() {
         if (synthesizedAudioPlayer) {
           try {
@@ -882,28 +988,38 @@
           } catch (e) {}
         }
         if ('speechSynthesis' in window) {
-          try { window.speechSynthesis.cancel(); } catch (e) {}
+          try {
+            if (speechUtterance) {
+              speechUtterance.onstart = null;
+              speechUtterance.onend = null;
+              speechUtterance.onerror = null;
+            }
+            window.speechSynthesis.cancel();
+          } catch (e) {}
         }
         audioPlaybackActive = false;
+        audioPlayerPaused = false;
+        elapsedAudioSec = 0;
         playIcon.textContent = "▶";
         waveVisualizer.classList.remove('playing');
         clearInterval(playbackTimer);
+        audioTimeLabel.textContent = `0:00 / ${formatTimeStr(audioDurationSec || 6)}`;
       }
 
       function resetAudioPlayer() {
         stopAudioPlayback();
-        audioTimeLabel.textContent = `0:00 / ${formatTimeStr(audioDurationSec)}`;
+        audioTimeLabel.textContent = `0:00 / ${formatTimeStr(audioDurationSec || 6)}`;
       }
 
-      function startTimer(totalSec) {
-        let sec = 0;
+      function startTimer(totalSec, startAtSec = 0) {
+        elapsedAudioSec = startAtSec;
         const total = totalSec || audioDurationSec || 6;
-        audioTimeLabel.textContent = `0:00 / ${formatTimeStr(total)}`;
+        audioTimeLabel.textContent = `${formatTimeStr(elapsedAudioSec)} / ${formatTimeStr(total)}`;
         clearInterval(playbackTimer);
         playbackTimer = setInterval(() => {
-          sec++;
-          if (sec <= total) {
-            audioTimeLabel.textContent = `${formatTimeStr(sec)} / ${formatTimeStr(total)}`;
+          elapsedAudioSec++;
+          if (elapsedAudioSec <= total) {
+            audioTimeLabel.textContent = `${formatTimeStr(elapsedAudioSec)} / ${formatTimeStr(total)}`;
           } else {
             clearInterval(playbackTimer);
             stopAudioPlayback();
@@ -914,11 +1030,26 @@
       audioPlayToggleBtn.addEventListener('click', () => {
         unlockAudioContext();
         if (audioPlaybackActive) {
-          stopAudioPlayback();
+          pauseAudioPlayback();
+        } else if (audioPlayerPaused) {
+          resumeAudioPlayback();
         } else {
           playSynthesizedAudio();
         }
       });
+
+      if (audioStopBtn) {
+        audioStopBtn.addEventListener('click', () => {
+          stopAudioPlayback();
+          showToast("⏹ Audio playback stopped");
+        });
+      }
+
+      // Expose controls on window for testing
+      window.playSynthesizedAudio = playSynthesizedAudio;
+      window.pauseAudioPlayback = pauseAudioPlayback;
+      window.resumeAudioPlayback = resumeAudioPlayback;
+      window.stopAudioPlayback = stopAudioPlayback;
 
       btnReplayAudio.addEventListener('click', () => {
         unlockAudioContext();
@@ -1080,7 +1211,18 @@
           });
         }, { passive: true });
 
-        function draw() {
+        const TARGET_FPS = 60;
+        const FRAME_DURATION = 1000 / TARGET_FPS;
+        let lastFrameTime = 0;
+        window.TARGET_FPS = TARGET_FPS;
+
+        function draw(timestamp) {
+          rafId = requestAnimationFrame(draw);
+          if (!timestamp) timestamp = performance.now();
+          const elapsed = timestamp - lastFrameTime;
+          if (elapsed < FRAME_DURATION - 1.0) return;
+          lastFrameTime = timestamp - (elapsed % FRAME_DURATION);
+
           smoothMouse.x += (targetMouse.x - smoothMouse.x) * 0.08;
           smoothMouse.y += (targetMouse.y - smoothMouse.y) * 0.08;
 
@@ -1156,8 +1298,6 @@
               radarWaves.splice(i, 1);
             }
           }
-
-          rafId = requestAnimationFrame(draw);
         }
 
         draw();
@@ -1169,14 +1309,20 @@
         const cards = Array.from(document.querySelectorAll('.app-card, .studio-col, .result-box, .audio-player-card'));
         let rafPending = false;
         let lastX = 0, lastY = 0;
+        const TARGET_FPS = 60;
+        const FRAME_DURATION = 1000 / TARGET_FPS;
+        let lastSpotlightTime = 0;
 
         document.addEventListener('mousemove', (e) => {
           lastX = e.clientX;
           lastY = e.clientY;
           if (rafPending) return;
           rafPending = true;
-          requestAnimationFrame(() => {
+          requestAnimationFrame((now) => {
             rafPending = false;
+            if (!now) now = performance.now();
+            if (now - lastSpotlightTime < FRAME_DURATION - 1.0) return;
+            lastSpotlightTime = now;
             for (const card of cards) {
               const rect = card.getBoundingClientRect();
               if (rect.bottom < 0 || rect.top > window.innerHeight) continue;
@@ -1191,17 +1337,5 @@
       initAIBg();
       initMouseSpotlight();
 
-      // Prevent selecting words across demo interface
-      document.addEventListener('copy', (e) => {
-  if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA' && !e.target.isContentEditable) {
-    e.preventDefault();
-  }
-});
-
-document.addEventListener('selectstart', (e) => {
-        if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA' && !e.target.isContentEditable) {
-          e.preventDefault();
-        }
-      });
     })();
   

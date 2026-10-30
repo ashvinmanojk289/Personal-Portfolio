@@ -107,7 +107,51 @@
   background: rgba(249, 115, 22, 0.65);
 }
 
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(249, 115, 22, 0.35) #08090D;
+}
+
+/* ─── INTERACTIVE AMBIENT CANVAS & ORBS (PORTFOLIO INTEGRATED) ── */
+#ai-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.ambient-glow {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(90px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ambient-glow-1 {
+  top: 6%;
+  left: 10%;
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle, rgba(249, 115, 22, 0.14) 0%, transparent 70%);
+}
+
+.ambient-glow-2 {
+  bottom: 10%;
+  right: 8%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(249, 115, 22, 0.09) 0%, transparent 70%);
+}
+
 /* ─── BASE LAYOUT & 24PX MICRO-GRID CANVAS ───────────────── */
+html {
+  overflow-x: hidden;
+}
+
 body {
   font-family: var(--font-body);
   min-height: 100vh;
@@ -123,10 +167,28 @@ body {
   position: relative;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+@media (min-width: 861px) {
+  html,
+  body {
+    height: 100vh;
+    max-height: 100vh;
+    overflow: hidden;
+  }
 }
 
 input,
 textarea,
+.llm-content-body,
+.message-user-card,
+.chunk-sidebar-text,
+.raw-text-drawer,
 [contenteditable="true"] {
   -webkit-user-select: text;
   -moz-user-select: text;
@@ -308,12 +370,20 @@ textarea,
   width: 100%;
   max-width: 1480px;
   margin: 0 auto;
-  padding: 24px 28px 40px;
+  padding: 14px 28px 14px;
   flex: 1;
   display: grid;
   grid-template-columns: 430px 1fr;
-  gap: 28px;
-  align-items: start;
+  gap: 24px;
+  align-items: stretch;
+}
+
+@media (min-width: 861px) {
+  .studio-container {
+    height: calc(100vh - 64px);
+    max-height: calc(100vh - 64px);
+    overflow: hidden;
+  }
 }
 
 /* ─── LEFT PANEL: KNOWLEDGE HUB & CHUNKS (FROSTED GLASS) ─── */
@@ -323,16 +393,22 @@ textarea,
   -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid var(--border-panel);
   border-radius: 20px;
-  padding: 24px 22px;
+  padding: 22px 20px;
   box-shadow: var(--shadow-studio);
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  position: sticky;
-  top: 76px;
-  max-height: calc(100vh - 96px);
+  gap: 18px;
+  position: relative;
   overflow-y: auto;
+  overflow-x: hidden;
   transition: border-color var(--t-spring), box-shadow var(--t-spring), background var(--t-spring);
+}
+
+@media (min-width: 861px) {
+  .studio-sidebar {
+    height: 100%;
+    max-height: 100%;
+  }
 }
 
 .studio-sidebar:hover {
@@ -828,6 +904,37 @@ textarea,
   border-radius: var(--radius-sm);
 }
 
+/* Dynamic Mouse Spotlight & Specular Glass Reflection (Portfolio Integrated) */
+.studio-sidebar::before,
+.studio-workspace::before,
+.ingested-doc-card::before,
+.message-llm-card::before,
+.dropzone-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(420px circle at var(--mouse-x, -999px) var(--mouse-y, -999px), rgba(249, 115, 22, 0.09), transparent 70%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 0;
+}
+
+.studio-sidebar:hover::before,
+.studio-workspace:hover::before,
+.ingested-doc-card:hover::before,
+.message-llm-card:hover::before,
+.dropzone-box:hover::before {
+  opacity: 1;
+}
+
+.studio-sidebar > *,
+.studio-workspace > * {
+  position: relative;
+  z-index: 1;
+}
+
 /* ─── RIGHT PANEL: AI QUERY WORKSPACE (FROSTED GLASS) ────── */
 .studio-workspace {
   background: var(--bg-panel);
@@ -835,12 +942,20 @@ textarea,
   -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid var(--border-panel);
   border-radius: 20px;
-  padding: 26px 26px 22px;
+  padding: 22px 24px 18px;
   box-shadow: var(--shadow-studio);
   display: flex;
   flex-direction: column;
-  min-height: calc(100vh - 100px);
+  position: relative;
+  overflow: hidden;
   transition: border-color var(--t-spring), box-shadow var(--t-spring), background var(--t-spring);
+}
+
+@media (min-width: 861px) {
+  .studio-workspace {
+    height: 100%;
+    max-height: 100%;
+  }
 }
 
 .studio-workspace:hover {
@@ -1254,6 +1369,7 @@ textarea,
 .score-pill {
   display: inline-flex;
   align-items: center;
+  gap: 5px;
   background: rgba(0, 0, 0, 0.35);
   border: 1px solid rgba(16, 185, 129, 0.4);
   color: var(--status-emerald);
@@ -1639,7 +1755,14 @@ textarea,
   .studio-workspace {
     padding: 18px 16px;
     border-radius: var(--radius-md);
-    min-height: calc(100vh - 135px);
+    min-height: auto;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .toast-msg {
+    bottom: 84px;
   }
 
   .nav-pipeline-chips {
