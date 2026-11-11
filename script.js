@@ -3,6 +3,7 @@
 window.TARGET_FPS = 60;
 
 document.addEventListener('DOMContentLoaded', () => {
+    initPortfolioIntro();
     initLoadingSpinner();
     initLenis();
     initMouseSpotlight();
@@ -2202,3 +2203,139 @@ window.addEventListener('load', () => {
     if (typeof updateStackActivePill === 'function') updateStackActivePill();
     if (typeof updateProjectActivePill === 'function') updateProjectActivePill();
 });
+
+/* ─────────────────────────────────────────
+   MULTI-AGENT PORTFOLIO INTRO
+───────────────────────────────────────── */
+function initPortfolioIntro() {
+    if (sessionStorage.getItem('introPlayed')) return;
+    sessionStorage.setItem('introPlayed', '1');
+
+    const AGENTS = [
+        { id: 'AGENT_01', role: 'UI_RENDERER',    pos: 'tl', t1: 'Booting neural canvas...',   t2: '\u2713 Hero interface ready'  },
+        { id: 'AGENT_02', role: 'CONTENT_PARSER',  pos: 'tr', t1: 'Parsing project matrix...',  t2: '\u2713 28 projects loaded'    },
+        { id: 'AGENT_03', role: 'DATA_ENGINE',     pos: 'bl', t1: 'Compiling timeline data...', t2: '\u2713 Experience synced'     },
+        { id: 'AGENT_04', role: 'DEPLOY_AGENT',    pos: 'br', t1: 'Deploying to production...', t2: '\u2713 System online'         }
+    ];
+    const STATUSES = [
+        'INITIALIZING...', 'LOADING MODULES...', 'COMPILING ASSETS...', 'DEPLOYING...', 'SYSTEM ONLINE \u2713'
+    ];
+
+    /* Build overlay DOM */
+    const intro = document.createElement('div');
+    intro.id = 'portfolioIntro';
+    intro.className = 'portfolio-intro';
+    intro.setAttribute('aria-hidden', 'true');
+    intro.innerHTML =
+        '<div class="intro-grid"></div>' +
+        '<div class="intro-center">' +
+          '<div style="position:relative;display:flex;align-items:center;justify-content:center;">' +
+            '<div class="intro-scan-ring"></div>' +
+            '<div class="intro-scan-ring"></div>' +
+            '<div class="intro-scan-ring"></div>' +
+            '<div class="intro-center-logo" id="introCenterLogo">' +
+              '<span class="intro-logo-am">AM</span><span class="intro-logo-dot">.</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="intro-status-text" id="introStatus">INITIALIZING...</div>' +
+        '</div>' +
+        AGENTS.map(a =>
+          '<div class="intro-agent" data-pos="' + a.pos + '" id="ia_' + a.id + '">' +
+            '<div class="agent-hdr">' +
+              '<div class="agent-dot"></div>' +
+              '<span class="agent-id">' + a.id + '</span>' +
+              '<span class="agent-role">' + a.role + '</span>' +
+            '</div>' +
+            '<div class="agent-task" id="at_' + a.id + '"><span class="cur"></span></div>' +
+            '<div class="agent-prog-bar"><div class="agent-prog-fill" id="ap_' + a.id + '"></div></div>' +
+            '<div class="agent-done" id="ad_' + a.id + '">\u25CF TASK COMPLETE</div>' +
+          '</div>'
+        ).join('') +
+        '<button class="intro-skip" id="introSkip">SKIP \u2192</button>';
+
+    document.body.prepend(intro);
+    document.body.style.overflow = 'hidden';
+
+    let dismissed = false;
+    const dismiss = () => {
+        if (dismissed) return;
+        dismissed = true;
+        intro.classList.add('intro-dismiss');
+        document.body.style.overflow = '';
+        setTimeout(() => intro.classList.add('intro-hidden'), 850);
+    };
+    document.getElementById('introSkip').addEventListener('click', dismiss);
+
+    /* Helpers */
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+    function typeText(el, text, speed = 22) {
+        return new Promise(resolve => {
+            el.querySelectorAll('.cur').forEach(c => c.remove());
+            let i = 0;
+            const iv = setInterval(() => {
+                if (i < text.length) { el.textContent += text[i++]; }
+                else { clearInterval(iv); resolve(); }
+            }, speed);
+        });
+    }
+
+    function animProg(id, ms) {
+        return new Promise(resolve => {
+            const fill = document.getElementById('ap_' + id);
+            if (!fill) return resolve();
+            const steps = 50, step = ms / steps;
+            let p = 0;
+            const iv = setInterval(() => {
+                p = Math.min(100, p + 2);
+                fill.style.width = p + '%';
+                if (p >= 100) { clearInterval(iv); resolve(); }
+            }, step);
+        });
+    }
+
+    async function runAgent(a, delay) {
+        await sleep(delay);
+        const panel  = document.getElementById('ia_' + a.id);
+        const taskEl = document.getElementById('at_' + a.id);
+        const doneEl = document.getElementById('ad_' + a.id);
+        if (!panel) return;
+        panel.classList.add('agent-enter-' + a.pos);
+        await sleep(280);
+        taskEl.innerHTML = '<span class="cur"></span>';
+        await typeText(taskEl, a.t1, 22);
+        await Promise.all([animProg(a.id, 480), sleep(480)]);
+        taskEl.textContent = '';
+        taskEl.innerHTML = '<span class="cur"></span>';
+        await typeText(taskEl, a.t2, 18);
+        if (doneEl) doneEl.classList.add('show');
+    }
+
+    async function runIntro() {
+        const statusEl = document.getElementById('introStatus');
+        const agentPromises = AGENTS.map((a, i) => runAgent(a, i * 280));
+
+        for (let i = 0; i < STATUSES.length; i++) {
+            await sleep(i === 0 ? 300 : 480);
+            if (statusEl) statusEl.textContent = STATUSES[i];
+        }
+
+        await Promise.all(agentPromises);
+        await sleep(350);
+
+        AGENTS.forEach((a, i) => {
+            setTimeout(() => {
+                const p = document.getElementById('ia_' + a.id);
+                if (p) p.classList.add('agent-exit');
+            }, i * 70);
+        });
+
+        await sleep(450);
+        const cl = document.getElementById('introCenterLogo');
+        if (cl) cl.classList.add('logo-exit');
+        await sleep(300);
+        dismiss();
+    }
+
+    runIntro();
+}
