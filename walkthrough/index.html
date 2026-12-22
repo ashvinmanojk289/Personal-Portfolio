@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Architecture Walkthrough — Ashvin Manoj</title>
+  <meta name="description"
+    content="Professorial interactive architecture walkthroughs covering all 7 AI/ML, multimodal graph learning, NLP, medical AI, robotics, and data science projects by Ashvin Manoj.">
+  <meta name="author" content="Ashvin Manoj">
+  <meta property="og:title" content="Interactive Architecture Walkthrough — Ashvin Manoj">
+  <meta property="og:description"
+    content="Explore all 7 AI/ML, multimodal graph learning, NLP, medical AI, robotics, and data science architectures step by step.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ashvinmanojk.vercel.app/walkthrough/">
+  <meta property="og:image" content="https://ashvinmanojk.vercel.app/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Ashvin Manoj — Assistant Professor, AI/ML Researcher &amp; Educator">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Interactive Architecture Walkthrough — Ashvin Manoj">
+  <meta name="twitter:description"
+    content="Explore all 7 AI/ML, multimodal graph learning, NLP, medical AI, robotics, and data science architectures step by step.">
+  <meta name="twitter:image" content="https://ashvinmanojk.vercel.app/assets/og-image.jpg">
+  <link rel="canonical" href="https://ashvinmanojk.vercel.app/walkthrough/">
+  <meta name="theme-color" content="#fbfaf6" id="themeColorMeta">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/favicon.png">
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          var meta = document.getElementById('themeColorMeta');
+          if (meta) meta.setAttribute('content', '#161918');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="walkthrough.css">
+</head>
+
+<body>
+  <a href="#walkthroughMain" class="skip-link">Skip to walkthrough</a>
+
+  <!-- Sticky Scholars Top Bar -->
+  <header class="wt-header">
+    <div class="wt-header-inner">
+      <a href="../index.html#projects" class="wt-back-link">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="19" y1="12" x2="5" y2="12" />
+          <polyline points="12 19 5 12 12 5" />
+        </svg>
+        <span>Portfolio</span>
+      </a>
+
+      <div class="wt-switcher-wrap">
+        <label for="projectSwitcher" class="sr-only">Select project walkthrough</label>
+        <select id="projectSwitcher" class="wt-switcher" aria-label="Select project walkthrough"></select>
+      </div>
+
+      <div class="wt-header-actions">
+        <div id="wtContextLinks" class="wt-context-links"></div>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Switch to dark mode"
+          title="Toggle color theme">
+          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="walkthroughMain">
+    <!-- Compact Project Header Band -->
+    <section class="wt-hero-band">
+      <div class="container">
+        <div class="wt-hero-top">
+          <span class="wt-domain-kicker" id="projectDomain"></span>
+          <span class="wt-date-pill" id="projectDate"></span>
+        </div>
+        <h1 class="wt-title" id="projectTitle">Loading Walkthrough…</h1>
+        <p class="wt-thesis" id="projectThesis"></p>
+        <div class="wt-badges" id="projectBadges"></div>
+      </div>
+    </section>
+
+    <!-- 4-Stage Stepper Rail -->
+    <nav class="wt-stepper-band" aria-label="Architecture walkthrough stages">
+      <div class="container">
+        <ol class="wt-stepper" id="stepperRail"></ol>
+      </div>
+    </nav>
+
+    <!-- Balanced 2-Column Stage Workspace -->
+    <section class="wt-workspace-band">
+      <div class="container">
+        <div class="wt-workspace-grid">
+          <!-- Left Column: Guided Tutorial Card -->
+          <article class="wt-tutorial-card" id="wtTutorialCard" aria-live="polite">
+            <div class="wt-stage-skeleton" aria-hidden="true">
+              <span class="skel-bar skel-xs"></span>
+              <span class="skel-bar skel-title"></span>
+              <span class="skel-bar skel-lg"></span>
+              <span class="skel-bar skel-lg"></span>
+              <span class="skel-bar skel-md"></span>
+              <span class="skel-block"></span>
+            </div>
+            <div class="wt-stage-inner" id="wtTutorialInner">
+              <div class="wt-stage-kicker-row">
+                <span class="wt-stage-kicker" id="stageKicker">Stage 01 of 04</span>
+                <span class="wt-keyboard-hint">Use ← / → keys</span>
+              </div>
+              <h2 class="wt-stage-title" id="stageTitle"></h2>
+              <p class="wt-stage-desc" id="stageDesc"></p>
+
+              <div class="wt-spec-box">
+                <div class="wt-spec-heading">Under the Hood</div>
+                <dl class="wt-spec-table" id="stageSpecs"></dl>
+              </div>
+
+              <aside class="wt-rationale">
+                <span class="wt-rationale-label">Design Rationale</span>
+                <p id="stageRationale"></p>
+              </aside>
+
+              <div class="wt-tutorial-tags" id="projectTags"></div>
+            </div>
+          </article>
+
+          <!-- Right Column: Interactive Stage Lab -->
+          <section class="wt-lab-card" id="wtLabCard" aria-label="Interactive architecture lab">
+            <div class="wt-stage-skeleton" aria-hidden="true">
+              <span class="skel-bar skel-xs"></span>
+              <span class="skel-block skel-block-sm"></span>
+              <span class="skel-bar skel-md"></span>
+              <span class="skel-block"></span>
+            </div>
+            <div class="wt-stage-inner" id="wtLabInner">
+              <div class="wt-lab-header">
+                <span class="wt-lab-kicker">Interactive Stage Lab</span>
+                <span class="wt-lab-mode" id="labModeLabel">Interactive Conceptual Model</span>
+              </div>
+
+              <div class="wt-lab-body" id="labBody"></div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Bottom Step Controls Bar -->
+        <div class="wt-controls-bar">
+          <button type="button" class="btn btn-secondary" id="btnPrevStage">← Previous Stage</button>
+          <div class="wt-step-dots" id="stepDots" aria-label="Stage progress"></div>
+          <button type="button" class="btn btn-primary" id="btnNextStage">Next Stage →</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wt-footer">
+    <div class="container wt-footer-inner">
+      <span>Interactive Architecture Walkthrough · Ashvin Manoj</span>
+      <div class="wt-footer-links">
+        <a href="../index.html#projects">All Projects</a>
+        <a href="../index.html#publications">Publications</a>
+        <a href="../index.html#contact">Contact</a>
+        <a href="../privacy.html">Privacy</a>
+        <button type="button" class="liquid-heart-btn" id="liquidHeartBtn" aria-pressed="false"
+          aria-label="Appreciate this walkthrough" title="Appreciate this portfolio">
+          <svg class="liquid-heart-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <defs>
+              <clipPath id="heartClipWt">
+                <path d="M12 20.4s-7.4-4.5-9.4-8.8C1.2 8.5 3.1 4.8 6.8 4.8c2 0 3.5 1.1 5.2 2.9 1.7-1.8 3.2-2.9 5.2-2.9 3.7 0 5.6 3.7 4.2 6.8-2 4.3-9.4 8.8-9.4 8.8z" />
+              </clipPath>
+            </defs>
+            <g clip-path="url(#heartClipWt)">
+              <g class="liquid-heart-fill">
+                <path class="liquid-wave" d="M-24 14 Q-18 11 -12 14 T0 14 T12 14 T24 14 T36 14 T48 14 V32 H-24 Z" />
+              </g>
+            </g>
+            <path class="liquid-heart-outline"
+              d="M12 20.4s-7.4-4.5-9.4-8.8C1.2 8.5 3.1 4.8 6.8 4.8c2 0 3.5 1.1 5.2 2.9 1.7-1.8 3.2-2.9 5.2-2.9 3.7 0 5.6 3.7 4.2 6.8-2 4.3-9.4 8.8-9.4 8.8z" />
+          </svg>
+          <span class="liquid-heart-label">Appreciate</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="projects-data.js"></script>
+  <script src="walkthrough.js"></script>
+</body>
+
+</html>

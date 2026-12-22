@@ -1,0 +1,14 @@
+{
+  "redirects": [
+    {
+      "source": "/demos/news-audio-translator/:path*",
+      "destination": "/walkthrough/?project=speakeasy-ai",
+      "permanent": true
+    },
+    {
+      "source": "/demos/pdf-query-application/:path*",
+      "destination": "/walkthrough/?project=docuquery-ai",
+      "permanent": true
+    }
+  ]
+}

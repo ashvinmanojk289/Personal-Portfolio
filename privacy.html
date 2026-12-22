@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Notice — Ashvin Manoj</title>
+  <meta name="description"
+    content="Privacy notice for Ashvin Manoj's personal academic portfolio: no tracking cookies, minimal localStorage preferences, and Getform inquiry handling.">
+  <link rel="canonical" href="https://ashvinmanojk.vercel.app/privacy.html">
+  <meta name="theme-color" content="#fbfaf6" id="themeColorMeta">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
+
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          var meta = document.getElementById('themeColorMeta');
+          if (meta) meta.setAttribute('content', '#161918');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #fbfaf6;
+      --surface: #ffffff;
+      --surface-subtle: #f5f1e8;
+      --text: #161918;
+      --text-secondary: #45433f;
+      --text-muted: #5c5a55;
+      --border: #ddd2c2;
+      --border-strong: #c1b3a0;
+      --accent: #2f5363;
+      --accent-hover: #294652;
+      --accent-soft: #eef5f7;
+      --focus-ring: rgba(47, 83, 99, 0.35);
+      --selection-bg: rgba(47, 83, 99, 0.16);
+      --font-serif: 'Crimson Pro', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Atkinson Hyperlegible', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', Consolas, Menlo, monospace;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #161918;
+      --surface: #222321;
+      --surface-subtle: #1d1f1d;
+      --text: #fbfaf6;
+      --text-secondary: #d7d6d2;
+      --text-muted: #aca08e;
+      --border: #3a3935;
+      --border-strong: #55524d;
+      --accent: #96bdc9;
+      --accent-hover: #bfd8df;
+      --accent-soft: rgba(47, 83, 99, 0.32);
+      --focus-ring: rgba(150, 189, 201, 0.42);
+      --selection-bg: rgba(150, 189, 201, 0.26);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body, * { scrollbar-width: none; -ms-overflow-style: none; }
+    html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+    ::selection { background: var(--selection-bg); color: var(--text); }
+    :focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 24px 16px;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+    }
+
+    .privacy-card {
+      width: 100%;
+      max-width: 680px;
+      padding: clamp(26px, 4.5vw, 40px);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .kicker {
+      margin: 0 0 6px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 4.2vw, 2.5rem);
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+    }
+
+    .lead {
+      margin: 0 0 22px;
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    .privacy-list {
+      list-style: none;
+      margin: 0 0 24px;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .privacy-item {
+      padding: 14px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-subtle);
+    }
+
+    .privacy-item h2 {
+      margin: 0 0 4px;
+      font-family: var(--font-serif);
+      font-size: 1.14rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .privacy-item p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+
+    code {
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      font-family: var(--font-mono);
+      font-size: 0.82em;
+      color: var(--accent);
+    }
+
+    .footer-row {
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 110ms cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+
+    .btn:is(:active, .is-press-feedback) {
+      transform: scale(0.97);
+      transition-duration: 45ms, 150ms, 150ms, 150ms;
+      transition-timing-function: ease-out;
+      will-change: transform;
+    }
+    @media (hover: hover) { .btn:hover { will-change: transform; } }
+    @media (prefers-reduced-motion: reduce) {
+      .btn, .btn:is(:active, .is-press-feedback) { transition-duration: 0.01ms; }
+      .btn:is(:active, .is-press-feedback) { transform: none; }
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--bg);
+    }
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+    .btn-secondary:hover {
+      background-color: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .updated {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    a.inline-link {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="privacy-card">
+    <p class="kicker">Privacy Disclosure</p>
+    <h1>Privacy Notice</h1>
+    <p class="lead">
+      This is the personal academic portfolio of <strong>Ashvin Manoj</strong>. It is designed to be lightweight,
+      respectful of your privacy, and free from surveillance or ad networks.
+    </p>
+
+    <ul class="privacy-list">
+      <li class="privacy-item">
+        <h2>No Advertising or Tracking Cookies</h2>
+        <p>This website sets no advertising cookies, analytics trackers, or cross-site profiling scripts.</p>
+      </li>
+      <li class="privacy-item">
+        <h2>Local Browser Storage Only</h2>
+        <p>
+          <code>localStorage</code> is used strictly on your device to remember your color theme preference
+          (<code>theme</code>) and optional footer appreciation toggle (<code>portfolio_appreciated</code>). Nothing is
+          transmitted to a server.
+        </p>
+      </li>
+      <li class="privacy-item">
+        <h2>Contact Form Inquiries</h2>
+        <p>
+          Messages submitted through the contact form (name, email, subject, and message) are transmitted via
+          <a href="https://getform.io/" target="_blank" rel="noopener noreferrer" class="inline-link">Getform</a>
+          solely to read and respond to your inquiry. Details are not sold or shared for marketing.
+        </p>
+      </li>
+    </ul>
+
+    <div class="footer-row">
+      <div class="actions">
+        <a href="index.html" class="btn btn-primary">← Back to Portfolio</a>
+        <a href="walkthrough/index.html" class="btn btn-secondary">Walkthroughs</a>
+      </div>
+      <span class="updated">Updated Dec 2026</span>
+    </div>
+  </main>
+</body>
+
+</html>
