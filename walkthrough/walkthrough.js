@@ -333,7 +333,7 @@
   }
 
   // ═══════════════════════════════════════════════════════
-  // INTERACTIVE WIDGETS FOR ALL 7 PROJECTS
+  // INTERACTIVE WIDGETS FOR ALL 6 PROJECTS
   // ═══════════════════════════════════════════════════════
 
   // ── 1. MAGMF-Net ──
@@ -821,95 +821,7 @@
     }
   }
 
-  // ── 5. Health-Mind-AI ──
-  function renderHealthMindWidget(stage, container) {
-    if (stage === 0) {
-      const specs = {
-        xray: { name: 'Chest X-Ray', input: 'Thoracic radiograph + patient history context', goal: 'Assist screening with regional lung attention overlays' },
-        derm: { name: 'Dermatology', input: 'Localized skin lesion photograph + duration note', goal: 'Highlight lesion border/texture regions for dermatologist review' },
-        dental: { name: 'Dental', input: 'Oral/dental radiograph image + chart metadata', goal: 'Surface candidate regions with transparent visual cues' },
-        retinal: { name: 'Retinal', input: 'Fundus retinal scan + longitudinal lab tracker', goal: 'Support ophthalmology screening with interpretable maps' }
-      };
-      let sel = widgetState.hmSpec || 'xray';
-      const draw = () => {
-        container.innerHTML = `
-          <div class="lab-tabs">${Object.entries(specs).map(([k, v]) => `<button type="button" class="lab-tab${k === sel ? ' is-active' : ''}" data-sp="${k}">${esc(v.name)}</button>`).join('')}</div>
-          <div class="lab-panel">
-            <span class="lab-label">Multi-Specialty Clinical Intake</span>
-            <h3 class="lab-title">${esc(specs[sel].name)} Screening Module</h3>
-            <div class="lab-kv-grid">
-              <div class="lab-kv"><span class="lab-kv-k">Input Modality</span><span class="lab-kv-v">${esc(specs[sel].input)}</span></div>
-              <div class="lab-kv"><span class="lab-kv-k">Clinician Goal</span><span class="lab-kv-v">${esc(specs[sel].goal)}</span></div>
-            </div>
-          </div>`;
-        container.querySelectorAll('[data-sp]').forEach((b) => b.addEventListener('click', () => {
-          sel = widgetState.hmSpec = b.dataset.sp; draw();
-        }));
-      };
-      draw();
-    } else if (stage === 1) {
-      let showHeat = widgetState.hmHeat !== false;
-      const draw = () => {
-        const overlay = showHeat
-          ? `<circle cx="155" cy="96" r="28" fill="var(--danger)" opacity="0.34" /><circle cx="155" cy="96" r="14" fill="var(--award)" opacity="0.52" /><text x="195" y="92" fill="var(--text)" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600">XAI Focus Region</text>`
-          : '';
-        container.innerHTML = `
-          <div class="lab-tabs">
-            <button type="button" class="lab-tab${showHeat ? ' is-active' : ''}" data-hm="on">XAI Heatmap Overlay</button>
-            <button type="button" class="lab-tab${!showHeat ? ' is-active' : ''}" data-hm="off">Raw Scan Preview</button>
-          </div>
-          <div class="lab-svg-box">
-            <svg viewBox="0 0 380 185" xmlns="http://www.w3.org/2000/svg">
-              <rect width="380" height="185" rx="6" fill="var(--surface-subtle)" />
-              <ellipse cx="148" cy="96" rx="44" ry="60" fill="var(--border)" opacity="0.55" />
-              <ellipse cx="236" cy="96" rx="44" ry="60" fill="var(--border)" opacity="0.55" />
-              <rect x="184" y="34" width="16" height="118" rx="4" fill="var(--surface)" opacity="0.7" />
-              ${overlay}
-            </svg>
-          </div>
-          <p class="lab-note">Interactive Conceptual Model — illustrates transparent clinician verification overlays rather than black-box outputs.</p>`;
-        container.querySelectorAll('[data-hm]').forEach((b) => b.addEventListener('click', () => {
-          showHeat = widgetState.hmHeat = b.dataset.hm === 'on'; draw();
-        }));
-      };
-      draw();
-    } else if (stage === 2) {
-      container.innerHTML = `
-        <div class="lab-panel">
-          <span class="lab-label">Clinician Query → Grounded Reference</span>
-          <p class="lab-copy"><strong>Query:</strong> "Summarize patient longitudinal lab trends with screening notes."</p>
-          <p class="lab-copy" style="margin-top:8px;"><strong>FastAPI + Vector RAG Retrieval:</strong> Attaches structured guideline passages and prior lab records directly alongside the screening report so every recommendation remains auditable.</p>
-        </div>
-        <div class="lab-kv-grid">
-          <div class="lab-kv"><span class="lab-kv-k">API Layer</span><span class="lab-kv-v">FastAPI Async</span></div>
-          <div class="lab-kv"><span class="lab-kv-k">Knowledge Store</span><span class="lab-kv-v">ChromaDB / Vector RAG</span></div>
-        </div>`;
-    } else {
-      const nodes = [
-        { id: 'web', title: 'Next.js Web App', sub: 'Browser Suite', detail: 'Unified responsive interface for clinicians and patients (dashboard, labs, companion).' },
-        { id: 'ele', title: 'Electron Desktop', sub: 'Native Package', detail: 'Packages the React/Next.js suite as a cross-platform clinic desktop application.' },
-        { id: 'api', title: 'FastAPI Services', sub: 'Inference & RAG', detail: 'Serves multi-specialty diagnostic screening, XAI heatmaps, and RAG retrieval endpoints.' },
-        { id: 'db', title: 'Supabase + Vector Store', sub: 'PostgreSQL + RLS', detail: 'Manages authentication, Row Level Security, longitudinal records, and vector embeddings.' }
-      ];
-      let sel = widgetState.hmNode || 'api';
-      const draw = () => {
-        const cur = nodes.find((n) => n.id === sel);
-        container.innerHTML = `
-          <div class="lab-node-list">
-            ${nodes.map((n) => `<button type="button" class="lab-node-btn${n.id === sel ? ' is-active' : ''}" data-hn="${n.id}">
-              <strong>${esc(n.title)}</strong><span>${esc(n.sub)}</span>
-            </button>`).join('')}
-          </div>
-          <div class="lab-panel"><span class="lab-label">Architecture Layer</span><h3 class="lab-title">${esc(cur.title)}</h3><p class="lab-copy">${esc(cur.detail)}</p></div>`;
-        container.querySelectorAll('[data-hn]').forEach((b) => b.addEventListener('click', () => {
-          sel = widgetState.hmNode = b.dataset.hn; draw();
-        }));
-      };
-      draw();
-    }
-  }
-
-  // ── 6. XAI-JackNet ──
+  // ── 5. XAI-JackNet ──
   function renderJackNetWidget(stage, container) {
     if (stage === 0) {
       const cls = {
@@ -1105,7 +1017,6 @@
     'weed-detection-robot': renderWeedWidget,
     'speakeasy-ai': renderSpeakEasyWidget,
     'docuquery-ai': renderDocuQueryWidget,
-    'health-mind-ai': renderHealthMindWidget,
     'xai-jacknet': renderJackNetWidget,
     'fraud-detection': renderFraudWidget
   };

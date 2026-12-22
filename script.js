@@ -6,10 +6,9 @@ document.addEventListener('DOMContentLoaded', () => {
     initAnchorScrolling();
     initScrollSpy();
     initCurrentYear();
-    initProjectFilter();
+    initPrivacyScrollRestoration();
     initStackFilter();
     initStackAndCertSearch();
-    initTeachingToggle();
     initPublicationAbstracts();
     initCitationModal();
     initContactForm();
@@ -157,17 +156,14 @@ function attachPillGlider(container, activeSelector) {
     return { update };
 }
 
-let projectGliderCtrl = { update: () => {} };
 let stackGliderCtrl = { update: () => {} };
 let citeGliderCtrl = { update: () => {} };
 
 function initPillGliders() {
-    projectGliderCtrl = attachPillGlider(document.querySelector('#projects .filter-bar'), '.filter-btn.active');
     stackGliderCtrl = attachPillGlider(document.querySelector('.stack-filter-bar'), '.filter-btn.active');
     citeGliderCtrl = attachPillGlider(document.querySelector('.cite-tabs'), '.cite-tab.active');
 
     const syncAll = (instant = false) => {
-        projectGliderCtrl.update(instant);
         stackGliderCtrl.update(instant);
         citeGliderCtrl.update(instant);
     };
@@ -370,57 +366,58 @@ function initCurrentYear() {
     }
 }
 
-/* ─────────────────────────────────────────
-   PROJECT FILTER (INSTANT)
-───────────────────────────────────────── */
-function initProjectFilter() {
-    const filterBtns = document.querySelectorAll('#projects .filter-btn[data-filter]');
-    const projectItems = document.querySelectorAll('#projects .project-item-no-img');
-    const tier1Block = document.getElementById('tier1Block');
-    const tier2Block = document.getElementById('tier2Block');
-    const tier1Grid = document.getElementById('featured-projects');
-    const tier2Grid = document.getElementById('compact-projects');
-    if (!filterBtns.length || !projectItems.length) return;
+function initPrivacyScrollRestoration() {
+    const storageKey = 'portfolio-privacy-return-scroll';
+    const revealPage = () => document.documentElement.style.removeProperty('visibility');
 
-    filterBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-            const filterValue = btn.dataset.filter;
-            filterBtns.forEach((b) => {
-                const isActive = b === btn;
-                b.classList.toggle('active', isActive);
-                b.setAttribute('aria-pressed', String(isActive));
-            });
-            projectGliderCtrl.update();
-
-            let tier1Count = 0;
-            let tier2Count = 0;
-
-            if (tier1Grid) {
-                tier1Grid.classList.toggle('is-filtered', filterValue !== 'all');
-            }
-
-            projectItems.forEach((item) => {
-                const categories = (item.dataset.category || '').toLowerCase().split(/\s+/).filter(Boolean);
-                const matches = filterValue === 'all' || categories.includes(filterValue);
-                if (matches) {
-                    item.removeAttribute('hidden');
-                    if (tier1Grid && tier1Grid.contains(item)) tier1Count++;
-                    if (tier2Grid && tier2Grid.contains(item)) tier2Count++;
-                } else {
-                    item.setAttribute('hidden', '');
-                }
-            });
-
-            if (tier1Block) {
-                if (filterValue === 'all' || tier1Count > 0) tier1Block.removeAttribute('hidden');
-                else tier1Block.setAttribute('hidden', '');
-            }
-            if (tier2Block) {
-                if (filterValue === 'all' || tier2Count > 0) tier2Block.removeAttribute('hidden');
-                else tier2Block.setAttribute('hidden', '');
+    document.querySelectorAll('a[href="privacy.html"]').forEach((link) => {
+        link.addEventListener('click', () => {
+            try {
+                sessionStorage.setItem(storageKey, String(window.scrollY));
+            } catch (error) {
+                console.warn('Unable to save the portfolio position before opening the privacy notice.', error);
             }
         });
     });
+
+    let savedPosition;
+    try {
+        savedPosition = sessionStorage.getItem(storageKey);
+        if (savedPosition !== null) sessionStorage.removeItem(storageKey);
+    } catch (error) {
+        console.warn('Unable to restore the portfolio position after the privacy notice.', error);
+        revealPage();
+        return;
+    }
+
+    if (savedPosition === null) return;
+    const scrollY = Number(savedPosition);
+    if (!Number.isFinite(scrollY)) {
+        console.warn('Ignoring an invalid saved portfolio scroll position.');
+        revealPage();
+        return;
+    }
+
+    const restorePosition = () => {
+        requestAnimationFrame(() => {
+            const root = document.documentElement;
+            const previousBehavior = root.style.scrollBehavior;
+            root.style.scrollBehavior = 'auto';
+            window.scrollTo(0, scrollY);
+            root.style.scrollBehavior = previousBehavior;
+            revealPage();
+        });
+    };
+
+    window.addEventListener('load', () => {
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(restorePosition, (error) => {
+                console.warn('Unable to wait for portfolio fonts before restoring scroll position.', error);
+                revealPage();
+            });
+        }
+        else restorePosition();
+    }, { once: true });
 }
 
 /* ─────────────────────────────────────────
@@ -581,25 +578,6 @@ function initStackAndCertSearch() {
                 setExpanded(false, false);
             }
         }, 120);
-    });
-}
-
-/* ─────────────────────────────────────────
-   TEACHING PORTFOLIO TOGGLE
-───────────────────────────────────────── */
-function initTeachingToggle() {
-    const toggleBtn = document.getElementById('teachingToggleBtn');
-    const coursesList = document.getElementById('teachingCoursesList');
-    if (!toggleBtn || !coursesList) return;
-
-    toggleBtn.addEventListener('click', () => {
-        const expanded = toggleBtn.getAttribute('aria-expanded') === 'true';
-        const next = !expanded;
-        toggleBtn.setAttribute('aria-expanded', String(next));
-        const label = toggleBtn.querySelector('.toggle-label');
-        if (label) label.textContent = next ? 'View Less' : 'View More';
-        if (next) coursesList.removeAttribute('hidden');
-        else coursesList.setAttribute('hidden', '');
     });
 }
 
@@ -1173,20 +1151,12 @@ function initCommandPalette() {
 
     const jumpToEl = (el, opts = {}) => {
         if (!el) return;
-        if (opts.clearProjectFilter) {
-            const allBtn = document.querySelector('#projects .filter-btn[data-filter="all"]');
-            if (allBtn && !allBtn.classList.contains('active')) allBtn.click();
-        }
         if (opts.clearStackFilter) {
             const allStack = document.querySelector('.stack-filter-bar .filter-btn[data-stack-filter="all"]');
             if (allStack && !allStack.classList.contains('active')) allStack.click();
         }
         if (opts.openAbstractBtn && opts.openAbstractBtn.getAttribute('aria-expanded') === 'false') {
             opts.openAbstractBtn.click();
-        }
-        if (opts.expandTeaching) {
-            const tBtn = document.getElementById('teachingToggleBtn');
-            if (tBtn && tBtn.getAttribute('aria-expanded') === 'false') tBtn.click();
         }
         scrollToElement(el, opts.focusEl ? () => opts.focusEl.focus({ preventScroll: true }) : null);
         if (opts.highlight !== false) {
@@ -1357,7 +1327,7 @@ function initCommandPalette() {
                 subtitle: `${cat}${badges ? ' · ' + badges : ''}`,
                 meta: 'Project',
                 keywords: `${title} ${cat} ${badges} ${tags} ${summary}`,
-                run: () => jumpToEl(card, { clearProjectFilter: true })
+                run: () => jumpToEl(card)
             });
         });
 
@@ -1375,7 +1345,7 @@ function initCommandPalette() {
                 subtitle: `${status} · ${desc}`,
                 meta: isUpcoming ? 'Upcoming' : 'Course',
                 keywords: `teaching course asiet ${status} ${tag} ${title} ${desc}`,
-                run: () => jumpToEl(card, { expandTeaching: true })
+                run: () => jumpToEl(card)
             });
         });
 

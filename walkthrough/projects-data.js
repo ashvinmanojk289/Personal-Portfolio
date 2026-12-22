@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════
-   WALKTHROUGH PROJECTS DATA — ALL 7 PROJECTS
+   WALKTHROUGH PROJECTS DATA — ALL 6 PROJECTS
    Verified portfolio facts only; conceptual previews clearly labeled.
 ═══════════════════════════════════════════════════════════ */
 
@@ -8,7 +8,6 @@ window.WALKTHROUGH_ORDER = [
   'weed-detection-robot',
   'speakeasy-ai',
   'docuquery-ai',
-  'health-mind-ai',
   'xai-jacknet',
   'fraud-detection'
 ];
@@ -284,72 +283,6 @@ window.WALKTHROUGH_PROJECTS = {
           output: 'Verifiable answer linked directly to highlighted source passages'
         },
         rationale: 'In academic and technical domains, verifiable citations turn AI assistants from opaque answer generators into trustworthy research instruments.'
-      }
-    ]
-  },
-
-  'health-mind-ai': {
-    slug: 'health-mind-ai',
-    title: 'Health-Mind-AI: Full-Stack Healthcare Ecosystem',
-    shortTitle: 'Health-Mind-AI',
-    domain: 'Medical AI · Clinical Engineering',
-    date: 'Oct 2025 – Present',
-    thesis: 'Full-stack medical intelligence ecosystem assisting clinicians with multi-specialty diagnostic screening (X-ray, dermatology, dental, retinal) paired with transparent visual heatmaps and clinical RAG.',
-    badges: [
-      { label: 'Multi-Modal XAI', tone: 'accent' },
-      { label: 'Clinical Suite', tone: 'default' },
-      { label: 'Web + Electron', tone: 'default' }
-    ],
-    tags: ['Next.js', 'FastAPI', 'Electron', 'Vector RAG'],
-    links: [],
-    stages: [
-      {
-        num: '01',
-        short: 'Clinical Intake',
-        title: 'Multi-Specialty Clinical Intake',
-        desc: 'Clinicians select the relevant diagnostic specialty — Chest X-Ray, Dermatology, Dental, or Retinal — triggering modality-specific preprocessing and intake validation.',
-        specs: {
-          input: 'Specialty medical image + structured patient metadata context',
-          mechanism: 'Specialty-routed intake forms with format and resolution checks',
-          output: 'Standardized clinical case bundle dispatched to FastAPI backend'
-        },
-        rationale: 'Clinical imaging differs widely across specialties; routing inputs early keeps preprocessing pipelines modular and prevents cross-modality mismatches.'
-      },
-      {
-        num: '02',
-        short: 'XAI Screening',
-        title: 'Explainable Diagnostic Screening',
-        desc: 'Diagnostic screening models produce candidate findings accompanied by spatial saliency heatmaps so clinicians can visually verify which anatomical regions influenced the output.',
-        specs: {
-          input: 'Normalized specialty medical scan',
-          mechanism: 'Deep vision screening + Grad-CAM visual heatmap generation',
-          output: 'Screening summary layered with toggleable anatomical saliency map'
-        },
-        rationale: 'Black-box probabilities are unacceptable in clinical decision support; overlaying attention regions keeps the physician firmly in the verification loop.'
-      },
-      {
-        num: '03',
-        short: 'Clinical RAG',
-        title: 'Clinical RAG Grounding',
-        desc: 'FastAPI services query a local Vector RAG store (ChromaDB / Supabase vector extensions) to attach structured clinical reference notes and longitudinal history beside each screening result.',
-        specs: {
-          input: 'Screening findings + clinician follow-up question',
-          mechanism: 'FastAPI retrieval endpoint over curated medical knowledge chunks',
-          output: 'Grounded explanation with verifiable reference snippets'
-        },
-        rationale: 'Separating factual reference retrieval from language generation reduces unsupported phrasing and improves traceability during clinical review.'
-      },
-      {
-        num: '04',
-        short: 'Architecture',
-        title: 'Cross-Platform Ecosystem Architecture',
-        desc: 'Built for both browser and native desktop deployment using Next.js and Electron, backed by asynchronous FastAPI inference services and Supabase PostgreSQL with Row Level Security.',
-        specs: {
-          input: 'Web (Next.js) and Desktop (Electron) client sessions',
-          mechanism: 'FastAPI microservices ↔ Supabase PostgreSQL (RLS) + Vector RAG',
-          output: 'Unified clinician workspace and patient dashboard (tracking & companion)'
-        },
-        rationale: 'Packaging one React/Next.js codebase for both web and Electron desktop accelerates maintenance while supporting offline-friendly clinic workstations.'
       }
     ]
   },

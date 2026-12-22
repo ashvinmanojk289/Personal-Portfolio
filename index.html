@@ -35,6 +35,9 @@
     (function () {
       try {
         var saved = localStorage.getItem('theme');
+        if (sessionStorage.getItem('portfolio-privacy-return-scroll') !== null) {
+          document.documentElement.style.visibility = 'hidden';
+        }
         if (saved === 'dark') {
           document.documentElement.setAttribute('data-theme', 'dark');
           var meta = document.getElementById('themeColorMeta');
@@ -262,14 +265,9 @@
                 <span class="snapshot-label">Years Exp.</span>
               </div>
               <div class="snapshot-cell">
-                <span class="snapshot-value">14</span>
+                <span class="snapshot-value">10</span>
                 <span class="snapshot-label">Certifications</span>
               </div>
-            </div>
-
-            <div class="hero-card-footer">
-              <span class="hero-card-dot" aria-hidden="true"></span>
-              <span>ASIET Faculty</span>
             </div>
           </aside>
         </div>
@@ -434,18 +432,9 @@
               learning solutions.
             </p>
           </header>
-
-          <div class="filter-bar" role="group" aria-label="Filter projects by domain">
-            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
-            <button type="button" class="filter-btn" data-filter="ai-research" aria-pressed="false">AI &amp;
-              Research</button>
-            <button type="button" class="filter-btn" data-filter="nlp-web" aria-pressed="false">NLP &amp; Web</button>
-            <button type="button" class="filter-btn" data-filter="robotics-data" aria-pressed="false">Robotics &amp;
-              Data</button>
-          </div>
         </div>
 
-        <!-- Tier 01: 6-col bento (2 top + 3 bottom) -->
+        <!-- Tier 01: balanced two-column rows -->
         <div class="tier-block" id="tier1Block">
           <div class="tier-header">
             <span class="tier-index">Tier 01</span>
@@ -478,7 +467,7 @@
                   <span class="tag">Neuroinformatics</span>
                 </div>
                 <div class="card-actions">
-                  <a href="walkthrough/index.html?project=magmf-net" class="btn-card btn-card-live">Interactive
+                  <a href="walkthrough/index.html?project=magmf-net" class="btn-card btn-card-live" hidden>Interactive
                     Walkthrough →</a>
                 </div>
                 <span class="project-status-note">IndiaAI Fellowship Research</span>
@@ -584,36 +573,6 @@
               </div>
             </article>
 
-            <!-- 5. Health-Mind-AI -->
-            <article class="project-item-no-img project-card card" data-category="ai-research nlp-web">
-              <div class="project-meta">
-                <span class="project-category">Medical AI &amp; Clinical Suite</span>
-                <span class="project-date">Oct 2025 – Present</span>
-              </div>
-              <h4 class="project-title">Health-Mind-AI: Full-Stack Healthcare Ecosystem</h4>
-              <div class="badge-row">
-                <span class="badge badge-accent">Multi-Modal XAI</span>
-                <span class="badge">Clinical Suite</span>
-                <span class="badge">Web + Electron</span>
-              </div>
-              <p class="project-summary">
-                Full-stack medical intelligence ecosystem assisting clinicians with multi-specialty diagnostic
-                screening (X-ray, dermatology, dental, retinal) and visual heatmaps.
-              </p>
-              <div class="project-footer">
-                <div class="tag-row">
-                  <span class="tag">Next.js</span>
-                  <span class="tag">FastAPI</span>
-                  <span class="tag">Electron</span>
-                  <span class="tag">Vector RAG</span>
-                </div>
-                <div class="card-actions">
-                  <a href="walkthrough/index.html?project=health-mind-ai" class="btn-card btn-card-live">Interactive
-                    Walkthrough →</a>
-                </div>
-                <span class="project-status-note">Active Full-Stack Build</span>
-              </div>
-            </article>
           </div>
         </div>
 
@@ -647,7 +606,7 @@
                   <span class="tag">Grad-CAM</span>
                 </div>
                 <div class="card-actions">
-                  <a href="walkthrough/index.html?project=xai-jacknet" class="btn-card btn-card-live">Interactive
+                  <a href="walkthrough/index.html?project=xai-jacknet" class="btn-card btn-card-live" hidden>Interactive
                     Walkthrough →</a>
                 </div>
                 <span class="project-status-note">Research Manuscript</span>
@@ -716,53 +675,13 @@
                 <span class="exp-date-badge">June 2026 – Present</span>
               </div>
               <p class="exp-summary">
-                Teaching undergraduate and honours-level courses in Computer Science, Artificial Intelligence, and
-                Data Science programs. Contributing to engineering education through lecture delivery, laboratory
-                instruction, student mentoring, and research in intelligent systems. Additionally serving as the
-                Placement Coordinator for the Data Science students.
+                Delivering undergraduate and honours-level instruction, student mentorship, and intelligent systems research across Computer Science, AI, and Data Science programs, while serving as the Placement Coordinator for Data Science students.
               </p>
 
               <!-- Embedded 2026–27 Teaching Portfolio (replaces standalone #teachingCard2026) -->
               <div class="exp-teaching-embed" id="teaching">
-                <div class="exp-teaching-head">
-                  <div class="teaching-card-meta">
-                    <span class="tier-index">Teaching</span>
-                    <span class="teaching-year-inline">2026–27 Academic Year</span>
-                  </div>
-                  <button type="button" class="btn-toggle" id="teachingToggleBtn" aria-expanded="true"
-                    aria-controls="teachingCoursesList">
-                    <span class="toggle-label">View Less</span>
-                    <svg class="icon toggle-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                  </button>
-                </div>
-
-                <div class="teaching-courses-wrap" id="teachingCoursesList">
+                <div class="teaching-courses-wrap">
                   <div class="teaching-sub-label">
-                    <span class="teaching-term-tag">ODD Semester</span>
-                    <span class="teaching-term-note">3 Subjects / Roles</span>
-                  </div>
-                  <div class="teaching-courses-grid">
-                    <div class="course-item">
-                      <span class="course-tag">S1 ME</span>
-                      <h4 class="course-title">Algorithmic Thinking with Python</h4>
-                      <p class="course-desc">Program: S1 Mechanical Engineering</p>
-                    </div>
-                    <div class="course-item">
-                      <span class="course-tag">S1 / S3 / S7</span>
-                      <h4 class="course-title">Placement Training</h4>
-                      <p class="course-desc">Programs: S1 Data Science, S3 AI, S7 Data Science, S7 AI</p>
-                    </div>
-                    <div class="course-item">
-                      <span class="course-tag">Coordination</span>
-                      <h4 class="course-title">Seminar Coordinator</h4>
-                      <p class="course-desc">Student presentations &amp; reviews</p>
-                    </div>
-                  </div>
-
-                  <div class="teaching-sub-label teaching-sub-label-upcoming">
                     <span class="teaching-term-tag is-upcoming">EVEN Semester (Current)</span>
                     <span class="teaching-term-note">3 Subjects / Roles</span>
                   </div>
@@ -787,6 +706,28 @@
                       </div>
                       <h4 class="course-title">Placement</h4>
                       <p class="course-desc">Placement Training &amp; Coordination · S8 Data Science</p>
+                    </div>
+                  </div>
+
+                  <div class="teaching-sub-label teaching-sub-label-upcoming">
+                    <span class="teaching-term-tag">ODD Semester</span>
+                    <span class="teaching-term-note">3 Subjects / Roles</span>
+                  </div>
+                  <div class="teaching-courses-grid">
+                    <div class="course-item">
+                      <span class="course-tag">S1 ME</span>
+                      <h4 class="course-title">Algorithmic Thinking with Python</h4>
+                      <p class="course-desc">Program: S1 Mechanical Engineering</p>
+                    </div>
+                    <div class="course-item">
+                      <span class="course-tag">S1 / S3 / S7</span>
+                      <h4 class="course-title">Placement Training</h4>
+                      <p class="course-desc">Programs: S1 Data Science, S3 AI, S7 Data Science, S7 AI</p>
+                    </div>
+                    <div class="course-item">
+                      <span class="course-tag">Coordination</span>
+                      <h4 class="course-title">Seminar Coordinator</h4>
+                      <p class="course-desc">Student presentations &amp; reviews</p>
                     </div>
                   </div>
                 </div>
@@ -955,7 +896,7 @@
           <article class="edu-body edu-card card">
             <div class="edu-card-top">
               <span class="exp-date-badge">Aug 2024 – May 2026</span>
-              <span class="edu-score-pill">9.71 · Merit Topper</span>
+              <span class="edu-score-pill">9.71 CGPA</span>
             </div>
             <h3 class="edu-degree">MTech in Computer Science and Engineering (AI/ML)</h3>
             <p class="edu-org">Rajagiri School of Engineering and Technology</p>
@@ -965,7 +906,7 @@
           <article class="edu-body edu-card card">
             <div class="edu-card-top">
               <span class="exp-date-badge">Oct 2020 – Jun 2024</span>
-              <span class="edu-score-pill">9.54 · University Rank</span>
+              <span class="edu-score-pill">9.54 CGPA</span>
             </div>
             <h3 class="edu-degree">BTech (Honours) in Robotics and Automation</h3>
             <p class="edu-org">Adi Shankara Institute of Engineering and Technology</p>
@@ -1106,7 +1047,7 @@
                 and Robotics.
               </p>
             </div>
-            <span class="dossier-meta">14 Credentials · Dec 2026 – Sep 2021</span>
+            <span class="dossier-meta">10 Credentials · Dec 2026 – Sep 2021</span>
           </div>
 
           <ol class="cert-grid" id="major-moocs">
@@ -1172,16 +1113,6 @@
 
             <li class="cert-card card">
               <div class="cert-meta-row">
-                <span class="cert-issuer">Coursera (IBM)</span>
-                <span class="cert-date">Oct 2025</span>
-              </div>
-              <h3 class="cert-title">Introduction to Software Engineering</h3>
-              <p class="cert-meta">Software Engineering · Coursera (IBM)</p>
-              <p class="cert-skills">Skills: Software Engineering Fundamentals</p>
-            </li>
-
-            <li class="cert-card card">
-              <div class="cert-meta-row">
                 <span class="cert-issuer">Coursera (Google)</span>
                 <span class="cert-date">Jul 2025</span>
               </div>
@@ -1202,26 +1133,6 @@
 
             <li class="cert-card card">
               <div class="cert-meta-row">
-                <span class="cert-issuer">Coursera (Infosys)</span>
-                <span class="cert-date">Apr 2025</span>
-              </div>
-              <h3 class="cert-title">Prompt Engineering</h3>
-              <p class="cert-meta">NLP · Coursera (Infosys Springboard)</p>
-              <p class="cert-skills">Skills: Prompt Design, LLM Interaction</p>
-            </li>
-
-            <li class="cert-card card">
-              <div class="cert-meta-row">
-                <span class="cert-issuer">Coursera</span>
-                <span class="cert-date">Apr 2025</span>
-              </div>
-              <h3 class="cert-title">GenAI for UX Designers</h3>
-              <p class="cert-meta">NLP · Coursera</p>
-              <p class="cert-skills">Skills: Generative AI, UX Augmentation</p>
-            </li>
-
-            <li class="cert-card card">
-              <div class="cert-meta-row">
                 <span class="cert-issuer">NPTEL / IIT Madras</span>
                 <span class="cert-date">Mar 2024</span>
               </div>
@@ -1238,16 +1149,6 @@
               <h3 class="cert-title">Automation in Production Systems &amp; Management</h3>
               <p class="cert-meta">Robotics · NPTEL (IIT Kharagpur)</p>
               <p class="cert-skills">Skills: Industrial Automation</p>
-            </li>
-
-            <li class="cert-card card">
-              <div class="cert-meta-row">
-                <span class="cert-issuer">NPTEL / IIT Madras</span>
-                <span class="cert-date">Sep 2021</span>
-              </div>
-              <h3 class="cert-title">Programming, Data Structures &amp; Algorithms Using Python</h3>
-              <p class="cert-meta">Software Engineering · NPTEL (IIT Madras)</p>
-              <p class="cert-skills">Skills: Python, Algorithms, Data Structures</p>
             </li>
           </ol>
           <p class="search-empty" id="certNoMatches" hidden>No matching certifications found.</p>
@@ -1362,34 +1263,6 @@
   <footer class="site-footer" role="contentinfo">
     <div class="container footer-inner">
       <p class="footer-copy">&copy; <span id="current-year">2026</span> Ashvin Manoj. All rights reserved.</p>
-      <div class="footer-links">
-        <a href="#home" class="footer-link">Back to top ↑</a>
-        <a href="https://github.com/ashvinmanojk289" target="_blank" rel="noopener noreferrer"
-          class="footer-link">GitHub</a>
-        <a href="https://www.linkedin.com/in/ashvinmanojk289" target="_blank" rel="noopener noreferrer"
-          class="footer-link">LinkedIn</a>
-        <a href="mailto:ashvinmanojk@gmail.com" class="footer-link">Email</a>
-        <a href="privacy.html" class="footer-link">Privacy</a>
-        <button type="button" class="liquid-heart-btn" id="liquidHeartBtn" aria-pressed="false"
-          aria-label="Appreciate this portfolio" title="Appreciate this portfolio">
-          <svg class="liquid-heart-svg" viewBox="0 0 24 24" aria-hidden="true">
-            <defs>
-              <clipPath id="heartClipMain">
-                <path
-                  d="M12 20.4s-7.4-4.5-9.4-8.8C1.2 8.5 3.1 4.8 6.8 4.8c2 0 3.5 1.1 5.2 2.9 1.7-1.8 3.2-2.9 5.2-2.9 3.7 0 5.6 3.7 4.2 6.8-2 4.3-9.4 8.8-9.4 8.8z" />
-              </clipPath>
-            </defs>
-            <g clip-path="url(#heartClipMain)">
-              <g class="liquid-heart-fill">
-                <path class="liquid-wave" d="M-24 14 Q-18 11 -12 14 T0 14 T12 14 T24 14 T36 14 T48 14 V32 H-24 Z" />
-              </g>
-            </g>
-            <path class="liquid-heart-outline"
-              d="M12 20.4s-7.4-4.5-9.4-8.8C1.2 8.5 3.1 4.8 6.8 4.8c2 0 3.5 1.1 5.2 2.9 1.7-1.8 3.2-2.9 5.2-2.9 3.7 0 5.6 3.7 4.2 6.8-2 4.3-9.4 8.8-9.4 8.8z" />
-          </svg>
-          <span class="liquid-heart-label">Appreciate</span>
-        </button>
-      </div>
     </div>
   </footer>
 

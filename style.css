@@ -560,28 +560,6 @@ html[data-theme="dark"] .icon-moon { display: none; }
   color: var(--text-muted);
 }
 
-.hero-card-footer {
-  margin-top: auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding-top: 10px;
-  border-top: 1px solid var(--border);
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  font-weight: 500;
-  color: var(--accent);
-}
-
-.hero-card-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background-color: var(--live);
-  flex-shrink: 0;
-}
-
 /* ─── Sections & Headers ─── */
 .section {
   padding-block: clamp(34px, 4.5vw, 54px);
@@ -723,6 +701,7 @@ html[data-theme="dark"] .icon-moon { display: none; }
 }
 
 .tier-meta {
+  flex: 0 0 100%;
   font-size: 0.85rem;
   color: var(--text-muted);
 }
@@ -732,26 +711,15 @@ html[data-theme="dark"] .icon-moon { display: none; }
   gap: 16px;
 }
 
-/* Desktop 6-column bento for Tier 01: cards 1-2 span 3, cards 3-5 span 2 */
+/* Desktop 6-column grid keeps Tier 01 cards in balanced pairs */
 .tier1-grid {
   grid-template-columns: repeat(6, minmax(0, 1fr));
 }
 .tier1-grid .project-card:nth-child(1),
-.tier1-grid .project-card:nth-child(2) {
-  grid-column: span 3;
-}
+.tier1-grid .project-card:nth-child(2),
 .tier1-grid .project-card:nth-child(3),
-.tier1-grid .project-card:nth-child(4),
-.tier1-grid .project-card:nth-child(5) {
-  grid-column: span 2;
-}
-
-/* When filtered, fill row evenly with zero orphans */
-.tier1-grid.is-filtered {
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-}
-.tier1-grid.is-filtered .project-card {
-  grid-column: span 1;
+.tier1-grid .project-card:nth-child(4) {
+  grid-column: span 3;
 }
 
 .tier2-grid {
@@ -1063,8 +1031,9 @@ html[data-theme="dark"] .icon-moon { display: none; }
 .fellowship-card {
   padding: 18px 20px;
   border-left: 3px solid var(--award);
-  background-color: var(--award-soft);
-  border-color: var(--award-border);
+  background-color: var(--surface);
+  border-color: var(--border);
+  border-left-color: var(--award);
 }
 
 .fellowship-header {
@@ -1131,61 +1100,14 @@ html[data-theme="dark"] .icon-moon { display: none; }
   overflow: hidden;
 }
 
-.exp-teaching-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 12px;
-  padding: 10px 14px;
-  border-bottom: 1px solid var(--border);
-  background-color: var(--bg);
-}
-
-.teaching-year-inline {
-  font-family: var(--font-serif);
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--text);
-}
-
-.teaching-card-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 10px;
-}
-
 .teaching-count {
   font-family: var(--font-mono);
   font-size: 0.74rem;
   color: var(--text-muted);
 }
 
-.btn-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 32px;
-  padding: 0 10px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-strong);
-  background-color: var(--surface);
-  color: var(--text);
-  font-size: 0.8rem;
-  font-weight: 600;
-}
-.btn-toggle:hover { border-color: var(--accent); color: var(--accent); }
-
-.toggle-chevron { width: 15px; height: 15px; transition: transform 0.15s ease; }
-.btn-toggle[aria-expanded="true"] .toggle-chevron { transform: rotate(180deg); }
-
 .teaching-courses-wrap {
   padding: 12px 14px;
-}
-
-.teaching-courses-wrap[hidden] {
-  display: none;
 }
 
 .teaching-sub-label {
@@ -2125,17 +2047,14 @@ html[data-theme="dark"] .icon-moon { display: none; }
 
 /* ─── Responsive Breakpoints ─── */
 @media (max-width: 1023px) {
-  .tier1-grid:not(.is-filtered) {
+  .tier1-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .tier1-grid:not(.is-filtered) .project-card:nth-child(1),
-  .tier1-grid:not(.is-filtered) .project-card:nth-child(2),
-  .tier1-grid:not(.is-filtered) .project-card:nth-child(3),
-  .tier1-grid:not(.is-filtered) .project-card:nth-child(4) {
+  .tier1-grid .project-card:nth-child(1),
+  .tier1-grid .project-card:nth-child(2),
+  .tier1-grid .project-card:nth-child(3),
+  .tier1-grid .project-card:nth-child(4) {
     grid-column: span 1;
-  }
-  .tier1-grid:not(.is-filtered) .project-card:nth-child(5) {
-    grid-column: 1 / -1;
   }
 }
 
@@ -2198,9 +2117,6 @@ html[data-theme="dark"] .icon-moon { display: none; }
     max-height: 190px;
   }
 
-  .hero-card-footer {
-    margin-top: 0;
-  }
 }
 
 @media (max-width: 539px), (width < 540px) {
@@ -2238,17 +2154,13 @@ html[data-theme="dark"] .icon-moon { display: none; }
 
 @media (max-width: 720px) {
   .tier1-grid,
-  .tier1-grid:not(.is-filtered),
-  .tier1-grid.is-filtered,
   .tier2-grid,
   .edu-grid,
   .cert-grid,
   .form-row {
     grid-template-columns: 1fr;
   }
-  .tier1-grid:not(.is-filtered) .project-card:nth-child(5) {
-    grid-column: span 1;
-  }
+
 
   .stack-row {
     grid-template-columns: 1fr;
@@ -2294,8 +2206,7 @@ html[data-theme="dark"] .icon-moon { display: none; }
 /* 1. Toggle Squash & Theme Icon Rotate-Scale Swap */
 #themeToggle,
 .pub-abstract-toggle,
-.pub-abstract-btn,
-#teachingToggleBtn {
+.pub-abstract-btn {
   transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1),
     background-color 150ms ease,
     border-color 150ms ease,
@@ -2695,7 +2606,7 @@ html[data-theme="dark"] .btn-progress.is-done {
 }
 
 :is(button, .btn, .btn-card, .btn-pub, .btn-toggle, .filter-btn, .header-icon-btn, .cmd-trigger, .cite-tab):not(:disabled),
-:is(#themeToggle, #teachingToggleBtn, #hero-cta-resume):not(:disabled) {
+:is(#themeToggle, #hero-cta-resume):not(:disabled) {
   transition: transform 110ms cubic-bezier(0.22, 1, 0.36, 1),
     background-color 150ms ease, border-color 150ms ease, color 150ms ease;
 }
@@ -2705,7 +2616,7 @@ html[data-theme="dark"] .btn-progress.is-done {
 }
 
 :is(button, .btn, .btn-card, .btn-pub, .btn-toggle, .filter-btn, .header-icon-btn, .cmd-trigger, .cite-tab):not(:disabled):is(:active, .is-press-feedback),
-:is(#themeToggle, #teachingToggleBtn, #hero-cta-resume):not(:disabled):is(:active, .is-press-feedback) {
+:is(#themeToggle, #hero-cta-resume):not(:disabled):is(:active, .is-press-feedback) {
   transform: scale(0.97);
   transition-duration: 45ms, 150ms, 150ms, 150ms;
   transition-timing-function: ease-out;
@@ -2727,12 +2638,12 @@ html[data-theme="dark"] .btn-progress.is-done {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms; animation-duration: 0.01ms; }
   :is(button, .btn, .btn-card, .btn-pub, .btn-toggle, .filter-btn, .header-icon-btn, .cmd-trigger, .cite-tab):not(:disabled),
-  :is(#themeToggle, #teachingToggleBtn, #hero-cta-resume):not(:disabled) { transition-duration: 0.01ms; }
+  :is(#themeToggle, #hero-cta-resume):not(:disabled) { transition-duration: 0.01ms; }
   .liquid-heart-btn.is-appreciated .liquid-wave { animation: none; }
   #hero-cta-resume,
   .project-card { transform: none; } .cmd-palette-dialog { transform: none; }
   :is(button, .btn, .btn-card, .btn-pub, .btn-toggle, .filter-btn, .header-icon-btn, .cmd-trigger, .cite-tab):not(:disabled):is(:active, .is-press-feedback),
-  :is(#themeToggle, #teachingToggleBtn, #hero-cta-resume):not(:disabled):is(:active, .is-press-feedback) {
+  :is(#themeToggle, #hero-cta-resume):not(:disabled):is(:active, .is-press-feedback) {
     transform: none;
     transition-duration: 0.01ms;
   }
